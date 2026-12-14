@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="১৯৪টি স্টাইলে ফ্রেম ডিজাইন করুন এবং SVG, EPS বা PNG হিসেবে সেভ করুন।">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>রবি গ্রাফিক্স ফ্রেম AI স্টুডিও</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Tiro+Bangla&display=swap">
+<style>
+/* layout: controls left, large sheet right, 12 variations below */
+:root{--bg:#eef0f3;--panel:#fff;--fg:#181b22;--mut:#5d6472;--line:#d4d8e0;--acc:#1f4fbf;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--panel:#1b1e27;--fg:#eceef3;--mut:#9aa2b2;--line:#2e3340;--acc:#7fa4ff;--on:#0d1020;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141a;--panel:#1b1e27;--fg:#eceef3;--mut:#9aa2b2;--line:#2e3340;--acc:#7fa4ff;--on:#0d1020;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "Hind Siliguri",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:400 30px/1.3 "Tiro Bangla",serif;margin:0 0 14px}
+.main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:12px}
+label,.lb{display:block;color:var(--mut);font-size:13px;margin-bottom:3px}
+select,input[type=range],input[type=number]{width:100%;box-sizing:border-box;font:inherit}
+select,input[type=number]{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px}
+button{font:500 14px "Hind Siliguri",sans-serif;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;cursor:pointer}
+button.p{background:var(--acc);color:var(--on);border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1}
+.stage{background:#fff;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;padding:16px;min-height:320px}
+.stage svg{width:100%;height:auto;max-height:70vh}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:16px}
+.gal button{background:#fff;padding:8px;aspect-ratio:1}
+.gal button[aria-pressed=true]{outline:3px solid var(--acc)}
+.gal svg{width:100%;height:100%}
+hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
+.chk{display:flex;gap:6px;align-items:center}
+.views{min-width:0}h2{font:600 15px "Hind Siliguri",sans-serif;margin:14px 0 6px}
+.stage.set{min-height:0}.stage.set svg{max-height:60vh}
+#msg{font-size:13px;color:var(--mut);min-height:1.4em}
+.sl label{display:flex;justify-content:space-between;margin:0}
+.sl input{margin:0 0 6px}
+summary{cursor:pointer;font-weight:600}
+textarea{width:100%;box-sizing:border-box;font:12px/1.5 monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px}
+.note{font-size:13px;color:var(--mut);max-width:75ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>রবি গ্রাফিক্স ফ্রেম AI স্টুডিও</h1>
+<div class="main">
+<div class="panel">
+ <div><label for="jf">JSON আপলোড দিন, ওই স্টাইলে ডিজাইন হবে</label><input type="file" id="jf" accept=".json,application/json,text/plain" style="width:100%">
+  <div class="row" style="margin-top:6px"><button id="jsave">এই ডিজাইনের JSON সেভ</button><button id="jsample">নমুনা JSON</button></div>
+  <div id="jmsg" role="status" class="note"></div></div>
+ <details><summary>AI দিয়ে JSON বানানোর প্রম্পট</summary><textarea id="prm" rows="6" readonly></textarea><button id="pcopy">প্রম্পট কপি</button></details>
+ <hr>
+ <div><label for="cat">ফ্রেমের ক্যাটাগরি</label><select id="cat"></select></div>
+ <div><label for="sty">স্টাইল</label><select id="sty"></select></div>
+ <div><label for="asp">আকার</label><select id="asp"><option value="">স্টাইল অনুযায়ী</option><option value="p">লম্বা</option><option value="s">বর্গাকার</option><option value="l">আড়াআড়ি</option></select></div>
+ <div><label for="wt">রেখার মোটা-চিকন</label><input type="range" id="wt" min="0.5" max="2.5" step="0.1" value="1"></div>
+ <div class="row"><div><label for="col">রং</label><input type="color" id="col" value="#111111"></div><div><label for="seed">ডিজাইন নম্বর</label><input type="number" id="seed" value="1" min="1"></div></div>
+ <button class="p" id="rnd">নতুন রূপ বানাও</button>
+ <details open><summary>ডিজাইন বদলানোর স্লাইডার</summary><div class="sl" id="sl"></div>
+  <div><label for="ct">কোণার অলংকারের ধরন</label><select id="ct"></select></div>
+  <label class="chk"><input type="checkbox" id="mono"> সব অংশে আমার বাছাই করা রং</label>
+  <div class="row"><button id="shuf">স্লাইডার এলোমেলো</button><button id="rst">আসল রূপ</button></div></details>
+ <div><label for="mode">কী নেবেন</label><select id="mode"><option value="group">গ্রুপ (সেট)</option><option value="single">সিঙ্গেল</option></select></div>
+ <div id="setbox" style="border:2px solid var(--acc);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px">
+  <div><label for="num">সেটে কয়টি ডিজাইন</label><select id="num"><option>2</option><option>4</option><option selected>6</option><option>8</option><option>12</option></select></div>
+  <label class="chk"><input type="checkbox" id="mixc"> সব ক্যাটাগরি থেকে মিশিয়ে</label>
+  <div class="row"><button id="pick">এই ফ্রেম সেটে যোগ করো</button><button id="clr" hidden>বাছাই মুছো</button></div>
+  <button class="p" id="pack">পুরো সেট ডাউনলোড (সেট + আলাদা, ZIP)</button>
+  <div><span class="lb">শুধু সেট: সব ডিজাইন এক ফাইলে, এক আর্টবোর্ডে</span><div class="row"><button data-s="set" data-f="svg">সেট SVG</button><button data-s="set" data-f="eps">সেট EPS+JPG</button><button data-s="set" data-f="png">সেট PNG</button></div></div>
+  <div><span class="lb">শুধু আলাদা আলাদা ফাইল</span><div class="row"><button data-s="each" data-f="svg">আলাদা SVG (ZIP)</button><button data-s="each" data-f="eps">আলাদা EPS+JPG (ZIP)</button></div></div>
+ </div>
+ <div><span class="lb">উপরে বড় করে দেখানো একটি ফ্রেম সেভ</span><div class="row"><button data-s="one" data-f="svg">SVG</button><button data-s="one" data-f="eps">EPS+JPG</button><button data-s="one" data-f="png">PNG</button></div></div>
+ <div><label for="fname">ফাইলের নাম (খালি রাখলে বাছাই করা ফ্রেমের নামে)</label><input type="text" id="fname" maxlength="60" style="width:100%;box-sizing:border-box;font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px"></div>
+ <div id="msg" role="status"></div>
+</div>
+<div class="views"><div class="stage" id="stage"></div><h2 id="sh"></h2><div class="stage set" id="set"></div></div>
+</div>
+<h2 id="gh"></h2>
+<div class="gal" id="gal"></div>
+<p class="note">১৯৪টি স্টাইল। প্রতিবার পেজ খুললে স্লাইডার আর ডিজাইন এলোমেলোভাবে বসে, তাই দুজনের ফলাফল হুবহু মিলে যাওয়ার সম্ভাবনা খুবই কম। স্লাইডার শূন্যে রাখলে ("আসল রূপ") মিল আসতে পারে। সিমলেস বর্ডারে জোড়া ঠিক রাখতে আকৃতি বদলানোর স্লাইডার কাজ করে না, শুধু রং ও রেখা বদলায়। প্রতিটি ডিজাইন SVG আর EPS-এ আলাদা গ্রুপ করা থাকে। EPS ফাইল Illustrator-এ খুলুন, ছবি দেখার সাধারণ অ্যাপে ফাঁকা দেখাতে পারে। ওয়াটারকালার আর টেক্সচার ধরনের ফ্রেম ফ্ল্যাট রঙের ভেক্টর, আসল জলরং নয়। কিছু ডিজাইনে সাদা অংশ আছে। Adobe Stock-এর নিয়মে জেনারেটিভ AI দিয়ে পুরো বা আংশিক বানানো কাজে "Created using generative AI tools" টিক দিতে হয়। এই টুলের কোড AI-এর লেখা, তাই টিক লাগবে না এমন নিশ্চয়তা নেই। সন্দেহ থাকলে টিক দিন। আপলোডের আগে প্রতিটি ফাইল নিজে খুলে দেখুন।</p>
+</div>
+<script>
+const $=id=>document.getElementById(id),PI=Math.PI,TAU=2*PI;
+const f=n=>+n.toFixed(2);
+function rng(s){let a=(s*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,1|a);t=(t+Math.imul(t^t>>>7,61|t))^t;return((t^t>>>14)>>>0)/4294967296}}
+/* ---- vector core: commands ['M',x,y] ['L',x,y] ['C',..6] ['Z'] ---- */
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],len=a=>Math.hypot(a[0],a[1]),norm=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l]};
+const bz=(c,t)=>{const u=1-t;return[0,1].map(i=>u*u*u*c[0][i]+3*u*u*t*c[1][i]+3*u*t*t*c[2][i]+t*t*t*c[3][i])};
+function fit(p,out,t1,t2,depth=0){const n=p.length,a=p[0],b=p[n-1];if(n<2)return;
+ const d=norm(sub(b,a));if(len(sub(b,a))>.5&&p.every(q=>{const v=sub(q,a);return Math.abs(v[0]*d[1]-v[1]*d[0])<.12})){out.push(['L',...b]);return}
+ t1=t1||norm(sub(p[1],a));t2=t2||norm(sub(p[n-2],b));
+ const u=[0];for(let i=1;i<n;i++)u.push(u[i-1]+len(sub(p[i],p[i-1])));u.forEach((v,i)=>u[i]=v/u[n-1]);
+ let c00=0,c01=0,c11=0,x0=0,x1=0;u.forEach((t,i)=>{const s=1-t,A=mul(t1,3*s*s*t),B=mul(t2,3*s*t*t),r=sub(p[i],bz([a,a,b,b],t));c00+=dot(A,A);c01+=dot(A,B);c11+=dot(B,B);x0+=dot(A,r);x1+=dot(B,r)});
+ const det=c00*c11-c01*c01,L=len(sub(b,a));let al=det?(x0*c11-x1*c01)/det:0,be=det?(c00*x1-c01*x0)/det:0;if(al<1e-3||be<1e-3||al>u[n-1]*0+L*1.5||be>L*1.5)al=be=L/3;
+ const c=[a,add(a,mul(t1,al)),add(b,mul(t2,be)),b];let max=0,at=n>>1;u.forEach((t,i)=>{const e=len(sub(bz(c,t),p[i]));if(e>max){max=e;at=i}});
+ if(max<.45||n<4||depth>9){out.push(['C',...c[1],...c[2],...b]);return}
+ at=Math.max(1,Math.min(n-2,at));const tm=norm(sub(p[at-1],p[at+1]));
+ fit(p.slice(0,at+1),out,t1,tm,depth+1);fit(p.slice(at),out,mul(tm,-1),t2,depth+1)}
+function clean(p){return p.filter((q,i)=>!i||len(sub(q,p[i-1]))>.05)}
+/* offset both sides, then refit to smooth curves */
+function ribbon(pts,w,closed){let p=clean(pts);if(closed&&len(sub(p[0],p[p.length-1]))<.1)p.pop();const n=p.length,L=[],R=[],corner=[];
+ for(let i=0;i<n;i++){const a=closed?p[(i-1+n)%n]:p[Math.max(0,i-1)],c=closed?p[(i+1)%n]:p[Math.min(n-1,i+1)];
+  let d1=norm(sub(p[i],a)),d2=norm(sub(c,p[i]));if(!len(sub(p[i],a)))d1=d2;if(!len(sub(c,p[i])))d2=d1;
+  const n1=[-d1[1],d1[0]],m=norm(add(n1,[-d2[1],d2[0]])),k=1/Math.max(.35,dot(m,n1)),h=(typeof w=='function'?w(i/(n-1)):w)/2;
+  L.push(add(p[i],mul(m,h*k)));R.push(add(p[i],mul(m,-h*k)));corner.push(dot(d1,d2)<.85)}
+ const run=(s,cs,lead)=>{const out=[lead,...s[0]].length?[[lead,...s[0]]]:[];let st=0;for(let i=1;i<s.length;i++)if(cs[i]||i==s.length-1){fit(s.slice(st,i+1),out);st=i}return out};
+ if(closed){let k=corner.indexOf(true);if(k<0)k=0;const rot=a=>[...a.slice(k),...a.slice(0,k),a[k]];const cs=rot(corner);
+  return [...run(rot(L),cs,'M'),['Z'],...run(rot(R).reverse(),cs.slice().reverse(),'M'),['Z']]}
+ const A=run(L,corner,'M'),B=run(R.slice().reverse(),corner.slice().reverse(),'L');return[...A,...B,['Z']]}
+const poly=p=>[['M',...p[0]],...p.slice(1).map(q=>['L',...q]),['Z']];
+function circle(x,y,r){const k=.5523*r;return[['M',x+r,y],['C',x+r,y+k,x+k,y+r,x,y+r],['C',x-k,y+r,x-r,y+k,x-r,y],['C',x-r,y-k,x-k,y-r,x,y-r],['C',x+k,y-r,x+r,y-k,x+r,y],['Z']]}
+/* samplers */
+const seg=(a,b,n=2)=>Array.from({length:n+1},(_,i)=>add(a,mul(sub(b,a),i/n)));
+const arc=(x,y,rx,ry,a0,a1,n=40)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return[x+rx*Math.cos(a),y+ry*Math.sin(a)]});
+const cub=(a,b,c,d,n=30)=>Array.from({length:n+1},(_,i)=>bz([a,b,c,d],i/n));
+const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+/* rectangle with a shaped corner: kind = sq|notch|scoop|round|cut|step */
+function cornered(x,y,w,h,r,kind){const C=[[x,y,1,1],[x+w,y,-1,1],[x+w,y+h,-1,-1],[x,y+h,1,-1]],out=[];
+ C.forEach(([cx,cy,sx,sy],i)=>{const P=(u,v)=>[cx+sx*u,cy+sy*v];let q;
+  if(kind=='notch')q=[P(0,r),P(r,r),P(r,0)];else if(kind=='cut')q=[P(0,r),P(r,0)];else if(kind=='step')q=[P(0,r),P(r*.5,r),P(r*.5,r*.5),P(r,r*.5),P(r,0)];
+  else if(kind=='scoop')q=Array.from({length:17},(_,j)=>{const a=PI/2*(1-j/16);return P(r*Math.cos(a),r*Math.sin(a))});
+  else if(kind=='round')q=Array.from({length:17},(_,j)=>{const a=PI/2*j/16;return P(r-r*Math.cos(a),r-r*Math.sin(a))});
+  else q=[P(0,0)];
+  if(i%2)q.reverse();out.push(...q)});return out}
+/* mirror a point list into the four corners */
+const four=(W,H,pts)=>[pts,pts.map(p=>[W-p[0],p[1]]),pts.map(p=>[p[0],H-p[1]]),pts.map(p=>[W-p[0],H-p[1]])];
+/* tapered curl: starts heading ang, curls with growing curvature */
+function curl(x,y,ang,L,turn,n=60){const p=[[x,y]];let a=ang;for(let i=1;i<=n;i++){const t=i/n;a+=turn*(3*t*t)/n;x+=Math.cos(a)*L/n;y+=Math.sin(a)*L/n;p.push([x,y])}return p}
+const taper=w=>t=>Math.max(.5,w*(1-t*.8));
+function leaf(x,y,ang,l,wd){const d=[Math.cos(ang),Math.sin(ang)],n=[-d[1],d[0]],e=add([x,y],mul(d,l)),m=(k,s)=>add(add([x,y],mul(d,l*k)),mul(n,wd*s));return[['M',x,y],['C',...m(.25,1),...m(.65,.8),...e],['C',...m(.65,-.8),...m(.25,-1),x,y],['Z']]}
+const spark=(x,y,r,k=4,inner=.3)=>poly(Array.from({length:k*2},(_,i)=>{const a=-PI/2+i*PI/k,q=i%2?r*inner:r;return[x+q*Math.cos(a),y+q*Math.sin(a)]}));
+/* ---- frame families ---- */
+const M=50;
+const line={name:'রেখা ফ্রেম',vars:['ডাবল রেখা','খাঁজ কোণা','কোণায় চৌকো','L ব্র্যাকেট','আর্ট ডেকো ধাপ','হীরা কোণা','ডট বর্ডার','বাঁকা কোণা'],
+make(v,W,H,R,w){const o=[],r=25+R()*30,g=10+R()*14,iw=W-2*M,ih=H-2*M;const S=(p,t=3,c=true)=>o.push(ribbon(p,t*w,c));
+ const box=(d,k='sq',rr=r,t=3)=>S(cornered(M+d,M+d,iw-2*d,ih-2*d,rr,k),t);
+ if(v==0){box(0,'sq',0,4+R()*3);box(g,'sq',0,1.8);if(R()>.5)box(g*1.7,'sq',0,1.8)}
+ if(v==1){box(0,'notch');box(g,'notch',r,2)}
+ if(v==2){box(g,'sq',0,3);box(g+9,'sq',0,1.5);const s=g+10+R()*8;four(W,H,rect(M+g-s/2,M+g-s/2,s,s)).forEach((q,i)=>{S(q,3);o.push(circle(i%2?W-M-g:M+g,i>1?H-M-g:M+g,s/6))})}
+ if(v==3){box(g,'sq',0,2);const l=50+R()*70;for(const d of[0,g*2])four(W,H,[[M+d,M+d+l],[M+d,M+d],[M+d+l,M+d]]).forEach(q=>S(q,d?2:5,false))}
+ if(v==4){box(0,'step',r*1.6);box(g,'step',r*1.6,1.8)}
+ if(v==5){box(g,'sq',0,2.5);box(g+10,'cut',r,1.5);const s=12+R()*14;four(W,H,[[M+g,M+g-s],[M+g+s,M+g],[M+g,M+g+s],[M+g-s,M+g]]).forEach(q=>S(q,3))}
+ if(v==6){const st=13+R()*6,d=g+8;[[M+d,M+d,W-M-d,M+d],[M+d,H-M-d,W-M-d,H-M-d],[M+d,M+d,M+d,H-M-d],[W-M-d,M+d,W-M-d,H-M-d]].forEach(([a,b,c,e])=>{const n=Math.round(Math.hypot(c-a,e-b)/st);for(let i=0;i<=n;i++)o.push(circle(a+(c-a)*i/n,b+(e-b)*i/n,2*w))});four(W,H,[[M,M+60],[M,M],[M+60,M]]).forEach(q=>S(q,4,false))}
+ if(v==7){box(0,'scoop',r*1.4);box(g,'scoop',r*1.4,1.8)}
+ return o}};
+const orn={name:'অলংকৃত ফ্রেম',vars:['স্ক্রল কোণা','পাতা কোণা','ক্যালিগ্রাফি','রাজকীয়','ভিনটেজ','ফুল কোণা'],
+make(v,W,H,R,w){const o=[],S=(p,t,c)=>o.push(ribbon(p,c?t:taper(t),c)),L=120+R()*70+(v==3?40:0),tu=4+R()*1.8,x=M+14,y=M+14;
+ const both=(fn)=>{for(const flip of[0,1]){const P=p=>flip?[y+(p[1]-y)+(x-y),x+(p[0]-x)+(y-x)]:p;fn(P)}};
+ const put=(shape)=>{for(const c of shape){const mk=(sx,sy)=>c.map(k=>{const r=[k[0]];for(let i=1;i<k.length;i+=2)r.push(sx?W-k[i]:k[i],sy?H-k[i+1]:k[i+1]);return r});o.push(mk(0,0),mk(1,0),mk(0,1),mk(1,1))}};
+ const C=[];
+ both(P=>{const T=(p,t)=>C.push(ribbon(p.map(P),taper(t*w),false));const lf=(px,py,a,l,wd)=>{const b=P([px,py]),e=P([px+Math.cos(a)*l,py+Math.sin(a)*l]);C.push(leaf(...b,Math.atan2(e[1]-b[1],e[0]-b[0]),l,wd))};
+  T(curl(x+8,y+8,.02,L,tu),9);
+  if(v!=1)T(curl(x+L*.35,y+9,-.1,L*.4,-tu*.9),6);
+  if(v==2||v==3)T(curl(x+L*.55,y+12,.5,L*.5,tu*1.1),5);
+  if(v==1||v==3||v==4)for(let i=1;i<=(v==1?4:3);i++)lf(x+i*L*.19,y+10,.55+R()*.25,34-i*3,11-i);
+  if(v==4)T(curl(x+12,y+12,.75,L*.45,-tu),5)});
+ if(v==5){for(let i=0;i<6;i++)C.push(leaf(x+16,y+16,i*PI/3+R(),24,10));C.push(circle(x+16,y+16,6))}else C.push(leaf(x+6,y+6,PI/4,48+R()*20,12),circle(x+6,y+6,6*w));
+ put(C);
+ const e=M+14+L*.82,d=10;[[[e,M+d],[W-e,M+d]],[[e,H-M-d],[W-e,H-M-d]],[[M+d,e],[M+d,H-e]],[[W-M-d,e],[W-M-d,H-e]]].forEach(([a,b])=>{S(seg(a,b),3*w,false);o.pop();o.push(ribbon(seg(a,b),3*w,false))});
+ const q=M+d+14;[[[e,q],[W-e,q]],[[e,H-q],[W-e,H-q]],[[q,e],[q,H-e]],[[W-q,e],[W-q,H-e]]].forEach(([a,b])=>o.push(ribbon(seg(a,b),1.4*w,false)));
+ if(v>=2)[[W/2,M+d,0],[W/2,H-M-d,PI]].forEach(([cx,cy,a])=>{const s=a?-1:1;for(const k of[-1,1])o.push(ribbon(curl(cx,cy,k>0?0:PI,70,-k*s*4.6),taper(7*w),false));o.push(leaf(cx,cy,-s*PI/2,34,11))});
+ return o}};
+const label={name:'লেবেল / ব্যাজ',vars:['ব্র্যাকেট প্লেক','খাঁজ লেবেল','গোল খাঁজ','শিল্ড','ডিম্বাকৃতি','খিলান','আট-কোণা তারা','ঢেউ প্লেক'],
+make(v,W,H,R,w){const o=[],cx=W/2,cy=H/2,a=W/2-M,b=H/2-M,k=.06+R()*.08;let p;
+ if(v==0){const q=[...cub([cx,cy-b],[cx+a*.15,cy-b],[cx+a*.1,cy-b*(1-k)],[cx+a*.3,cy-b*(1-k)]),...seg([cx+a*.3,cy-b*(1-k)],[cx+a*.82,cy-b*(1-k)],8),...cub([cx+a*.82,cy-b*(1-k)],[cx+a*.8,cy-b*.72],[cx+a*.88,cy-b*.68],[cx+a,cy-b*.68]),...seg([cx+a,cy-b*.68],[cx+a,cy],8)];
+  const m=q.map(([x,y])=>[x,2*cy-y]).reverse(),h=[...q,...m];p=[...h,...h.map(([x,y])=>[2*cx-x,y]).reverse()]}
+ if(v==1)p=cornered(M,M,2*a,2*b,a*(.12+R()*.15),'step');
+ if(v==2)p=cornered(M,M,2*a,2*b,a*(.15+R()*.2),'scoop');
+ if(v==3){const s=[...cub([cx,M],[cx+a*.45,M+b*k*2],[cx+a*.7,M+b*k],[cx+a,M+b*k*1.5]),...cub([cx+a,M+b*k*1.5],[cx+a*(1.02),cy+b*.35],[cx+a*.65,cy+b*.75],[cx,cy+b])];p=[...s,...s.map(([x,y])=>[2*cx-x,y]).reverse()]}
+ if(v==4)p=arc(cx,cy,a,b,0,TAU,120);
+ if(v==5){const r=a,top=M+b*(.45+R()*.3);p=[...arc(cx,top,r,top-M,PI,TAU,60),...seg([cx+a,top],[cx+a,H-M],8),...seg([cx+a,H-M],[cx-a,H-M],8),...seg([cx-a,H-M],[cx-a,top],8)]}
+ if(v==6){const r=Math.min(a,b),n=8,in_=.76+R()*.1;p=Array.from({length:16},(_,i)=>{const t=i*PI/8,q=i%2?r*in_:r;return[cx+q*Math.cos(t),cy+q*Math.sin(t)]})}
+ if(v==7){const n=6+2*Math.floor(R()*4);p=Array.from({length:360},(_,i)=>{const t=i/360*TAU,m=.93+.07*Math.abs(Math.sin(n*t/2)),c=Math.cos(t),s=Math.sin(t),e=.7;return[cx+a*m*Math.sign(c)*Math.abs(c)**e,cy+b*m*Math.sign(s)*Math.abs(s)**e]})}
+ p=clean(p);const sc=(k,q=p)=>q.map(([x,y])=>[cx+(x-cx)*(a-k)/a,cy+(y-cy)*(b-k)/b]);
+ o.push(ribbon(p,5*w,true),ribbon(sc(16+R()*8),1.8*w,true));if(R()>.5)o.push(ribbon(sc(36),1.4*w,true));return o}};
+const doodle={name:'হাতে আঁকা ডুডল',vars:['ঢেউ','স্ক্যালপ','লুপ কয়েল','ছোট দাগ','রোদ রশ্মি','ডাকটিকিট','ফিতা বো','গোল স্ক্যালপ'],
+make(v,W,H,R,w){const o=[],x0=M+25,y0=M+25,x1=W-x0,y1=H-y0,T=(p,t,c=true)=>o.push(ribbon(p,t*w,c)),ph=R()*TAU;
+ const around=(fn,step=3,j=0)=>{const C=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],out=[];let s=0;C.forEach((a,i)=>{const b=C[(i+1)%4],d=sub(b,a),l=len(d),u=norm(d),n=[u[1],-u[0]],m=Math.round(l/step);for(let k=0;k<m;k++){const t=k/m,[off,al]=fn(t,l,s+t*l);out.push(add(add(a,mul(u,t*l+al)),mul(n,off+Math.sin((s+t*l)*.03+ph)*j)))}s+=l});return out};
+ const wave=38+R()*30,amp=6+R()*8;
+ if(v==0){T(around(t=>[0,0],0+3).map((q,i)=>q),0);o.pop();T(around((t,l)=>[amp*Math.sin(t*Math.round(l/wave)*TAU),0]),5);if(R()>.5)T(rect(x0+28,y0+28,x1-x0-56,y1-y0-56),2.5)}
+ if(v==1){T(around((t,l)=>[amp*1.8*Math.abs(Math.sin(t*Math.round(l/wave)*PI)),0]),4.5);T(rect(x0+18,y0+18,x1-x0-36,y1-y0-36),3)}
+ if(v==2){const rr=amp+6,per=rr*3.6;T(around((t,l)=>{const a=t*Math.round(l/per)*TAU;return[rr*(1-Math.cos(a)),-rr*1.3*Math.sin(a)]},2),3.5)}
+ if(v==3){T(around(()=>[0,0],14,1.6),4);const d=24;for(const [a,b,dx,dy,n]of[[[x0,y0],[x1,y0],0,-1],[[x0,y1],[x1,y1],0,1],[[x0,y0],[x0,y1],-1,0],[[x1,y0],[x1,y1],1,0]]){const m=Math.round(len(sub(b,a))/d);for(let i=0;i<=m;i++){const q=add(a,mul(sub(b,a),i/m)),l=12+R()*12;o.push(ribbon(seg(add(q,[dx*9,dy*9]),add(q,[dx*(9+l)+(R()-.5)*5,dy*(9+l)+(R()-.5)*5])),taper(7*w),false))}}}
+ if(v==4){const cx=W/2,cy=H/2;T(cornered(x0+35,y0+35,x1-x0-70,y1-y0-70,20,'round'),3);for(const [px,py]of[[x0+35,y0+35],[x1-35,y0+35],[x1-35,y1-35],[x0+35,y1-35]]){const base=Math.atan2(py-cy,px-cx);for(let i=-2;i<=2;i++){const a=base+i*.33,l=28+R()*16;o.push(ribbon(seg([px+Math.cos(a)*20,py+Math.sin(a)*20],[px+Math.cos(a)*(20+l),py+Math.sin(a)*(20+l)]),taper(8*w),false))}}}
+ if(v==5){const s=30+R()*18;T(around((t,l)=>{const u=(t*Math.round(l/s))%1;return[u>.3&&u<.7?-11*Math.sin((u-.3)/.4*PI):0,0]},2),4)}
+ if(v==6){const cx=W/2,t=around(t=>[Math.sin(t*14*PI)*5,0]);T(t,4);if(R()>.3)T(cornered(x0+20,y0+20,x1-x0-40,y1-y0-40,18,'scoop'),2);for(const k of[-1,1]){o.push(ribbon([...cub([cx,y0],[cx+k*40,y0-55],[cx+k*85,y0-30],[cx+k*60,y0]),...cub([cx+k*60,y0],[cx+k*45,y0+20],[cx+k*15,y0+5],[cx,y0])],5*w,false),ribbon(cub([cx,y0],[cx+k*25,y0+20],[cx+k*15,y0+45],[cx+k*48,y0+65]),taper(6*w),false))}o.push(circle(cx,y0,9*w))}
+ if(v==7){const cx=W/2,cy=H/2,a=(x1-x0)/2,b=(y1-y0)/2,n=26+Math.floor(R()*16);const q=(k)=>Array.from({length:720},(_,i)=>{const t=i/720*TAU,m=k+.035*Math.abs(Math.sin(n*t/2));return[cx+a*m*Math.cos(t),cy+b*m*Math.sin(t)]});T(q(.97),4);T(arc(cx,cy,a*.88,b*.88,0,TAU,120),2.5);if(R()>.5)for(let i=0;i<n;i++){const t=(i+.5)/n*TAU;o.push(circle(cx+a*.925*Math.cos(t),cy+b*.925*Math.sin(t),3.5*w))}}
+ return o}};
+const grunge={name:'গ্রাঞ্জ ফ্রেম',vars:['হালকা খসখসে','মোটা রুক্ষ','কালি ছিটা','ডাবল ব্রাশ'],
+make(v,W,H,R,w){const o=[];const rough=(d,amp,step)=>{const C=[[M+d,M+d],[W-M-d,M+d],[W-M-d,H-M-d],[M+d,H-M-d]],out=[];C.forEach((a,i)=>{const b=C[(i+1)%4],u=norm(sub(b,a)),l=len(sub(b,a)),m=Math.round(l/step);let drift=0;for(let k=0;k<m;k++){drift=drift*.85+(R()-.5)*amp;const bite=R()<.035?(R()*amp*4):0;out.push(add(add(a,mul(u,k*l/m)),mul([-u[1],u[0]],drift+(R()-.5)*amp*.7+bite)))}});return out};
+ const ring=(d,t,amp)=>o.push([...poly(rough(d,amp,6)),...poly(rough(d+t,amp,6).reverse())]);
+ const blob=(x,y,r)=>poly(Array.from({length:9},(_,i)=>{const a=i/9*TAU,q=r*(.55+R()*.8);return[x+q*Math.cos(a),y+q*Math.sin(a)]}));
+ const splat=(n,band,big)=>{for(let i=0;i<n;i++){const s=Math.floor(R()*4),t=R(),d=R()*R()*band,x=s<2?M+t*(W-2*M):s==2?M+d:W-M-d,y=s>=2?M+t*(H-2*M):s==0?M+d:H-M-d;o.push(blob(x,y,.8+R()*R()*R()*big))}};
+ if(v==0){ring(0,14*w,5);splat(90,45,6)}
+ if(v==1){ring(0,36*w,11);splat(220,75,11)}
+ if(v==2){ring(0,18*w,8);splat(650,120,16)}
+ if(v==3){ring(0,16*w,7);ring(34,6*w,4);splat(130,60,5)}
+ return o}};
+const div={name:'ডিভাইডার',wide:true,vars:['স্ক্রল','স্নোফ্লেক','হীরা','তারা','পাতা','ডেকো রেখা'],
+make(v,W,H,R,w){const o=[],cx=W/2,cy=H/2,end=W/2-M,gap=60+R()*50;
+ for(const s of[-1,1]){const P=(x,y)=>[cx+s*x,cy+y],S=(p,t)=>o.push(ribbon(p.map(q=>P(...q)),t,false)),lf=(x,y,a,l,wd)=>o.push(leaf(...P(x,y),s>0?a:PI-a,l,wd));
+  if(v==0){S(curl(0,0,.0,gap*2.4,-4.8),taper(9*w));S(curl(0,0,.05,gap*1.8,4.6),taper(7*w));S(cub([gap*1.3,0],[gap*2,-14],[end*.7,8],[end,0]),t=>Math.max(.6,5*w*(1-t)))}
+  else{S(seg([gap,0],[end,0]),t=>Math.max(.8,(v==5?3:5)*w*(1-t*.7)));if(v==5){S(seg([gap+20,-12],[end*.75,-12]),2*w);S(seg([gap+20,12],[end*.75,12]),2*w)}
+   o.push(spark(...P(end+10,0),10+R()*6,4,.35));
+   if(v==4)for(let i=0;i<5;i++)for(const d of[-1,1])lf(gap+i*34,0,d*.6,34-i*4,11-i)
+   else if(v!=5)o.push(circle(...P(gap-12,0),4.5*w))}}
+ if(v==0||v==4){o.push(leaf(cx,cy,-PI/2,38,13),leaf(cx,cy,PI/2,28,10),circle(cx,cy,8*w))}
+ if(v==1){const r=34+R()*12,pos=.45+R()*.25;for(let i=0;i<6;i++){const a=i*PI/3-PI/2,d=[Math.cos(a),Math.sin(a)];o.push(ribbon(seg([cx,cy],[cx+d[0]*r,cy+d[1]*r]),5*w,false));for(const k of[-.75,.75]){const b=[cx+d[0]*r*pos,cy+d[1]*r*pos];o.push(ribbon(seg(b,[b[0]+Math.cos(a+k)*r*.33,b[1]+Math.sin(a+k)*r*.33]),3.5*w,false))}}}
+ if(v==2||v==5){const r=26+R()*18;for(const k of[1,.55])o.push(ribbon([[cx,cy-r*k],[cx+r*k,cy],[cx,cy+r*k],[cx-r*k,cy]],3*w,true));o.push(spark(cx,cy,r*.3,4,.4));for(const s of[-1,1])o.push(spark(cx+s*(r+17),cy,9,4,1/1.4))}
+ if(v==3){o.push(spark(cx,cy,48,8,.28+R()*.2));for(const s of[-1,1])o.push(spark(cx+s*72,cy,16,4,.25))}
+ return o}};
+/* ---- drawing kit for the style catalogue ---- */
+const mix=(c,t)=>'#'+[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16);return Math.round(v+(255-v)*t).toString(16).padStart(2,'0')}).join('');
+const area=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0);
+const orient=(p,pos)=>(area(p)>0)==pos?p:p.slice().reverse();
+const mapCmd=(p,fn)=>{const r=p.map(c=>{const q=[c[0]];for(let i=1;i<c.length;i+=2)q.push(...fn(c[i],c[i+1]));return q});r.col=p.col;return r};
+const ell=(x,y,rx,ry,n=120)=>arc(x,y,rx,ry,0,TAU,n).slice(0,-1);
+const ngon=(x,y,rx,ry,n,rot=-PI/2)=>Array.from({length:n},(_,i)=>[x+rx*Math.cos(rot+i*TAU/n),y+ry*Math.sin(rot+i*TAU/n)]);
+const starPts=(x,y,r,n,inner,rot=-PI/2)=>Array.from({length:n*2},(_,i)=>{const a=rot+i*PI/n,q=i%2?r*inner:r;return[x+q*Math.cos(a),y+q*Math.sin(a)]});
+const dense=(p,step=8,closed=true)=>{const o=[];for(let i=0;i<p.length-(closed?0:1);i++){const a=p[i],b=p[(i+1)%p.length],n=Math.max(1,Math.ceil(len(sub(b,a))/step));for(let j=0;j<n;j++)o.push(add(a,mul(sub(b,a),j/n)))}if(!closed)o.push(p[p.length-1]);return o};
+const superE=(x,y,a,b,e,n=200)=>Array.from({length:n},(_,i)=>{const t=i/n*TAU,c=Math.cos(t),s=Math.sin(t);return[x+a*Math.sign(c)*Math.abs(c)**e,y+b*Math.sign(s)*Math.abs(s)**e]});
+const scallop=(x,y,rx,ry,n,d,m=n*14)=>Array.from({length:m},(_,i)=>{const t=i/m*TAU,q=1+d*Math.abs(Math.sin(n*t/2));return[x+rx*q*Math.cos(t),y+ry*q*Math.sin(t)]});
+const archPts=(x0,y0,x1,y1,rise)=>[...arc((x0+x1)/2,y0+rise,(x1-x0)/2,rise,PI,TAU,60),...seg([x1,y0+rise],[x1,y1],30).slice(1),...seg([x1,y1],[x0,y1],30).slice(1),...seg([x0,y1],[x0,y0+rise],30).slice(1,-1)];
+/* pointed (mihrab) arch */
+const pointed=(x0,y0,x1,y1,rise,pinch=0)=>{const cx=(x0+x1)/2,s=y0+rise,L=cub([x0,s],[x0-pinch,s-rise*.6],[cx-(x1-x0)*.12,y0+rise*.3],[cx,y0],40),Rr=L.map(([x,y])=>[x0+x1-x,y]).reverse();return[...L,...Rr.slice(1),...seg([x1,s],[x1,y1],30).slice(1),...seg([x1,y1],[x0,y1],30).slice(1),...seg([x0,y1],[x0,s],30).slice(1,-1)]};
+const heart=(x,y,s,n=160)=>Array.from({length:n},(_,i)=>{const t=i/n*TAU;return[x+s*16*Math.sin(t)**3/16,y-s*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16]});
+
+function Kit(W,H,R,w,col){
+ const k={W,H,R,w,col,cx:W/2,cy:H/2,o:[],m:50};const o=k.o;
+ const put=(p,c)=>{p.col=c||col;o.push(p);return p};
+ k.S=(p,t=3,cl=true,c)=>put(ribbon(p,typeof t=='function'?s=>t(s)*w:t*w,cl),c);
+ k.T=(p,t,c)=>put(ribbon(p,taper(t*w),false),c);
+ k.F=(p,c)=>put(poly(p),c);
+ k.C=(cmds,c)=>put(cmds,c);
+ k.D=(x,y,r,c)=>put(circle(x,y,r),c);
+ k.ring=(outer,holes=[],c)=>put([...poly(orient(outer,true)),...holes.flatMap(h=>poly(orient(h,false)))],c);
+ k.box=(d,kind='sq',r=0,t=3,c)=>k.S(cornered(d,d,W-2*d,H-2*d,r,kind),t,true,c);
+ k.inset=(p,d,x=k.cx,y=k.cy)=>{const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),a=(Math.max(...xs)-Math.min(...xs))/2,b=(Math.max(...ys)-Math.min(...ys))/2;return p.map(([px,py])=>[x+(px-x)*(a-d)/a,y+(py-y)*(b-d)/b])};
+ const copy=(fn,maps)=>{const n=o.length;fn();const made=o.slice(n);maps.forEach(m=>made.forEach(p=>o.push(mapCmd(p,m))))};
+ k.m4=fn=>copy(fn,[(x,y)=>[W-x,y],(x,y)=>[x,H-y],(x,y)=>[W-x,H-y]]);
+ k.mx=fn=>copy(fn,[(x,y)=>[W-x,y]]);
+ k.rot4=fn=>copy(fn,[1,2,3].map(i=>(x,y)=>{const a=i*PI/2,dx=x-k.cx,dy=y-k.cy;return[k.cx+dx*Math.cos(a)-dy*Math.sin(a),k.cy+dx*Math.sin(a)+dy*Math.cos(a)]}));
+ k.turn=(pts,x,y,a)=>pts.map(([px,py])=>[x+(px-x)*Math.cos(a)-(py-y)*Math.sin(a),y+(px-x)*Math.sin(a)+(py-y)*Math.cos(a)]);
+ k.along=(pts,step,fn)=>{let acc=step/2,i=0;for(let j=1;j<pts.length;j++){const a=pts[j-1],b=pts[j],l=len(sub(b,a));if(!l)continue;const u=norm(sub(b,a));while(acc<=l){fn(add(a,mul(u,acc)),Math.atan2(u[1],u[0]),i++);acc+=step}acc-=l}};
+ k.leaf=(x,y,a,l,wd,c,vein)=>{put(leaf(x,y,a,l,wd),c);if(vein)k.T([[x+Math.cos(a)*3,y+Math.sin(a)*3],[x+Math.cos(a)*l*.8,y+Math.sin(a)*l*.8]],wd*.18,'#ffffff')};
+ /* stem with foliage. kind: leaf | euc | herb | berry | trop | vine | bare | twig | tiny */
+ k.stem=(pts,kind='leaf',s=1,c,t=2.5)=>{k.S(pts,t,false,c);const gap={euc:30,herb:12,berry:34,trop:58,vine:46,bare:999,twig:44,tiny:20}[kind]||28;
+  k.along(pts,gap*s,([x,y],a,i)=>{const d=i%2?1:-1,j=(R()-.5)*.35;
+   if(kind=='leaf')k.leaf(x,y,a+d*(.75+j),30*s,10*s,c);
+   else if(kind=='tiny')k.leaf(x,y,a+d*(.9+j),16*s,6*s,c);
+   else if(kind=='euc'){const px=x+Math.cos(a+d*1.4)*13*s,py=y+Math.sin(a+d*1.4)*13*s;k.S(ell(px,py,12*s*(.8+R()*.4),11*s,40),2,true,c)}
+   else if(kind=='herb'){for(const e of[-1,1])k.T(seg([x,y],[x+Math.cos(a+e*.8)*15*s,y+Math.sin(a+e*.8)*15*s]),3*s,c)}
+   else if(kind=='berry'){const ex=x+Math.cos(a+d*1)*24*s,ey=y+Math.sin(a+d*1)*24*s;k.S(seg([x,y],[ex,ey]),1.4,false,c);k.D(ex,ey,5.5*s,c);k.leaf(x,y,a-d*.8,24*s,8*s,c)}
+   else if(kind=='trop')k.leaf(x,y,a+d*(.8+j),62*s,24*s,c,true);
+   else if(kind=='vine'){k.T(curl(x,y,a+d*.9,44*s,d*5),3.5*s,c);k.leaf(x,y,a-d*.9,22*s,9*s,c)}
+   else if(kind=='twig'){const b=a+d*(.6+j),ex=x+Math.cos(b)*30*s,ey=y+Math.sin(b)*30*s;k.T(seg([x,y],[ex,ey]),4*s,c);k.T(seg([(x+ex)/2,(y+ey)/2],[(x+ex)/2+Math.cos(b+d*.8)*12*s,(y+ey)/2+Math.sin(b+d*.8)*12*s]),2.5*s,c)}})};
+ k.flower=(x,y,r,n=5,c,style='solid')=>{const rot=R()*TAU;for(let i=0;i<n;i++){const a=rot+i*TAU/n;
+   if(style=='line')k.S(dense([[x,y],...cub([x,y],[x+Math.cos(a-.6)*r*1.3,y+Math.sin(a-.6)*r*1.3],[x+Math.cos(a+.6)*r*1.3,y+Math.sin(a+.6)*r*1.3],[x,y],24).slice(1,-1)],4),1.8,true,c);
+   else k.leaf(x,y,a,r,r*(n>8?.18:.55),c)}
+  k.D(x,y,r*.3,'#ffffff');k.D(x,y,r*.2,c)};
+ k.rose=(x,y,r,c)=>{k.D(x,y,r*.13,c);const rot=R()*TAU;for(let i=1;i<=4;i++){const rr=r*i/4;for(let j=0;j<3;j++){const a=rot+i*.9+j*TAU/3;k.S(arc(x,y,rr,rr,a,a+1.75,24),s=>.8+Math.sin(s*PI)*r*.085,false,c)}}};
+ k.blob=(x,y,rx,ry,j=.12,n=140)=>{const p=[R()*TAU,R()*TAU,R()*TAU];return Array.from({length:n},(_,i)=>{const t=i/n*TAU,q=1+j*(.6*Math.sin(2*t+p[0])+.3*Math.sin(3*t+p[1])+.2*Math.sin(5*t+p[2]));return[x+rx*q*Math.cos(t),y+ry*q*Math.sin(t)]})};
+ k.wash=(x,y,r,c)=>{[[1,.8],[.74,.66],[.46,.5]].forEach(([s,t])=>k.F(k.blob(x+(R()-.5)*r*.25,y+(R()-.5)*r*.25,r*s,r*s*.8,.2,60),mix(c,t)))};
+ k.rough=(x0,y0,x1,y1,amp,step=7)=>{const C=rect(x0,y0,x1-x0,y1-y0),out=[];C.forEach((a,i)=>{const b=C[(i+1)%4],u=norm(sub(b,a)),l=len(sub(b,a)),m=Math.round(l/step);let d=0;for(let q=0;q<m;q++){d=d*.8+(R()-.5)*amp;out.push(add(add(a,mul(u,q*l/m)),mul([-u[1],u[0]],d+(R()-.5)*amp*.6)))}});return out};
+ k.spark=(x,y,r,n=4,inner=.3,c)=>put(spark(x,y,r,n,inner),c);
+ k.use=(F,v)=>F.make(v,W,H,R,w).forEach(p=>put(p));
+ return k}
+
+/* ---- catalogue: [category, default colour, [[name, draw, [W,H]?]]] ---- */
+const P_=[800,1000],S_=[900,900],L_=[1000,750],CARD=[1050,600],STRIP=[1000,250],STORY=[720,1280],GOLD='#a8842c';
+const use=(F,v)=>k=>k.use(F,v);
+const BLUSH='#c4607a',SAGE='#5d7f5a',SKY='#4a7fb5';
+
+const corners=(draw)=>k=>k.m4(()=>draw(k));
+const sprig=(k,x,y,a,L,kind,s,bend=.6,c)=>{const p=curl(x,y,a,L,bend,30);k.stem(p,kind,s,c)};
+const oval=(k,d=170)=>[k.cx,k.cy,k.W/2-d,k.H/2-d];
+const half=(x,y,rx,ry,a0,a1)=>arc(x,y,rx,ry,a0,a1,100);
+const diamond=(k,x,y,r,t=2,c)=>k.S([[x,y-r],[x+r,y],[x,y+r],[x-r,y]],t,true,c);
+const eightStar=(k,x,y,r,t=2,c)=>{k.S(ngon(x,y,r,r,4,0),t,true,c);k.S(ngon(x,y,r,r,4,PI/4),t,true,c)};
+const tiles=(k,inset,step,fn)=>{const x0=inset,y0=inset,x1=k.W-inset,y1=k.H-inset,nx=Math.round((x1-x0)/step),ny=Math.round((y1-y0)/step);for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx;fn(x,y0,0);fn(x,y1,PI)}for(let i=1;i<ny;i++){const y=y0+(y1-y0)*i/ny;fn(x0,y,-PI/2);fn(x1,y,PI/2)}};
+const bannerPts=(x,y,a,h)=>[[x-a,y-h],[x+a,y-h],[x+a-h*.8,y],[x+a,y+h],[x-a,y+h],[x-a+h*.8,y]];
+const hexP=(k,d)=>ngon(k.cx,k.cy,k.W/2-d,k.H/2-d,6,0);
+const shieldPts=(k,d)=>{const s=cub([k.cx,d],[k.cx+(k.W/2-d)*.5,d+60],[k.W-d-60,d+20],[k.W-d,d+50]),t=cub([k.W-d,d+50],[k.W-d,k.H*.55],[k.W*.72,k.H*.78],[k.cx,k.H-d]),h=[...s,...t.slice(1)];return clean([...h,...h.map(([x,y])=>[k.W-x,y]).reverse()])};
+
+const CATS=[
+['মিনিমাল ও জ্যামিতিক','#111111',[
+ ['Minimal Line',k=>{k.box(70,'sq',0,3)}],
+ ['Double Line',k=>{k.box(55,'sq',0,6);k.box(75,'sq',0,1.6)}],
+ ['Geometric Square',k=>{k.S(rect(110,110,680,680),3);k.S(ngon(450,450,400,400,4,0),2);for(const [x,y]of rect(110,110,680,680))k.F(rect(x-11,y-11,22,22))},S_],
+ ['Rounded Corner',k=>{k.box(60,'round',110,9);k.box(90,'round',85,2)}],
+ ['Asymmetric Modern',k=>{const{W,H}=k;k.S([[60,H*.62],[60,60],[W*.7,60]],11,false);k.S([[W-60,H*.34],[W-60,H-60],[W*.28,H-60]],3,false);k.S(rect(105,105,W-210,H-210),1.4);k.F(rect(W-140,60,80,80));k.D(100,H-100,26)}],
+ ['Abstract Geometric',k=>{const{W,H,R}=k;k.S(rect(90,90,W-180,H-180),2.5);tiles(k,90,(W-180)/5,(x,y,a)=>{const s=14+R()*26,q=Math.floor(R()*4);if(q==0)k.F(ngon(x,y,s,s,3,a));else if(q==1)k.S(ell(x,y,s,s,40),3);else if(q==2)k.F(ngon(x,y,s,s,4,R()));else k.T(seg([x-s,y+s],[x+s,y-s]),9)})}],
+ ['Thin Outline',k=>{k.box(45,'sq',0,1.2);k.box(56,'cut',34,1.2)}],
+ ['Art Deco Geometric',k=>{k.box(55,'step',70,3);k.m4(()=>{for(let i=0;i<5;i++)k.S(seg([72,72],[72+150*Math.cos(i*PI/8),72+150*Math.sin(i*PI/8)]),2,false);for(const r of[55,95,155])k.S(arc(72,72,r,r,0,PI/2,30),2,false)})}]]],
+['ভিনটেজ ও অলংকৃত','#3a2c1c',[
+ ['Vintage Ornamental',use(orn,4)],
+ ['Baroque-Inspired',k=>{const{W,H}=k;k.box(120,'scoop',60,4);k.m4(()=>{k.T(curl(118,118,0,230,-5.2),17);k.T(curl(118,118,PI/2,230,5.2),17);k.T(curl(200,100,0,130,5),10);k.T(curl(100,200,PI/2,130,-5),10);for(let i=0;i<7;i++)k.leaf(105,105,PI+i*PI/12,62-Math.abs(i-3)*9,12)});k.mx(()=>{});for(const [y,s]of[[120,-1],[H-120,1]]){for(const d of[-1,1])k.T(curl(W/2,y,d>0?0:PI,110,d*s*5),13);for(let i=-3;i<=3;i++)k.leaf(W/2,y,s*PI/2+i*.33,56-Math.abs(i)*8,11)}}],
+ ['Victorian Border',k=>{k.box(48,'notch',26,5);k.box(122,'notch',20,2);tiles(k,85,70,(x,y,a)=>{k.T(curl(x,y,a,40,4.6),7);k.T(curl(x,y,a+PI,40,4.6),7);k.D(x,y,6)})}],
+ ['Antique Oval',k=>{const[x,y,a,b]=oval(k,130);k.S(ell(x,y,a,b),7);k.S(ell(x,y,a-22,b-22),2);k.along(ell(x,y,a+24,b+24),19,([px,py])=>k.D(px,py,5.5));for(const s of[-1,1]){const yy=y+s*(b+40);for(const d of[-1,1])k.T(curl(x,yy,d>0?0:PI,100,d*s*4.8),11);k.leaf(x,yy,s*PI/2,40,14)}}],
+ ['Classic Scrollwork',k=>{const{W,H}=k;k.box(130,'sq',0,3);for(const y of[85,H-85])for(let i=0;i<5;i++){const x=120+i*(W-240)/4;k.T(curl(x,y,0,75,i%2?5:-5),9);k.T(curl(x,y,PI,75,i%2?5:-5),9)}for(const x of[85,W-85])for(let i=0;i<6;i++){const y=140+i*(H-280)/5;k.T(curl(x,y,PI/2,75,i%2?5:-5),9);k.T(curl(x,y,-PI/2,75,i%2?5:-5),9)}}],
+ ['Royal Symmetrical',use(orn,3)],
+ ['Engraved-Style',k=>{const{W,H}=k;k.box(48,'sq',0,4);k.box(128,'sq',0,4);k.box(60,'sq',0,1);k.box(116,'sq',0,1);const n=(a,b,h)=>{const L=len(sub(b,a)),m=Math.round(L/44),u=norm(sub(b,a));for(const ph of[0,PI])k.S(Array.from({length:m*24+1},(_,i)=>{const t=i/(m*24);return add(add(a,mul(u,t*L)),mul([-u[1],u[0]],h*Math.sin(t*m*PI+ph)))}),1.2,false)};n([88,88],[W-88,88],22);n([W-88,88],[W-88,H-88],22);n([W-88,H-88],[88,H-88],22);n([88,H-88],[88,88],22);for(const [x,y]of rect(88,88,W-176,H-176))k.spark(x,y,26,8,.55)}],
+ ['Ornamental Corner',k=>{k.m4(()=>{k.S([[55,330],[55,55],[330,55]],7,false);k.S([[80,250],[80,80],[250,80]],2,false);k.T(curl(80,80,PI/4,170,4.5),14);k.T(curl(80,80,PI/4,170,-4.5),14);k.leaf(80,80,PI/4,70,15);k.spark(330,55,15);k.spark(55,330,15)})}]]],
+['ফুল ও বোটানিক্যাল',SAGE,[
+ ['Floral Wreath',k=>{for(const d of[-1,1]){const p=arc(450,450,300,300,PI/2,PI/2+d*PI*.93,80);k.stem(p,'leaf',1.25);k.along(p,95,([x,y],a,i)=>i%2&&k.flower(x,y,30,6,BLUSH))}k.flower(450,750,52,8,BLUSH)},S_],
+ ['Rose Corner',k=>{const c=(x,y,sx,sy)=>{const a=Math.atan2(sy,sx);sprig(k,x,y,sx>0?0:PI,310,'leaf',1.2,sx*sy*.5);sprig(k,x,y,sy>0?PI/2:-PI/2,310,'leaf',1.2,-sx*sy*.5);k.rose(x,y,75,BLUSH);k.rose(x+sx*92,y+sy*18,40,BLUSH);k.rose(x+sx*18,y+sy*92,40,BLUSH)};k.box(105,'sq',0,1.6);c(135,135,1,1);c(k.W-135,k.H-135,-1,-1)}],
+ ['Eucalyptus Leaf',k=>{sprig(k,90,k.H-90,-PI/2,780,'euc',1.3,.25);sprig(k,90,k.H-90,0,360,'euc',1,-.5);sprig(k,k.W-90,90,PI/2,560,'euc',1.3,.3);sprig(k,k.W-90,90,PI,420,'euc',1,-.4);k.box(150,'sq',0,1.4)}],
+ ['Wildflower Border',k=>{const{W,H,R}=k;k.S([[60,H-60],[W-60,H-60]],2,false);for(let i=0;i<19;i++){const x=80+i*(W-160)/18,h=110+R()*190,p=curl(x,H-60,-PI/2,h,(R()-.5)*1.2,24),e=p[p.length-1],q=i%4;k.stem(p,q==1?'herb':q==3?'tiny':'bare',.9,SAGE,2);if(q==0)k.flower(...e,20+R()*10,5,BLUSH);if(q==2)k.flower(...e,24,10,'#7a6bb0');if(q==3)k.D(...e,8,GOLD)}k.S([[60,H-90],[60,60],[W-60,60],[W-60,H-90]],2,false)}],
+ ['Botanical Oval',k=>{const[x,y,a,b]=oval(k,150);k.S(ell(x,y,a,b),2.5);for(const [s,e]of[[PI*.75,PI*1.3],[-PI*.25,PI*.3]])k.stem(half(x,y,a+4,b+4,s,e),'leaf',1.5);for(const [s,e]of[[PI*1.3,PI*1.45],[PI*.3,PI*.45]])k.stem(half(x,y,a+4,b+4,s,e),'berry',1)}],
+ ['Tropical Leaf',k=>{const{W,H}=k;const fan=(x,y,a)=>{[-.7,-.25,.25,.7].forEach((d,i)=>k.leaf(x,y,a+d,i%3?230:175,i%3?62:40,i%2?mix(k.col,.3):k.col,true))};fan(40,40,PI/4);fan(W-40,H-40,-PI*.75);k.S(rect(120,120,W-240,H-240),3);k.stem(curl(W-60,60,PI*.6,230,.6),'herb',1.6);k.stem(curl(60,H-60,-PI*.4,230,.6),'herb',1.6)}],
+ ['Daisy Garland',k=>{const{W}=k,top=cub([60,120],[W*.3,330],[W*.7,330],[W-60,120],90);k.stem(top,'tiny',1.3);k.along(top,88,([x,y],a,i)=>k.flower(x,y,i%2?26:42,14,'#8a6d1f'));for(const x of[60,W-60]){const p=curl(x,120,PI/2,520,x<W/2?-.2:.2);k.stem(p,'tiny',1.2);k.along(p,160,([px,py])=>k.flower(px,py,24,14,'#8a6d1f'))}}],
+ ['Botanical Arch',k=>{const p=pointed(130,110,670,900,270);k.S(archPts(150,140,650,900,250),2.5);k.mx(()=>{k.stem([...seg([130,900],[130,420],20),...arc(400,420,270,290,PI,PI*1.45,50)],'leaf',1.3)});k.flower(400,135,38,6,BLUSH)}],
+ ['Floral Monogram',k=>{k.S(ell(450,450,185,185),5);k.S(ell(450,450,168,168),1.5);for(let i=0;i<8;i++){const a=i*PI/4,x=450+260*Math.cos(a),y=450+260*Math.sin(a);if(i%2){k.flower(x,y,46,5,BLUSH,'line')}else{for(const d of[-1,1])k.stem(curl(450+195*Math.cos(a),450+195*Math.sin(a),a+d*.5,160,-d*1.3),'tiny',1.3)}}},S_],
+ ['Four-Corner Flower',k=>{k.box(80,'scoop',95,3);k.m4(()=>{k.flower(105,105,75,6,BLUSH);k.flower(190,82,26,5,BLUSH);k.flower(82,190,26,5,BLUSH);k.stem(curl(170,110,.25,160,.6),'leaf',.9,SAGE);k.stem(curl(110,170,PI/2-.25,160,-.6),'leaf',.9,SAGE)})}]]],
+['বিয়ে ও আমন্ত্রণ','#8a5a3c',[
+ ['Wedding Invitation',k=>{k.box(45,'sq',0,2);k.box(70,'notch',42,4);for(const [y,s]of[[190,1],[k.H-190,-1]]){for(const d of[-1,1])k.stem(curl(k.cx,y,d>0?-.25*s:PI+.25*s,190,d*s*1.1),'leaf',.9);k.flower(k.cx,y,28,6,BLUSH)}}],
+ ['Floral Wedding Arch',k=>{const p=archPts(140,130,660,920,260);k.S(p,4);for(const [x,y,r]of[[175,250,62],[240,175,44],[145,345,34],[660,820,58],[610,895,40],[680,720,30]])k.rose(x,y,r,BLUSH);sprig(k,215,200,-.6,210,'leaf',1,.8,SAGE);sprig(k,160,330,PI/2,240,'leaf',1,.3,SAGE);sprig(k,650,800,-PI/2,260,'leaf',1,-.3,SAGE);sprig(k,600,900,PI,230,'leaf',1,.5,SAGE)}],
+ ['Elegant Initials',k=>{k.S(ell(450,450,205,205),2);diamond(k,450,450,300,3);diamond(k,450,450,325,1.2);for(const [y,a]of[[125,-PI/2],[775,PI/2]]){k.leaf(450,y,a,55,13);for(const d of[-1,1])k.T(curl(450,y,d>0?0:PI,120,d*(a<0?-4:4)),8)}for(const x of[125,775])k.spark(x,450,26)},S_],
+ ['Bridal Oval',k=>{const[x,y,a,b]=oval(k,120);k.S(ell(x,y,a,b),2);k.S(ell(x+14,y-10,a,b),2);for(const [px,py,r]of[[x-a*.7,y-b*.7,48],[x+a*.72,y+b*.68,48]]){k.flower(px,py,r,8,BLUSH);k.flower(px+r,py-r*.5,r*.5,5,BLUSH);sprig(k,px,py,PI*.75,150,'leaf',.9,.8);sprig(k,px,py,-PI*.25,150,'leaf',.9,-.8)}}],
+ ['Romantic Heart',k=>{k.S(heart(450,430,350),6);k.S(heart(450,436,320),1.8);k.S(cub([180,760],[330,900],[520,720],[720,790]),2,false);k.F(heart(700,785,34));k.F(heart(180,752,20))},S_],
+ ['Luxury Invitation Border',k=>{k.box(36,'sq',0,8,GOLD);k.box(58,'sq',0,1.5,GOLD);tiles(k,82,30,(x,y)=>diamond(k,x,y,12,1.4,GOLD));k.box(106,'sq',0,1.5,GOLD);k.m4(()=>k.F([[36,36],[130,36],[36,130]],GOLD))}],
+ ['Venue Arch',k=>{const p=pointed(150,90,650,900,260);k.S(p,5);k.S(k.inset(p,26,400,495),1.8);for(const x of[105,695]){k.S(seg([x,250],[x,900]),3,false);k.S(seg([x-25,250],[x+25,250]),7,false);k.S(seg([x,200],[x,250]),2,false);k.D(x,192,12)}for(let i=0;i<3;i++)k.S(seg([80-i*20,912+i*22],[720+i*20,912+i*22]),3,false)}],
+ ['Engagement Invitation',k=>{k.box(60,'round',60,2.5);for(const d of[-1,1]){k.S(ell(k.cx+d*42,140,62,62),7,true,GOLD)}diamond(k,k.cx-42,68,13,3,GOLD);for(const x of[105,k.W-105])sprig(k,x,k.H-105,-PI/2,360,'tiny',1.3,x<k.cx?.4:-.4)}],
+ ['Anniversary',k=>{k.S(ell(450,450,230,230),2);k.along(ell(450,450,258,258),26,([x,y],a)=>k.spark(x,y,9,4,.35,GOLD));for(const d of[-1,1]){k.stem(half(450,450,320,320,PI/2+d*.25,PI/2+d*PI*.8),'leaf',1.2,GOLD)}k.F(bannerPts(450,765,190,34),GOLD);k.spark(450,128,42,8,.45,GOLD)},S_],
+ ['Save the Date',k=>{const{W}=k;k.S(rect(80,130,W-160,780),3);for(const x of[230,W-230]){k.S([[x,70],[x,180]],12,false);k.D(x,180,13)}k.S([[80,250],[W-80,250]],3,false);k.F(heart(W-160,820,46),BLUSH);k.S(heart(W-205,800,30),3,true,BLUSH)}]]],
+['লাক্সারি ও প্রিমিয়াম',GOLD,[
+ ['Gold Border',k=>{k.ring(rect(40,40,k.W-80,k.H-80),[rect(72,72,k.W-144,k.H-144)]);k.box(86,'sq',0,2);k.box(102,'sq',0,1)}],
+ ['Premium Double',k=>{k.box(50,'scoop',55,8);k.box(78,'scoop',44,2);k.box(94,'scoop',38,2);k.m4(()=>k.spark(125,125,24,4,.28))}],
+ ['Elegant Oval',k=>{const[x,y,a,b]=oval(k,100);k.S(ell(x,y,a,b),s=>1.5+7*Math.sin(s*PI*4)**2);k.S(ell(x,y,a-30,b-30),1.4);k.S(ell(x,y,a+24,b+24),1.4);for(const s of[-1,1])k.spark(x,y+s*(b+24),30,4,.25)}],
+ ['Art Deco Luxury',k=>{const{W,H}=k;k.box(50,'sq',0,5);k.box(68,'sq',0,1.5);for(const [y,d]of[[68,1],[H-68,-1]]){for(let i=0;i<=8;i++){const a=PI*i/8;k.F([[W/2,y],[W/2+170*Math.cos(a-.05),y+d*170*Math.sin(a-.05)],[W/2+170*Math.cos(a+.05),y+d*170*Math.sin(a+.05)]])}for(const r of[60,190,208])k.S(arc(W/2,y,r,r,0,d*PI,50),2.5,false)}for(const x of[95,W-95])for(const i of[-1,0,1])k.S(seg([x+i*13,300+Math.abs(i)*50],[x+i*13,H-300-Math.abs(i)*50]),2,false)}],
+ ['Minimal Gold Corner',corners(k=>{k.S([[50,230],[50,50],[230,50]],9,false);k.S([[78,170],[78,78],[170,78]],2,false);k.F(ngon(108,108,13,13,4,0))})],
+ ['Black and Gold Label',k=>{const p=cornered(60,60,930,480,70,'scoop');k.F(p,'#161616');k.S(k.inset(p,24),4,true,GOLD);k.S(k.inset(p,40),1.4,true,GOLD);for(const x of[150,900]){k.spark(x,300,30,4,.28,GOLD)}for(const y of[135,465])k.S([[380,y],[670,y]],2,false,GOLD)},CARD],
+ ['Premium Certificate',k=>{const{W,H}=k;k.box(40,'sq',0,9);k.box(64,'sq',0,2);tiles(k,84,24,(x,y)=>k.D(x,y,3.4));k.box(104,'notch',30,2.5);k.m4(()=>{k.spark(64,64,34,8,.5);k.T(curl(104,140,PI/2,120,-4.5),9);k.T(curl(140,104,0,120,4.5),9)});k.S(starPts(W/2,H-105,44,24,.84),2.5);k.D(W/2,H-105,26)},L_],
+ ['Product Label',k=>{const p=superE(450,450,360,360,.55);k.S(p,9);k.S(k.inset(p,22),2);k.F(bannerPts(450,200,230,38));for(const d of[-1,1])k.stem(half(450,590,150,120,PI/2+d*.2,PI/2+d*1.5),'leaf',.8);k.spark(450,710,16)},S_]]],
+['অর্গানিক ও অ্যাবস্ট্রাক্ট','#263a5e',[
+ ['Organic Blob',k=>{const p=k.blob(450,450,320,320,.17);k.F(p,mix(k.col,.82));k.S(k.turn(p,450,450,.35),3)},S_],
+ ['Wavy Line',k=>{const{W,H}=k;[0,1,2].forEach(i=>{const d=55+i*24;k.S(cornered(d,d,W-2*d,H-2*d,0,'sq').flatMap((a,j,C)=>{const b=C[(j+1)%4],u=norm(sub(b,a)),l=len(sub(b,a)),n=Math.round(l/110);return Array.from({length:n*16},(_,q)=>add(add(a,mul(u,q/(n*16)*l)),mul([-u[1],u[0]],9*Math.sin(q/16*TAU))))}),2.5)})}],
+ ['Abstract Fluid',k=>{const{W,H}=k,out=rect(30,30,W-60,H-60),h=k.blob(W/2,H/2,W*.36,H*.39,.13,200);k.ring(k.blob(W/2,H/2,W*.45,H*.46,.04,200),[h]);k.S(k.blob(W/2,H/2,W*.33,H*.36,.14),2.5)}],
+ ['Hand-Drawn Doodle',use(doodle,3)],
+ ['Irregular Outline',k=>{const{W,H,R}=k;for(let i=0;i<3;i++)k.S(rect(70,70,W-140,H-140).map(([x,y])=>[x+(R()-.5)*55,y+(R()-.5)*55]),2.2)}],
+ ['Asymmetric Arch',k=>{const p=[...cub([120,460],[110,60],[560,40],[690,330]),...seg([690,330],[690,920],30).slice(1),...seg([690,920],[120,920],30).slice(1),...seg([120,920],[120,460],30).slice(1,-1)];k.S(p,6);k.S(p.map(([x,y])=>[x+30,y-28]),1.8);k.D(660,120,46,mix(k.col,.5))}],
+ ['Freeform Oval',k=>{for(let i=0;i<4;i++)k.S(k.blob(400,500,290,400,.035),s=>.8+3*Math.sin(s*PI*2+i)**2)}],
+ ['Memphis Geometric',k=>{const{W,H,R}=k,pal=['#e0497b','#2f6bd8','#e8a317','#14957f'];k.S(rect(130,130,W-260,H-260),5,true,'#161616');tiles(k,70,118,(x,y)=>{const c=pal[Math.floor(R()*4)],q=Math.floor(R()*5),r=24+R()*14;if(q==0)k.F(ngon(x,y,r,r,3,R()*3),c);if(q==1)k.D(x,y,r*.8,c);if(q==2)k.S(Array.from({length:40},(_,i)=>[x-r*1.3+i*r*.066,y+9*Math.sin(i/6)]),6,false,c);if(q==3)for(let i=0;i<9;i++)k.D(x+(i%3-1)*14,y+(Math.floor(i/3)-1)*14,3.5,'#161616');if(q==4){k.S(seg([x-r,y],[x+r,y]),9,false,c);k.S(seg([x,y-r],[x,y+r]),9,false,c)}})}]]],
+['ওয়াটারকালার ও সফট','#8aa4c8',[
+ ['Watercolor Floral',k=>{const{W,H}=k;for(const [x,y]of[[160,150],[W-160,H-150]]){for(let i=0;i<5;i++)k.wash(x+(k.R()-.5)*170,y+(k.R()-.5)*170,75,i%2?'#d9708c':'#e7a15c');k.flower(x,y,62,6,BLUSH);sprig(k,x,y,x<W/2?0:PI,300,'leaf',1.1,.5,SAGE);sprig(k,x,y,x<W/2?PI/2:-PI/2,300,'leaf',1.1,-.5,SAGE)}}],
+ ['Pastel Flower Border',k=>{const pal=['#e58aa4','#a58ad1','#eeb05a','#6fb6c9'];tiles(k,75,92,(x,y)=>{const c=pal[Math.floor(k.R()*4)];k.leaf(x,y,k.R()*TAU,52,17,mix(SAGE,.55));for(let i=0;i<5;i++){const a=i*TAU/5+x;k.D(x+17*Math.cos(a),y+17*Math.sin(a),16,mix(c,.35))}k.D(x,y,11,'#f6d36b')})}],
+ ['Soft Brushstroke',k=>{const{W,H,R}=k;for(const [a,b]of[[[60,110],[W-90,95]],[[W-90,60],[W-80,H-120]],[[W-60,H-90],[100,H-100]],[[95,H-55],[80,130]]])for(let i=0;i<14;i++){const u=norm(sub(b,a)),n=[-u[1],u[0]],d=(i-7)*5.5,p=add(a,mul(n,d)),q=add(b,mul(n,d));k.S(cub(add(p,mul(u,R()*45)),add(p,mul(u,200)),add(q,mul(u,-200)),add(q,mul(u,-R()*70))),s=>1+8*Math.sin(s*PI)**.5*(.5+R()*.04),false,mix(k.col,.15+R()*.55))}}],
+ ['Watercolor Leaf Wreath',k=>{for(let i=0;i<90;i++){const a=i/90*TAU+k.R()*.05,r=290+(k.R()-.5)*60,x=450+r*Math.cos(a),y=450+r*Math.sin(a);k.leaf(x,y,a+PI/2+(k.R()-.5)*1.1,55+k.R()*40,19+k.R()*8,mix(i%3?SAGE:'#3f7f86',.15+k.R()*.55))}},S_],
+ ['Abstract Paint',k=>{const{W,H}=k,pal=[k.col,'#d9708c','#e7a15c'];[[160,170,0],[W-160,260,1],[W-170,H-160,2],[170,H-240,1]].forEach(([x,y,i])=>{k.wash(x,y,120,pal[i]);for(let j=0;j<18;j++)k.D(x+(k.R()-.5)*300,y+(k.R()-.5)*300,2+k.R()*7,mix(pal[i],.2))});k.box(110,'sq',0,2,'#333333')}],
+ ['Soft Gradient',k=>{for(let i=0;i<22;i++){const d=40+i*5;k.box(d,'round',120-i*3,5.6,mix(k.col,i/24))}}],
+ ['Ink Wash',k=>{const{W,H}=k;for(let i=0;i<4;i++){const d=55+i*16;k.ring(k.rough(d,d,W-d,H-d,9),[k.rough(d+34-i*6,d+34-i*6,W-d-34+i*6,H-d-34+i*6,9)],mix('#1c2430',.78-i*.22))}for(let i=0;i<140;i++){const s=k.R();k.D(s<.5?60+k.R()*180:W-60-k.R()*180,s<.5?50+k.R()*80:H-50-k.R()*80,k.R()*k.R()*7,'#39414d')}}],
+ ['Organic Color Wash',k=>{const[x,y]=[450,450],p=ell(x,y,300,300,22),pal=['#8aa4c8','#d9a0b4','#e8c07a','#94b89a'];p.forEach(([px,py],i)=>k.F(k.blob(px,py,80+k.R()*35,70+k.R()*30,.22,70),mix(pal[Math.floor(i/22*4)],.3+(i%3)*.15)));k.F(k.blob(x,y,270,270,.05),'#ffffff')},S_]]],
+['ফটো ও কোলাজ','#222222',[
+ ['Polaroid-Style',k=>{const p=cornered(90,80,620,800,14,'round');k.ring(p,[rect(130,120,540,590)],'#f2f0ea');k.S(p,2.5);k.S(rect(130,120,540,590),2);k.F(k.turn(rect(320,45,160,62),400,76,-.05),mix(GOLD,.55))}],
+ ['Instant Photo',k=>{const a=-.08,box=(x,y,wd,h)=>k.turn(rect(x,y,wd,h),450,450,a);k.ring(box(140,170,620,540),[box(170,200,560,420)],'#ffffff');k.S(box(140,170,620,540),3);k.S(box(170,200,560,420),2);for(const [x,y]of[[140,170],[760,710]]){k.F(k.turn(k.turn(rect(x-75,y-22,150,44),x,y,-PI/4),450,450,a),mix(GOLD,.55))}},S_],
+ ['Multi-Photo Collage',k=>{for(const r of[[50,50,520,420],[590,50,360,270],[590,340,360,370],[50,490,250,460],[320,490,250,220],[320,730,630,220]]){k.ring(rect(...r),[rect(r[0]+14,r[1]+14,r[2]-28,r[3]-28)])}},[1000,1000]],
+ ['Overlapping Photos',k=>{[[420,330,-.17],[520,500,.12],[390,640,-.04]].forEach(([x,y,a])=>{const q=(wd,h,dy=0)=>k.turn(rect(x-wd/2,y-h/2+dy,wd,h),x,y,a);k.F(q(520,390),'#ffffff');k.S(q(520,390),4);k.S(q(476,320,-14),2)})}],
+ ['Film Strip',k=>{const holes=[];for(let x=35;x<970;x+=47)for(const y of[35,281])holes.push(cornered(x,y,26,34,6,'round'));for(let i=0;i<3;i++)holes.push(cornered(40+i*312,88,296,174,10,'round'));k.ring(rect(0,15,1000,320),holes)},[1000,350]],
+ ['Scrapbook',k=>{const{W,H}=k;k.ring(k.rough(50,50,W-50,H-50,5),[rect(150,150,W-300,H-300)],mix(GOLD,.75));k.S(dense(rect(130,130,W-260,H-260),14).filter(()=>1),1,true,'#555555');k.along([...rect(92,92,W-184,H-184),[92,92]],30,([x,y],a)=>k.S(seg([x-9*Math.cos(a),y-9*Math.sin(a)],[x+9*Math.cos(a),y+9*Math.sin(a)]),2.5,false,'#6b5327'));for(const [x,y,a]of[[100,100,-.7],[W-100,100,.7]])k.F(k.turn(rect(x-85,y-27,170,54),x,y,a),'#d98c7a');k.flower(W-115,H-115,75,8,SKY);k.D(110,H-110,34,'#e8a317');k.D(110,H-110,9,'#ffffff')}],
+ ['Memory Photo',k=>{k.ring(rect(90,90,720,720),[rect(160,160,580,580)],mix(k.col,.88));k.S(rect(90,90,720,720),2);k.S(rect(160,160,580,580),2);for(const [x,y]of rect(160,160,580,580)){const sx=x<450?1:-1,sy=y<450?1:-1;k.F([[x-sx*18,y-sy*18],[x+sx*92,y-sy*18],[x-sx*18,y+sy*92]])}},S_],
+ ['Photo Grid',k=>{const h=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)h.push(cornered(70+i*260,70+j*260,240,240,18,'round'));k.ring(cornered(40,40,820,820,38,'round'),h)},S_]]],
+['সার্টিফিকেট ও ডিপ্লোমা','#1d3461',[
+ ['Academic Certificate',k=>{const{W,H}=k;k.box(36,'sq',0,12);k.box(62,'sq',0,2);k.box(74,'sq',0,2);k.m4(()=>{k.F(rect(36,36,70,70));k.spark(71,71,28,8,.5,'#ffffff')});k.mx(()=>k.stem(cub([W/2-20,H-95],[W/2-90,H-90],[W/2-150,H-110],[W/2-175,H-175]),'leaf',.8,GOLD));k.S(ell(W/2,H-135,36,36),4,true,GOLD)},L_],
+ ['Diploma Border',k=>{k.box(40,'sq',0,3);k.box(100,'sq',0,3);const p=[...rect(70,70,k.W-140,k.H-140),[70,70]];k.along(p,26,([x,y],a)=>{k.S(ell(x,y,23,23,36),1.2)});k.m4(()=>{k.D(70,70,34,'#ffffff');k.flower(70,70,32,8)})},L_],
+ ['Achievement Award',k=>{const{W,H}=k;k.box(45,'cut',70,8);k.box(68,'cut',60,2);for(const d of[-1,1]){k.stem(half(W/2,150,100,80,PI/2+d*.15,PI/2+d*2),'tiny',1.3,GOLD);k.F([[W/2+d*15,H-125],[W/2+d*75,H-55],[W/2+d*48,H-62],[W/2+d*38,H-35],[W/2+d*2,H-115]],GOLD)}k.spark(W/2,140,52,5,.45,GOLD);k.F(starPts(W/2,H-135,52,28,.86),GOLD);k.D(W/2,H-135,32,'#ffffff')},L_],
+ ['Training Certificate',k=>{const{W,H}=k;k.F([[0,0],[250,0],[0,250]]);k.F([[280,0],[330,0],[0,330],[0,280]],GOLD);k.F([[W,H],[W-250,H],[W,H-250]]);k.F([[W-280,H],[W-330,H],[W,H-330],[W,H-280]],GOLD);k.box(28,'sq',0,3)},L_],
+ ['Appreciation Certificate',k=>{const{W,H}=k;k.box(50,'round',60,3);for(const [y,d]of[[50,1],[H-50,-1]])for(let i=0;i<3;i++)k.S(cub([50,y+d*(60+i*18)],[W*.3,y-d*20+d*i*12],[W*.7,y+d*130-d*i*12],[W-50,y+d*(25+i*18)]),3-i*.8,false,i==1?GOLD:undefined)},L_],
+ ['Professional Recognition',k=>{const{W,H}=k;k.ring(rect(0,0,70,H),[]);k.S(seg([90,0],[90,H]),7,false,GOLD);k.S([[125,45],[W-45,45],[W-45,H-45],[125,H-45]],2.5,true);k.S(starPts(W-150,150,62,36,.9),2,true,GOLD);k.S(ell(W-150,150,40,40),4,true,GOLD)},L_]]],
+['বিজনেস ও কর্পোরেট','#14365c',[
+ ['Corporate Border',k=>{const{W,H}=k;k.F([[0,0],[W*.62,0],[W*.55,34],[0,34]]);k.F([[W*.64,0],[W*.72,0],[W*.65,34],[W*.57,34]],SKY);k.F([[W,H],[W*.38,H],[W*.45,H-34],[W,H-34]]);k.F([[W*.36,H],[W*.28,H],[W*.35,H-34],[W*.43,H-34]],SKY);k.box(56,'sq',0,1.6)}],
+ ['Business Card Outline',k=>{k.S(cornered(35,35,980,530,30,'round'),3);k.F(cornered(35,35,200,530,30,'sq'),k.col);k.S(seg([290,420],[950,420]),2,false);k.F(rect(290,400,110,20),SKY)},CARD],
+ ['Professional Nameplate',k=>{const p=cornered(40,40,920,240,52,'scoop');k.S(p,8);k.S(k.inset(p,20),2);for(const x of[105,895]){k.D(x,160,17);k.S(seg([x-11,160],[x+11,160]),4,false,'#ffffff')}},[1000,320]],
+ ['Company Profile',k=>{const{W,H}=k;k.ring(rect(40,40,W-80,H-80),[[[70,70],[W-70,70],[W-70,H-240],[W-240,H-70],[70,H-70]]]);k.F([[W-200,H-40],[W-40,H-200],[W-40,H-40]],SKY);for(let i=0;i<5;i++)for(let j=0;j<5;j++)k.D(100+i*22,100+j*22,3.5,SKY)}],
+ ['Executive Document',k=>{const{W,H}=k;k.S([[70,190],[70,70],[W-70,70],[W-70,H-70],[70,H-70],[70,250]],2,false);k.F(rect(56,190,28,60),GOLD);k.S(seg([110,118],[360,118]),9,false);k.S(seg([110,140],[270,140]),2,false,GOLD);k.S(seg([W-330,H-112],[W-110,H-112]),2,false)}],
+ ['Modern Presentation',k=>{const{W,H}=k;k.S(cornered(50,50,W-100,H-100,26,'round'),2);k.F(rect(90,28,240,44));for(let i=0;i<3;i++)k.D(W-190+i*46,50,13,[k.col,SKY,GOLD][i]);k.F([[W-50,H-190],[W-50,H-76],[W-76,H-50],[W-190,H-50]],SKY)},[1280,720]]]],
+['কিউট ও কিডস','#e0497b',[
+ ['Cute Star',k=>{k.box(95,'round',55,3,'#e8a317');tiles(k,95,118,(x,y)=>{const r=20+k.R()*22;k.F(starPts(x,y,r,5,.5),['#e8a317','#e0497b','#2f6bd8'][Math.floor(k.R()*3)])})}],
+ ['Cloud Border',k=>{const p=scallop(400,500,270,370,22,.13);k.S(p,7,true,SKY);for(const [x,y]of[[140,110],[665,890]]){const c=scallop(x,y,75,42,9,.22);k.F(c,'#ffffff');k.S(c,5,true,SKY)}for(let i=0;i<7;i++)k.T(seg([600+i*24,90+i%2*22],[590+i*24,128+i%2*22]),10,SKY)}],
+ ['Rainbow Arch',k=>{const pal=['#e0455a','#ee8a2f','#e8c01c','#3fa46a','#3a7bd5'];pal.forEach((c,i)=>{const d=i*26;k.S([...seg([80+d,900],[80+d,430],20),...arc(450,430,370-d,370-d,PI,TAU,80).slice(1),...seg([820-d,430],[820-d,900],20).slice(1)],19,false,c)});for(const x of[130,770]){const c=scallop(x,900,90,48,9,.22);k.F(c,'#ffffff');k.S(c,5,true,SKY)}},[900,1000]],
+ ['Scalloped Edge',k=>{const{W,H}=k,pts=[];const C=rect(70,70,W-140,H-140);C.forEach((a,i)=>{const b=C[(i+1)%4],u=norm(sub(b,a)),l=len(sub(b,a)),n=Math.round(l/55);for(let q=0;q<n*14;q++){const t=q/(n*14);pts.push(add(add(a,mul(u,t*l)),mul([u[1],-u[0]],24*Math.sin((q%14)/14*PI))))}});k.ring(pts,[cornered(110,110,W-220,H-220,30,'round')],mix(k.col,.45));k.along([...rect(90,90,W-180,H-180),[90,90]],30,([x,y])=>k.D(x,y,4.5,'#ffffff'))}],
+ ['Teddy Bear Theme',k=>{const br='#8a5a34';k.S(cornered(80,230,640,700,80,'round'),7,true,br);for(const x of[300,500]){k.D(x,135,48,br);k.D(x,135,25,mix(br,.6))}k.D(400,225,125,br);k.F(ell(400,262,66,52),mix(br,.65));for(const x of[355,445])k.D(x,198,13,'#1c130c');k.F(ell(400,242,23,16),'#1c130c');k.T(arc(400,250,28,30,.5,PI/2,16).reverse(),7,br);k.T(arc(400,250,28,30,PI-.5,PI/2,16).reverse(),7,br);for(const x of[190,610]){k.D(x,232,40,br);for(let i=-1;i<=1;i++)k.D(x+i*17,212,9,mix(br,.6))}}],
+ ['Baby Milestone',k=>{k.S(scallop(450,450,285,285,30,.06),5,true,SKY);k.S(ell(450,450,255,255),2,true,SKY);const spot=[0,1,2,3,4,5,6,7,8,9,10,11];spot.forEach(i=>{const a=i*TAU/12-PI/2,x=450+370*Math.cos(a),y=450+370*Math.sin(a);if(i%3==0){k.D(x,y,28,'#e8a317');k.D(x+13,y-8,23,'#ffffff')}else if(i%3==1)k.F(heart(x,y,26),'#e0497b');else k.F(starPts(x,y,30,5,.5),'#3fa46a')})},S_],
+ ['Kids Birthday',k=>{const{W,H}=k,pal=['#e0455a','#ee8a2f','#3fa46a','#3a7bd5','#a154c2'];const g=cub([40,70],[W*.3,190],[W*.7,190],[W-40,70],60);k.S(g,3,false,'#333333');k.along(g,82,([x,y],a,i)=>k.F(k.turn([[x-30,y],[x+30,y],[x,y+68]],x,y,a),pal[i%5]));[[90,H-260],[175,H-190],[W-90,H-250],[W-175,H-185]].forEach(([x,y],i)=>{k.F(ell(x,y,48,60),pal[i]);k.F([[x,y+54],[x+13,y+74],[x-13,y+74]],pal[i]);k.S(cub([x,y+74],[x-30,y+120],[x+30,y+140],[x,y+190]),2,false,'#333333')});k.box(30,'round',40,4,'#3a7bd5');for(let i=0;i<50;i++){const x=80+k.R()*(W-160),y=k.R()<.5?200+k.R()*40:H-70+k.R()*25;k.F(k.turn(rect(x,y,18,7),x,y,k.R()*3),pal[i%5])}}],
+ ['Playful Doodle',use(doodle,2)]]],
+['ইসলামিক জ্যামিতিক','#0f5c4f',[
+ ['Islamic Geometric Border',k=>{k.S(rect(36,36,828,828),4);k.S(rect(164,164,572,572),4);tiles(k,100,104,(x,y)=>{eightStar(k,x,y,52,2.2);k.S(ngon(x,y,18,18,8,PI/8),2)})},S_],
+ ['Eight-Point Star',k=>{const star=r=>starPts(450,450,r,8,.7654,0);k.S(star(400),6);k.S(star(365),2);k.S(ngon(450,450,306,306,8,PI/8),2);for(let i=0;i<8;i++){const a=i*PI/4;eightStar(k,450+362*Math.cos(a)*0+340*Math.cos(a),450+340*Math.sin(a),20,1.6)}},S_],
+ ['Arabesque Corner',k=>{k.box(48,'sq',0,3);k.box(70,'sq',0,1.5);k.m4(()=>{for(const [r,a0]of[[190,0]]){k.S([...cub([70,330],[150,290],[90,220],[170,200]),...cub([170,200],[260,190],[190,90],[330,70]).slice(1)],4,false)}k.S([...cub([70,250],[130,200],[80,150],[130,130]),...cub([130,130],[150,80],[200,130],[250,70]).slice(1)],2,false);k.T(curl(70,70,PI/4,110,4.8),10);k.T(curl(70,70,PI/4,110,-4.8),10);k.leaf(70,70,PI/4,90,17);k.leaf(170,200,PI*.25,46,13);eightStar(k,330,330,0.1,.1)})}],
+ ['Symmetrical Arch',k=>{const p=pointed(90,60,710,940,330,45);k.S(p,6);k.S(k.inset(p,24,400,500),2);k.S(k.inset(p,62,400,500),2);k.along([...k.inset(p,43,400,500),k.inset(p,43,400,500)[0]],34,([x,y],a)=>diamond(k,x,y,9,1.6))}],
+ ['Geometric Mihrab',k=>{const p=[[130,940],[130,390],[190,390],[190,300],[260,300],[260,225],[330,180],[400,70],[470,180],[540,225],[540,300],[610,300],[610,390],[670,390],[670,940]];k.S(p,7);k.S(k.inset(p,28,400,505),2);k.S(rect(55,35,690,930),3);k.mx(()=>{eightStar(k,135,125,56,2);eightStar(k,135,125,28,1.5);for(let y=290;y<900;y+=92)eightStar(k,92,y,26,1.5)})}],
+ ['Crescent Decorative',k=>{const moon=[...arc(450,450,330,330,.42*PI,1.58*PI+.0,100),...arc(540,420,270,270,1.5*PI,.55*PI,90)];k.F([...arc(450,450,360,360,-.28*PI+PI*.6,PI*1.68,120),...arc(515,420,315,315,PI*1.62,PI*.38,120)],GOLD);for(const [x,y,r]of[[720,170,46],[790,300,24],[610,95,22]]){k.F(starPts(x,y,r,8,.7654),GOLD)}for(const [x,y]of[[700,620],[760,520]]){k.S(seg([x,y-200],[x,y]),2,false,GOLD);k.F([[x,y],[x+22,y+30],[x+16,y+75],[x-16,y+75],[x-22,y+30]],GOLD)}},S_],
+ ['Islamic Invitation',k=>{const{W,H}=k;const top=pointed(105,85,W-105,H-85,190,0);k.S(top,4);k.box(45,'notch',40,6);k.box(67,'notch',34,1.6);k.m4(()=>{eightStar(k,150,150,38,2);k.D(150,150,7)});k.S(k.inset(top,18,W/2,H/2),1.2)}],
+ ['Intricate Panel',k=>{const n=8,s=100;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){if(i>1&&i<n-1&&j>1&&j<n-1)continue;const x=50+i*s,y=50+j*s;eightStar(k,x,y,38,1.4);diamond(k,x,y,50,1.2)}k.S(rect(200,200,500,500),5)},S_]]],
+['রাস্টিক ও প্রকৃতি','#5b4326',[
+ ['Rustic Twig',k=>{const{W,H,R}=k,C=rect(90,90,W-180,H-180);C.forEach((a,i)=>{const b=C[(i+1)%4],u=norm(sub(b,a));for(let j=0;j<2;j++){const p=sub(a,mul(u,40)),q=add(b,mul(u,40)),n=[-u[1],u[0]];k.S(cub(add(p,mul(n,(R()-.5)*30)),add(p,mul(add(mul(u,len(sub(b,a))/3),mul(n,(R()-.5)*45)),1)),add(q,mul(add(mul(u,-len(sub(b,a))/3),mul(n,(R()-.5)*45)),1)),add(q,mul(n,(R()-.5)*30))),s=>8-s*5,false)}});k.m4(()=>{k.stem(curl(95,95,PI*.8,100,1),'twig',1);for(let i=0;i<8;i++)k.S(seg([70+i*4,118-i*7],[118-i*3,70+i*6]),3,false,GOLD)})}],
+ ['Wild Branch',k=>{const{W,H}=k;sprig(k,50,60,.12,720,'twig',1.6,.3);sprig(k,W-50,H-60,PI+.12,720,'twig',1.6,.3);sprig(k,60,H-60,-PI/2+.05,520,'berry',1.1,.25);sprig(k,W-60,60,PI/2+.05,520,'berry',1.1,.25)}],
+ ['Woodland Leaf',k=>{const oak=(x,y,a,s)=>{const p=Array.from({length:120},(_,i)=>{const t=i/120*TAU,l=1+.22*Math.sin(t*9)*Math.abs(Math.sin(t));return[x+s*Math.cos(t)*l,y+s*.52*Math.sin(t)*l]});k.F(k.turn(p,x,y,a),k.R()<.5?k.col:'#8c6a2f');k.T(k.turn(seg([x-s,y],[x+s*.7,y]),x,y,a),5,'#ffffff')};tiles(k,78,105,(x,y,a)=>{oak(x,y,a+(k.R()-.5),48);if(k.R()<.5){k.D(x+38,y+30,11,'#8c6a2f');k.D(x+52,y+14,9,'#8c6a2f')}})}],
+ ['Woodgrain-Style',k=>{const{W,H,R}=k,out=rect(30,30,W-60,H-60),inn=rect(150,150,W-300,H-300);k.S(out,6);k.S(inn,6);for(let i=0;i<4;i++)k.S(seg(out[i],inn[i]),4,false);const plank=(x0,y0,l,vert)=>{const P=(a,b)=>vert?[x0+b,y0+a]:[x0+a,y0+b];for(let j=1;j<8;j++){const ph=R()*9,y=j*14+4;k.S(Array.from({length:60},(_,i)=>{const t=i/59,inset=y+8;return P(inset+t*(l-2*inset),y+5*Math.sin(t*9+ph))}),1.3,false)}k.S(Array.from({length:40},(_,i)=>{const t=i/39*TAU;return P(l*(.3+R()*0)+26*Math.cos(t),60+9*Math.sin(t))}),2,true)};plank(30,30,W-60,false);plank(30,H-150,W-60,false);plank(30,30,H-60,true);plank(W-150,30,H-60,true)}],
+ ['Herb Garden',k=>{const{W,H,R}=k;['herb','euc','tiny','herb','berry','tiny','euc'].forEach((t,i)=>{const x=110+i*(W-220)/6;k.stem(curl(x,H-90,-PI/2,120+R()*90,(R()-.5)*.8),t,.8+R()*.2);k.stem(curl(x,90,PI/2,110+R()*80,(R()-.5)*.8),t,.8+R()*.2)});for(const y of[90,H-90])k.S(seg([75,y],[W-75,y]),3,false);k.S(seg([75,90],[75,H-90]),1.2,false);k.S(seg([W-75,90],[W-75,H-90]),1.2,false)}],
+ ['Organic Vine',k=>{const{W,H}=k,C=rect(85,85,W-170,H-170);C.forEach((a,i)=>{const b=C[(i+1)%4],u=norm(sub(b,a)),l=len(sub(b,a)),n=Math.round(l/160);k.stem(Array.from({length:n*24+1},(_,q)=>add(add(a,mul(u,q/(n*24)*l)),mul([-u[1],u[0]],20*Math.sin(q/24*TAU)))),'vine',1.1,SAGE,4)})}]]],
+['পেপার ও টেক্সচার','#3a3a3a',[
+ ['Torn Paper',k=>{const{W,H}=k;k.ring(k.rough(30,30,W-30,H-30,3),[k.rough(125,135,W-120,H-140,17,9)]);k.S(k.rough(150,160,W-145,H-165,11,10),1.4)}],
+ ['Ripped Edge',k=>{const{W,H,R}=k;const edge=(y,d)=>{let v=0;const p=Array.from({length:131},(_,i)=>{v=v*.7+(R()-.5)*22;return[30+i*(W-60)/130,y+d*(v+(i%2)*6)]});k.F([[30,y-d*110],[W-30,y-d*110],...p.slice().reverse()]);k.S(p.map(([x,yy])=>[x,yy+d*22]),2.5,false)};edge(150,1);edge(H-150,-1)}],
+ ['Layered Paper',k=>{const{W,H}=k;[.25,.55,.75].forEach((t,i)=>{const d=40+i*38;k.ring(k.blob(W/2,H/2,W/2-d,H/2-d,.025,200),[k.blob(W/2,H/2,W/2-d-34,H/2-d-34,.035,200)],mix('#9a6b4f',[0,.35,.65][i]))})}],
+ ['Handmade Paper',k=>{const{W,H,R}=k;const p=k.rough(70,70,W-70,H-70,5,4);k.S(p,3);k.S(k.rough(95,95,W-95,H-95,4,5),1);for(let i=0;i<420;i++){const s=i%4,t=R(),d=R()*55,x=s<2?75+t*(W-150):s==2?75+d:W-75-d,y=s>1?75+t*(H-150):s?H-75-d:75+d,a=R()*TAU;k.T(seg([x,y],[x+Math.cos(a)*(6+R()*14),y+Math.sin(a)*(6+R()*14)]),2)}}],
+ ['Rough Ink',use(grunge,1)],
+ ['Cutout Paper',k=>{const{W,H,R}=k,holes=[];tiles(k,85,92,(x,y)=>holes.push(ngon(x,y,24+R()*8,24+R()*8,5+Math.floor(R()*3),R())));holes.push(k.rough(150,150,W-150,H-150,3,60));k.ring([[38,45],[W/2,30],[W-30,48],[W-45,H/2],[W-34,H-36],[W/2,H-50],[42,H-30],[30,H/2]],holes,'#c0603f')}]]],
+['লেবেল, ব্যাজ ও এমব্লেম','#2b2b2b',[
+ ['Oval Label',k=>{const p=ell(500,300,450,240);k.S(p,9);k.S(k.inset(p,22),2);k.along([...k.inset(p,40),k.inset(p,40)[0]],22,([x,y])=>k.D(x,y,3.5))},CARD],
+ ['Circular Badge',k=>{k.S(ell(450,450,390,390),10);k.S(ell(450,450,362,362),2);k.S(ell(450,450,265,265),3);for(const x of[135,765])k.F(starPts(x,450,27,5,.45));for(const [a0,a1]of[[PI*1.12,PI*1.88],[PI*.12,PI*.88]])k.along(arc(450,450,314,314,a0,a1,80),30,([x,y])=>k.D(x,y,5))},S_],
+ ['Hexagon Label',k=>{k.S(hexP(k,60),10);k.S(hexP(k,88),2);k.F(hexP(k,108).slice(0,0).concat(rect(150,403,600,94)));k.S(rect(170,420,560,60),2,true,'#ffffff')},S_],
+ ['Shield Outline',k=>{k.S(shieldPts(k,70),11);k.S(shieldPts(k,100),2.5);k.S(seg([130,250],[670,250]),3,false);k.mx(()=>k.spark(270,190,25,5,.45));k.spark(400,180,38,5,.45)}],
+ ['Product Packaging',k=>{const p=cornered(60,60,680,880,90,'notch');k.S(p,5);k.S(cornered(90,90,620,820,75,'notch'),1.5);k.F(rect(90,365,620,16));k.F(rect(90,620,620,16));for(let i=0;i<13;i++){const a=PI+PI*i/12;k.T(seg([400+55*Math.cos(a),270+55*Math.sin(a)],[400+140*Math.cos(a),270+140*Math.sin(a)]),11)}k.F([...arc(400,272,45,45,PI,TAU,30)])}],
+ ['Vintage Seal',k=>{k.F(starPts(450,450,400,48,.92));k.D(450,450,345,'#ffffff');k.S(ell(450,450,325,325),7);k.along(ell(450,450,292,292),31,([x,y])=>k.D(x,y,6));k.S(ell(450,450,262,262),2);k.F(bannerPts(450,450,330,62),'#ffffff');k.S(bannerPts(450,450,330,62),5);for(const y of[300,600])for(const x of[-60,0,60])k.F(starPts(450+x,y,x?17:26,5,.45))},S_],
+ ['Blank Ribbon',k=>{for(const d of[-1,1]){const X=v=>500+d*v;k.S([[X(330),195],[X(465),195],[X(415),255],[X(465),315],[X(280),315],[X(280),270]],5,false);k.F([[X(330),270],[X(280),315],[X(280),270]])}k.S([...cub([170,110],[400,70],[600,70],[830,110]),...cub([830,270],[600,230],[400,230],[170,270])],6)},[1000,400]],
+ ['Decorative Monogram',k=>{diamond(k,450,450,330,7);diamond(k,450,450,300,2);k.S(ngon(450,450,215,215,4,PI/4),2);k.rot4(()=>{k.T(curl(450,120,0,150,-4.8),11);k.T(curl(450,120,PI,150,4.8),11);k.leaf(450,120,-PI/2,65,16)})},S_]]],
+['শেপ ফ্রেম','#111111',[
+ ['Circle',k=>{k.S(ell(450,450,380,380),16);k.S(ell(450,450,345,345),2)},S_],
+ ['Oval',k=>{const[x,y,a,b]=oval(k,80);k.S(ell(x,y,a,b),3);k.S(ell(x,y,a-20,b-20),12)}],
+ ['Arch',k=>{const p=archPts(100,70,700,930,300);k.S(p,9);k.S(archPts(128,98,672,902,272),2)}],
+ ['Hexagon',k=>{const h=r=>ngon(450,450,r,r,6);k.ring(h(420),[h(385)]);k.S(h(360),3)},S_],
+ ['Diamond',k=>{const d=r=>ngon(450,450,r*.82,r,4);k.S(d(420),9);k.S(d(385),2);k.S(d(355),2);for(const p of d(420))k.D(...p,16)},S_],
+ ['Capsule',k=>{const c=(x0,y0,x1,y1)=>{const r=(x1-x0)/2,cx=x0+r;return[...arc(cx,y0+r,r,r,PI,TAU,50),...seg([x1,y0+r],[x1,y1-r],30).slice(1),...arc(cx,y1-r,r,r,0,PI,50).slice(1),...seg([x0,y1-r],[x0,y0+r],30).slice(1,-1)]};k.S(c(170,50,630,950),5);k.S(c(195,75,605,925),5)}],
+ ['Scalloped Circle',k=>{k.S(scallop(450,450,365,365,28,.09),6);k.S(ell(450,450,335,335),2)},S_],
+ ['Rounded Rectangle',k=>{k.ring(cornered(50,50,700,900,140,'round'),[cornered(86,86,628,828,108,'round')]);k.S(cornered(108,108,584,784,88,'round'),2)}]]],
+['সোশ্যাল ও পোস্টার','#7a2e8e',[
+ ['Social Story',k=>{const{W,H}=k;for(let i=0;i<4;i++)k.F(cornered(40+i*163,30,150,9,4,'round'));k.S(cornered(40,120,W-80,H-270,44,'round'),7);k.S(ell(92,78,26,26),4);k.S(cornered(40,H-105,W-200,70,35,'round'),3);k.S(heart(W-90,H-72,32),4)},STORY],
+ ['Social Quote',k=>{const q=(x,y,d)=>{for(const o of[0,75]){k.D(x+o,y,30);k.T(arc(x+o+d*-4+d*4,y+(d>0?0:0),26,62,d>0?PI:0,d>0?PI*1.5:PI/2,20),22)}};k.S([[300,100],[800,100],[800,720]],6,false);k.S([[600,800],[100,800],[100,190]],6,false);q(115,110,1);q(710,790,-1)},S_],
+ ['Promotional Poster',k=>{const{W,H}=k;k.ring(rect(20,20,W-40,H-40),[[[60,190],[W-60,60],[W-60,H-190],[60,H-60]]]);for(let i=0;i<6;i++)k.F([[W-330+i*46,H-60],[W-305+i*46,H-60],[W-265+i*46,H-105],[W-290+i*46,H-105]],'#e8a317')}],
+ ['Event Announcement',k=>{const{W,H}=k;k.S([[80,200],[80,H-60],[W-80,H-60],[W-80,200]],4,false);k.F(bannerPts(W/2,200,300,55));for(let i=-6;i<=6;i++){const a=-PI/2+i*.17;k.T(seg([W/2+125*Math.cos(a),250+125*Math.sin(a)],[W/2+(i%2?180:205)*Math.cos(a),250+(i%2?180:205)*Math.sin(a)]),9)}}],
+ ['Sale Promotion',k=>{const{W,H}=k;tiles(k,45,52,(x,y)=>k.F(ngon(x,y,22,22,4,0),'#d62f45'));k.S(rect(88,88,W-176,H-176),4);k.F(starPts(W-150,150,130,18,.82),'#e8a317');k.S(ell(W-150,150,82,82),4,true,'#ffffff')},S_],
+ ['Editorial Cover',k=>{const{W,H}=k;k.S(rect(40,40,W-80,H-80),1.5);k.F(rect(70,70,W-140,16));k.S(seg([70,215],[W-70,215]),2,false);k.S(seg([70,226],[W-70,226]),2,false);k.S(seg([W-190,260],[W-190,H-180]),1.5,false);for(let i=0;i<28;i++)k.F(rect(70+i*7,H-140,i%3?3:5,70))}],
+ ['Vertical Story',k=>{const{W,H}=k;k.S(archPts(60,100,W-60,H-100,300),6);for(const y of[55,H-55]){k.spark(W/2,y,34,4,.25);for(const d of[-1,1])k.S(seg([W/2+d*65,y],[W/2+d*260,y]),2,false)}k.mx(()=>sprig(k,60,H-200,-PI/2,420,'leaf',1.2,.3))},STORY],
+ ['Square Post',k=>{k.ring(rect(0,0,900,900),[cornered(60,60,780,780,120,'scoop')]);k.S(cornered(84,84,732,732,100,'scoop'),3);k.m4(()=>k.D(48,48,20,'#ffffff'))},S_]]],
+['ক্যামিও ও পোর্ট্রেট','#6e4b2a',[
+ ['Classic Cameo',k=>{const[x,y,a,b]=oval(k,110);k.ring(scallop(x,y,a+40,b+40,44,.035),[ell(x,y,a,b)]);k.along(ell(x,y,a+22,b+22),24,([px,py])=>k.D(px,py,7,'#ffffff'));k.S(ell(x,y,a-20,b-20),3)}],
+ ['Ornamental Portrait',k=>{const[x,y,a,b]=oval(k,150);k.S(ell(x,y,a,b),6);for(const d of[-1,1])for(const s of[-1,1]){const px=x+d*a*.72,py=y+s*b*.7;k.T(curl(px,py,Math.atan2(s,d),120,4.8),13);k.T(curl(px,py,Math.atan2(s,d),120,-4.8),13)}for(const d of[-1,1]){k.T(curl(x+d*(a+8),y,-PI/2,85,d*4),9);k.T(curl(x+d*(a+8),y,PI/2,85,-d*4),9)}for(let i=-3;i<=3;i++)k.leaf(x,y-b-6,-PI/2+i*.3,75-Math.abs(i)*12,13)}],
+ ['Floral Portrait',k=>{const[x,y,a,b]=oval(k,160);k.S(ell(x,y,a,b),5);for(let i=0;i<=8;i++){const t=PI*.18+i*PI*.64/8,px=x+a*Math.cos(t),py=y+b*Math.sin(t);if(i%2==0)k.rose(px,py,i==4?68:42,BLUSH);else k.leaf(px,py,t+(i<4?-.3:.3),70,23,SAGE,true)}for(const d of[-1,1])k.stem(half(x,y,a,b,PI/2+d*PI*.4,PI/2+d*PI*.85),'leaf',1.1,SAGE)}],
+ ['Minimal Face-Outline',k=>{k.S(ell(400,500,310,440),3);k.S([...cub([470,250],[330,200],[250,340],[300,420]),...cub([300,420],[310,450],[240,520],[255,540]),...cub([255,540],[270,555],[300,545],[305,565]),...cub([305,565],[280,590],[320,600],[310,620]),...cub([310,620],[290,650],[320,700],[390,680]),...cub([390,680],[420,700],[420,760],[400,800])],3,false);k.T(cub([470,250],[640,260],[620,500],[520,620]),8);k.T(cub([470,250],[560,330],[520,430],[600,720]),6);k.S(cub([318,430],[340,415],[365,420],[380,432]),2.5,false)}],
+ ['Double Oval Portrait',k=>{for(const x of[330,670]){k.S(ell(x,400,225,300),8);k.S(ell(x,400,202,277),2)}k.F(heart(500,745,35),GOLD);for(const d of[-1,1])k.T(curl(500+d*45,745,d>0?0:PI,190,-d*3),9)},[1000,800]],
+ ['Botanical Cameo',k=>{k.S(ell(400,500,215,285),4);for(let i=0;i<34;i++){const a=i/34*TAU,x=400+228*Math.cos(a),y=500+298*Math.sin(a);k.stem(curl(x,y,a+.5,75,-.9),'tiny',1,SAGE);if(i%5==0)k.D(400+285*Math.cos(a),500+360*Math.sin(a),9,GOLD)}}]]],
+['কর্নার অর্নামেন্ট সেট','#1f1f1f',[
+ ['Floral Corner Set',corners(k=>{k.flower(90,90,52,6);k.stem(curl(125,95,.15,210,.8),'leaf',1);k.stem(curl(95,125,PI/2-.15,210,-.8),'leaf',1);k.flower(185,165,24,5,undefined,'line')})],
+ ['Geometric Corner Set',corners(k=>{k.F(rect(40,40,60,60));k.S([[40,300],[40,40],[300,40]],4,false);for(let i=1;i<4;i++){k.S(rect(100+(i-1)*48,100+(i-1)*48,48,48),3);k.F(ngon(124+i*48,62,14,14,4,0));k.F(ngon(62,124+i*48,14,14,4,0))}})],
+ ['Vintage Scroll Corner Set',corners(k=>{k.T(curl(60,60,0,300,4.2),15);k.T(curl(60,60,PI/2,300,-4.2),15);k.T(curl(150,60,PI/5,120,-5),9);k.T(curl(60,150,PI*.3,120,5),9);k.leaf(60,60,PI/4,95,18);k.D(60,60,13)})],
+ ['Minimal Line Corner Set',corners(k=>{for(let i=0;i<3;i++)k.S([[50+i*22,260-i*55],[50+i*22,50+i*22],[260-i*55,50+i*22]],3,false)})],
+ ['Art Deco Corner Set',corners(k=>{for(const r of[60,90,190,210])k.S(arc(45,45,r,r,0,PI/2,40),3,false);for(let i=0;i<=6;i++){const a=i*PI/12;k.F([[45+95*Math.cos(a),45+95*Math.sin(a)],[45+180*Math.cos(a-.05),45+180*Math.sin(a-.05)],[45+180*Math.cos(a+.05),45+180*Math.sin(a+.05)]])}k.S([[45,320],[45,45],[320,45]],5,false)})],
+ ['Botanical Corner Set',corners(k=>{sprig(k,55,55,.1,300,'euc',.9,.7);sprig(k,55,55,PI/2-.1,300,'euc',.9,-.7);sprig(k,55,55,PI/4,170,'berry',.9,.2)})]]],
+['সিমলেস বর্ডার ও ডিভাইডার','#111111',[
+ ['Floral Repeat',k=>{for(const y of[35,215])k.S(seg([0,y],[1000,y]),3,false);for(let i=0;i<5;i++){const x=100+i*200;k.flower(x,125,58,8);for(const d of[-1,1]){k.leaf(x+d*62,125,d>0?-.6:PI+.6,40,13);k.leaf(x+d*62,125,d>0?.6:PI-.6,40,13)}}for(let i=1;i<5;i++)k.D(i*200,125,9)},STRIP],
+ ['Geometric Repeat',k=>{for(const y of[40,210])k.S(seg([0,y],[1000,y]),5,false);for(let i=0;i<8;i++){const x=62.5+i*125;diamond(k,x,125,58,4);diamond(k,x,125,34,2);k.F(ngon(x,125,14,14,4,0))}},STRIP],
+ ['Art Deco Repeat',k=>{for(const y of[30,222])k.S(seg([0,y],[1000,y]),4,false);for(let i=0;i<5;i++){const x=100+i*200;for(const r of[30,62,94])k.S(arc(x,205,r,r*1.6,PI,TAU,50),3,false);for(let j=1;j<6;j++){const a=PI+j*PI/6;k.T(seg([x,205],[x+94*Math.cos(a),205+150*Math.sin(a)]),6)}}},STRIP],
+ ['Leaf Garland',k=>{const p=Array.from({length:401},(_,i)=>[i*2.5,125+36*Math.sin(i/400*TAU*4)]);k.S(p,3,false);for(let i=0;i<32;i++){const x=(i+.5)*31.25,y=125+36*Math.sin(x/250*TAU),a=Math.atan(36*TAU/250*Math.cos(x/250*TAU));k.leaf(x,y,a+(i%2?.9:-.9),42,13)}},STRIP],
+ ['Wave Pattern',k=>{[0,1,2].forEach(j=>k.S(Array.from({length:801},(_,i)=>[i*1.25,75+j*50+22*Math.sin(i/800*TAU*8)]),7-j*2,false));for(let i=0;i<8;i++){k.D(31.25+i*125,30,9);k.D(93.75+i*125,220,9)}},STRIP],
+ ['Divider Set',k=>{[0,1,2,3,4].forEach((v,i)=>{div.make(v,1000,250,k.R,k.w).forEach(p=>k.C(mapCmd(p,(x,y)=>[x,y+i*170]),k.col))})},[1000,930]]]]];
+/* ---- hand-drawn doodle frames (original designs) ---- */
+{const BL='#2b5797',RD='#c4453a',GR='#3f7a45',PK='#d76fae',OR='#d9782d',VB='#3b4cc0',GD='#b8902f';
+ const rr=(x,y,w,h,r=4)=>{const cx=x+w/2,p=[[cx,y]],arc=(a,b,f)=>{for(let i=0;i<=10;i++){const t=f+i*PI/20;p.push([a+r*Math.cos(t),b+r*Math.sin(t)])}};
+  arc(x+w-r,y+r,-PI/2);arc(x+w-r,y+h-r,0);arc(x+r,y+h-r,PI/2);arc(x+r,y+r,PI);p.push([cx,y]);return p};
+ const ov=(cx,cy,rx,ry)=>Array.from({length:241},(_,i)=>{const a=-PI/2+i*TAU/240;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
+ const meas=p=>{const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+len(sub(p[i],p[i-1])));const L=c[c.length-1];
+  return{L,at(t){t=((t%L)+L)%L;let i=1;while(i<c.length-1&&c[i]<t)i++;const d=c[i]-c[i-1]||1,q=add(p[i-1],mul(sub(p[i],p[i-1]),(t-c[i-1])/d)),u=norm(sub(p[i],p[i-1]));return{q,n:[u[1],-u[0]],a:Math.atan2(u[1],u[0])}}}};
+ /* one hand-drawn line along a base outline; from/to leave a gap for a bow */
+ function line(k,base,o={}){const{t=4,c,mode='',amp=8,wl=40,gap=0}=o,m=meas(base),n=Math.max(1,Math.round(m.L/wl)),p1=k.R()*TAU,pts=[];
+  const N=Math.ceil(m.L/3);for(let i=0;i<=N;i++){const sN=gap+(m.L-2*gap)*i/N,ph=TAU*n*sN/m.L;let s=sN,off=Math.sin(sN*.021+p1)*1.3;
+   if(mode=='wave')off+=amp*Math.sin(ph);if(mode=='scallop')off+=amp*(Math.abs(Math.sin(ph/2))*2-1);if(mode=='zig')off+=amp*(2/PI)*Math.asin(Math.sin(ph));
+   if(mode=='loop'){s+=amp*1.25*Math.sin(ph);off+=amp*(1-Math.cos(ph))}
+   const{q,n:v}=m.at(s);pts.push(add(q,mul(v,off)))}
+  const closed=!gap&&len(sub(pts[0],pts[pts.length-1]))<2;if(closed)pts.pop();k.S(pts,t,closed,c)}
+ function sides(x,y,w,h,step,pad,fn){const C=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];C.forEach((a,i)=>{const b=C[(i+1)%4],u=norm(sub(b,a)),L=len(sub(b,a))-2*pad,n=Math.max(1,Math.round(L/step));
+  for(let j=0;j<=n;j++)fn(add(a,mul(u,pad+L*j/n)),Math.atan2(u[1],u[0]),j,n,[u[1],-u[0]])})}
+ function bow(k,x,y,c,sz=1,t=4){const P=(a,b)=>[x+a*sz,y+b*sz];for(const d of[-1,1]){k.S([P(d*8,-3),P(d*24,-24),P(d*48,-32),P(d*64,-18),P(d*62,4),P(d*46,14),P(d*26,11),P(d*8,4)],t,false,c);
+   k.T([P(d*6,10),P(d*18,30),P(d*24,50),P(d*40,70)],t*1.7,c)}k.D(x,y,9*sz,c)}
+ const heart=(k,x,y,z,c)=>k.F(Array.from({length:24},(_,i)=>{const a=i*TAU/24;return[x+z*Math.pow(Math.sin(a),3),y-z*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16]}),c);
+ const star=(k,x,y,r,c,n=8)=>k.C(spark(x,y,r,n,.42),c);
+ const wl=k=>34+Math.floor(k.R()*18);
+ const D=[
+ ['লহরী ডুডল',BL,k=>line(k,rr(60,60,580,780),{mode:'wave',amp:9,wl:wl(k)+8})],
+ ['স্ক্যালপ ডুডল',BL,k=>{line(k,rr(65,65,570,770),{mode:'scallop',amp:10,wl:wl(k)});line(k,rr(100,100,500,700),{t:2.5})}],
+ ['কার্লি লুপ ডুডল',BL,k=>line(k,rr(75,75,550,750,55),{mode:'loop',amp:15,wl:62,t:3.5})],
+ ['রশ্মি ডিম্বাকৃতি',BL,k=>{line(k,ov(350,450,210,305),{t:4});const n=84+Math.floor(k.R()*24);for(let i=0;i<n;i++){const a=i*TAU/n,c=Math.cos(a),s=Math.sin(a),e=1/Math.hypot(c/210,s/305),end=Math.min(305/Math.abs(c),405/Math.abs(s),e+(i%2?55:85));
+   k.T([[350+c*(e+18),450+s*(e+18)],[350+c*end,450+s*end]],6,BL)}}],
+ ['মই-দাগ ডুডল',BL,k=>{line(k,rr(50,50,600,800),{t:4});line(k,rr(90,90,520,720),{t:3});sides(70,70,560,760,22+Math.floor(k.R()*8),14,(q,a,j,n,v)=>k.S([add(q,mul(v,11)),add(q,mul(v,-11))],3,false))}],
+ ['লুপ ডিম্বাকৃতি',BL,k=>{line(k,ov(350,450,250,350),{mode:'loop',amp:12,wl:54,t:3});line(k,ov(350,450,218,318),{t:3})}],
+ ['কোণা লুপ ডুডল',BL,k=>{const r=26+Math.floor(k.R()*8),x=110,y=110,arc=(cx,cy,a0)=>Array.from({length:19},(_,i)=>{const a=a0-i*PI*1.5/18;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+   const P=[...arc(700-x+r,y-r,PI),...arc(700-x+r,900-y+r,PI*1.5),...arc(x-r,900-y+r,0),...arc(x-r,y-r,PI/2)];
+   /* each corner: arrive, loop outward, leave */
+   const Q=[],C=[[700-x,y,0],[700-x,900-y,PI/2],[x,900-y,PI],[x,y,PI*1.5]];C.forEach(([px,py,rot])=>{const u=[Math.cos(rot),Math.sin(rot)],v=[u[1],-u[0]],o=add(add([px,py],mul(u,r)),mul(v,r));
+    for(let i=0;i<=24;i++){const a=rot+PI/2-i*PI*1.5/24;Q.push(add(o,mul([Math.cos(a),Math.sin(a)],r)))}});k.S(Q,4,true)}],
+ ['ফিতা-বো লহরী',BL,k=>{line(k,rr(70,90,560,740),{mode:'wave',amp:7,wl:wl(k),gap:78});bow(k,350,90,BL)}],
+ ['ভেতরে লুপ ডুডল',BL,k=>{line(k,rr(45,45,610,810),{t:4});line(k,rr(110,110,480,680,40),{mode:'loop',amp:12,wl:52,t:3})}],
+ ['ড্যাশ রশ্মি ডুডল',BL,k=>{line(k,rr(110,110,480,680),{t:4});sides(75,75,550,750,18,0,(q,a,j,n,v)=>{if(j<n)k.T([add(q,mul(v,-18)),add(q,mul(v,j%2?14:32))],6)})}],
+ ['বো মেঘ ডুডল',BL,k=>{line(k,rr(75,100,550,725,45),{mode:'scallop',amp:13,wl:68,gap:80});bow(k,350,98,BL,1.05)}],
+ ['জোড়া লহরী ডুডল',BL,k=>{const w=wl(k)+10;line(k,rr(55,55,590,790),{mode:'wave',amp:7,wl:w,t:4});line(k,rr(90,90,520,720),{mode:'wave',amp:6,wl:w,t:2.5})}],
+ ['চেকার ডুডল',RD,k=>{for(let i=0;i<29;i++)for(let j=0;j<39;j++)if((i<2||i>26||j<2||j>36)&&(i+j)%2==0)k.F([[60+i*20,60+j*20],[80+i*20,60+j*20],[80+i*20,80+j*20],[60+i*20,80+j*20]],RD);line(k,rr(48,48,604,804),{t:3,c:RD});line(k,rr(112,112,476,676),{t:3,c:RD})}],
+ ['মোটা গোলাপি স্ক্যালপ',PK,k=>{line(k,rr(70,70,560,760,30),{mode:'scallop',amp:14,wl:wl(k)+14,t:13,c:PK});line(k,rr(115,115,470,670,18),{t:3,c:OR})}],
+ ['কমলা জিগজ্যাগ',OR,k=>{line(k,rr(70,70,560,760),{mode:'zig',amp:13,wl:wl(k),t:7,c:OR});line(k,rr(108,108,484,684),{t:3,c:VB})}],
+ ['নীল ঢেউ ডিম্বাকৃতি',VB,k=>{line(k,ov(350,450,270,380),{mode:'wave',amp:14,wl:wl(k)+30,t:12,c:VB});line(k,ov(350,450,228,338),{t:3,c:PK})}],
+ ['রঙিন ডাকটিকিট',RD,k=>{line(k,rr(70,70,560,760),{mode:'scallop',amp:-9,wl:38,t:6,c:VB});line(k,rr(112,112,476,676,28),{t:9,c:RD})}],
+ ['হার্ট ডুডল',RD,k=>{line(k,rr(110,110,480,680,24),{t:4,c:PK});sides(68,68,564,764,58,0,(q,a,j,n)=>{if(j<n)heart(k,q[0],q[1],16,j%2?PK:RD)})}],
+ ['হলি মালা',GR,k=>{line(k,rr(118,118,464,664),{t:3,c:RD});sides(75,75,550,750,78,40,(q,a,j,n,v)=>{k.leaf(...q,a+.45,30,13,GR);k.leaf(...q,a+PI+.45,30,13,GR);if(j<n){const m=add(q,mul([Math.cos(a),Math.sin(a)],((j,n)=>0)()+0));}});
+   sides(75,75,550,750,78,40,(q,a,j,n)=>{if(j<n){const side=Math.abs(Math.cos(a))>.5?550:750,L=side-80,st=L/n,m=add(q,mul([Math.cos(a),Math.sin(a)],st/2));k.D(m[0]-6,m[1]-4,6,RD);k.D(m[0]+7,m[1]-3,6,RD);k.D(m[0],m[1]+8,6,RD)}});
+   for(const[x,y]of[[75,75],[625,75],[625,825],[75,825]])star(k,x,y,20,RD)}],
+ ['ফিতা ও তারা',RD,k=>{line(k,rr(75,100,550,725),{mode:'wave',amp:5,wl:wl(k),t:4,c:RD,gap:80});bow(k,350,100,RD);
+   k.S([[350,113],[350,225]],2,false,RD);star(k,350,250,25,RD);for(const x of[260,440]){k.S([[x,104],[x,172]],2,false,RD);star(k,x,190,18,RD)}}],
+ ['ঝুলন্ত বল ডুডল',RD,k=>{line(k,rr(70,70,560,760),{t:4,c:GR});line(k,rr(92,92,516,716),{t:2.5,c:RD});
+   [[170,190,30],[235,265,38],[302,160,22]].forEach(([x,y,r])=>{k.S([[x,94],[x,y-r-8]],2,false,RD);k.F([[x-8,y-r-10],[x+8,y-r-10],[x+8,y-r+2],[x-8,y-r+2]],RD);k.S(ell(x,y,r,r),4,true,RD);line(k,rr(x-r*.7,y-4,r*1.4,8),{t:1.5,c:GR})})}],
+ ['ক্রিসমাস ট্রি বর্ডার',GR,k=>{line(k,rr(115,115,470,670),{t:4,c:RD});sides(72,72,556,756,48,0,(q,a,j,n)=>{if(j<n){const[x,y]=q;k.F([[x,y-21],[x+9,y-7],[x+5,y-7],[x+14,y+9],[x+3,y+9],[x+3,y+18],[x-3,y+18],[x-3,y+9],[x-14,y+9],[x-5,y-7],[x-9,y-7]],GR)}})}],
+ ['সেলাই ডুডল',GR,k=>{line(k,rr(55,55,590,790),{t:5,c:GR});line(k,rr(115,115,470,670),{t:5,c:GR});sides(85,85,530,730,28,0,(q,a,j,n)=>{if(j<n)for(const d of[-1,1])k.S([[q[0]-9,q[1]-9*d],[q[0]+9,q[1]+9*d]],3,false,RD)})}],
+ ['হলি কোণা ডুডল',RD,k=>{line(k,rr(100,100,500,700,60),{mode:'loop',amp:5,wl:120,t:3,c:RD});k.m4(()=>{k.leaf(58,58,.05,58,22,GR);k.leaf(58,58,PI/2-.05,58,22,GR);k.D(48,48,8,GD);k.D(40,64,6,RD);k.D(64,40,6,RD)})}]];
+ /* ---- হাইলি ডুডল ফ্রেম: clean outlines, lines never touch ---- */
+ const wob=(cx,cy,rx,ry,n,a)=>Array.from({length:241},(_,i)=>{const t=-PI/2+i*TAU/240,q=1+a*Math.sin(n*(t+PI/2));return[cx+rx*q*Math.cos(t),cy+ry*q*Math.sin(t)]});
+ const hb=d=>{const z=270-d*.9;return Array.from({length:241},(_,i)=>{const a=i*TAU/240;return[350+z*Math.pow(Math.sin(a),3),490-z*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16*1.05]})};
+ const ar=d=>{const x0=110+d,x1=590-d,y1=810-d,r=(x1-x0)/2,c=100+d+r;return[...arc(350,c,r,r,-PI/2,0,40),...seg([x1,c],[x1,y1],40).slice(1),...seg([x1,y1],[x0,y1],40).slice(1),...seg([x0,y1],[x0,c],40).slice(1),...arc(350,c,r,r,PI,PI*1.5,40).slice(1)]};
+ const RC=(d,r=26)=>rr(60+d,60+d,580-2*d,780-2*d,Math.max(4,r-d)),OV=d=>ov(350,450,270-d,380-d);
+ /* o: mode amp wl t | inner (2nd line inset) col2 | beads (inset) | rays (inset) | bow */
+ const SP=(name,col,B,o)=>[name,col,k=>{const c2=o.col2||col,t=o.t||4;line(k,B(0),{mode:o.mode||'',amp:o.amp||8,wl:o.wl||wl(k)+8,t,c:col,gap:o.bow?78:0});
+  if(o.inner)line(k,B(o.inner),{t:2.2,c:c2});
+  if(o.beads){const m=meas(B(o.beads)),n=Math.round(m.L/16);for(let i=0;i<n;i++){const q=m.at(i*m.L/n).q;k.D(q[0],q[1],3.4*k.w,c2)}}
+  if(o.rays){const m=meas(B(o.rays)),n=Math.round(m.L/15);for(let i=0;i<n;i++){const{q,n:v}=m.at(i*m.L/n);k.T([q,add(q,mul(v,-(i%2?12:20)))],5,col)}}
+  if(o.bow)bow(k,350,B(0)[0][1],col,1,t)}];
+ const D2=[
+ SP('ঢেউ আয়না ফ্রেম',BL,RC,{mode:'wave',amp:9,inner:42}),
+ SP('স্ক্যালপ রশ্মি ফ্রেম',BL,RC,{mode:'scallop',amp:10,t:3.5,rays:34}),
+ SP('রশ্মি ডিম্বাকৃতি ফ্রেম',BL,OV,{rays:30}),
+ SP('পুঁতি ডাবল চৌকো ফ্রেম',BL,RC,{inner:44,beads:22}),
+ SP('পুঁতি ডিম্বাকৃতি ফ্রেম',BL,OV,{inner:44,beads:22}),
+ SP('লুপ ঢেউ ডিম্বাকৃতি',BL,OV,{mode:'loop',amp:12,wl:54,t:3,inner:48}),
+ SP('বো স্ক্যালপ ফ্রেম',BL,RC,{mode:'scallop',amp:11,wl:70,t:3.5,bow:1}),
+ SP('বো ঢেউ ফ্রেম',BL,RC,{mode:'wave',amp:8,t:3.5,bow:1}),
+ SP('গোলাপি মেঘ ফ্রেম',PK,d=>wob(350,450,270-d,370-d,9,.035),{t:12,inner:52,col2:OR}),
+ SP('কমলা ফুল ফ্রেম',OR,d=>wob(350,450,270-d,370-d,8,.07),{t:10,inner:56,col2:VB}),
+ SP('নীল ঢেউ রাউন্ড ফ্রেম',VB,d=>RC(d,70),{mode:'wave',amp:10,t:10,inner:50,col2:PK}),
+ SP('হার্ট ফ্রেম',RD,hb,{t:9,inner:44,col2:PK}),
+ SP('খিলান ঢেউ ফ্রেম',OR,ar,{mode:'wave',amp:9,t:8,inner:48,col2:VB}),
+ SP('ডাবল রঙিন ওভাল',VB,OV,{t:9,inner:42,col2:RD}),
+ SP('লাল ফিতা ঢেউ ফ্রেম',RD,RC,{mode:'wave',amp:5,t:3,bow:1}),
+ SP('সবুজ হীরা জিগজ্যাগ',GR,RC,{mode:'zig',amp:13,wl:30,t:3,inner:42}),
+ SP('সবুজ স্ক্যালপ রেখা ফ্রেম',GR,RC,{mode:'scallop',amp:8,wl:34,t:2.5,inner:36,col2:RD}),
+ SP('লাল পুঁতি ডিম্বাকৃতি',RD,OV,{inner:44,beads:22,col2:GR}),
+ SP('গোলাপি পুঁতি হার্ট',PK,hb,{inner:46,beads:23,col2:RD}),
+ SP('সোনালি তারা কিনারা',GD,d=>wob(350,450,270-d,370-d,12,.045),{t:5,inner:40})];
+ var DOODLE_COL={};
+ CATS.push(['হাইলি ডুডল ফ্রেম',BL,D2.map(([name,col,draw])=>[name,draw,[700,900]])]);
+ D2.forEach(([n,c])=>DOODLE_COL[n]=c);
+ CATS.push(['ডুডল ফ্রেম',BL,D.map(([name,col,draw])=>[name,draw,[700,900]])]);
+ /* each doodle keeps its own default colour */
+ D.forEach(([n,c])=>DOODLE_COL[n]=c);}
+const ALL=CATS.flatMap(([cat,col,list],c)=>list.map(([name,draw,size],v)=>({c,v,cat,col,name,draw,size})));
+/* ---- variation sliders: every value is visible and editable ---- */
+const uid32=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]}catch(e){return Math.floor(Math.random()*4294967296)}};
+let UID=uid32();
+/* key, label, min, max, neutral, random range */
+const VARS=[['wave','ঢেউ / বাঁক',0,100,0,[8,40]],['shake','হাতে আঁকা কাঁপন',0,100,0,[0,20]],['twist','মোচড়',-100,100,0,[-20,20]],['wide','চওড়া / লম্বাটে',-20,20,0,[-6,6]],['corner','কোণার অলংকার',0,100,0,[35,90]],['side','পাশের মাঝের অলংকার',0,100,0,[0,80]],['bead','বাইরের নকশা বর্ডার',0,100,0,[0,60]],['echo','ভেতরে বাড়তি ফ্রেম',0,100,0,[0,0]],['hue','রঙের আভা',-180,180,0,[-14,14]]];
+const CT=['অটো','বিন্দু গুচ্ছ','ফুল','কার্ল','পাতা','তারা','হীরা','L রেখা','পাখা'];
+const hash=(...a)=>a.reduce((h,v)=>Math.imul(h^(v>>>0),2654435761)^(h>>>15),0x811c9dc5)>>>0;
+const key=E=>E.src?hash(...[...E.name].map(c=>c.codePointAt(0))):E.v;
+const vals=()=>Object.fromEntries(VARS.map(v=>[v[0],+$('v_'+v[0]).value]));
+function setVals(o){VARS.forEach(([k,,lo,hi,n])=>{const x=Number(o?.[k]);$('v_'+k).value=o&&Number.isFinite(x)?Math.max(lo,Math.min(hi,x)):n;$('o_'+k).textContent=$('v_'+k).value})}
+function shuffle(){setVals(Object.fromEntries(VARS.map(([k,,,,,[a,b]])=>[k,Math.round(a+Math.random()*(b-a))])));$('ct').value=0}
+function hueShift(c,deg){if(!deg||c=='#ffffff')return c;const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let l=(mx+mn)/2,sat=d?d/(1-Math.abs(2*l-1)):0,h=d?(mx==r?((g-b)/d+6)%6:mx==g?(b-r)/d+2:(r-g)/d+4)*60:0;
+ if(sat<.15){h=220;sat=Math.min(.6,Math.abs(deg)/250);l=Math.max(l,.14)}h=(h+deg+360)%360;const a=sat*Math.min(l,1-l);return'#'+[0,8,4].map(n=>{const q=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(q-3,9-q,1)))).toString(16).padStart(2,'0')}).join('')}
+/* split long segments so that warping can bend them */
+function subdivide(p,max=22){const out=[];let cur,start;const line=(a,b)=>{const n=Math.max(1,Math.ceil(len(sub(b,a))/max));for(let i=1;i<=n;i++)out.push(['L',...add(a,mul(sub(b,a),i/n))])};
+ const bez=(c,d)=>{if(d>4||len(sub(c[0],c[3]))<max*2.5){out.push(['C',...c[1],...c[2],...c[3]]);return}const m=(a,b)=>mul(add(a,b),.5),p01=m(c[0],c[1]),p12=m(c[1],c[2]),p23=m(c[2],c[3]),a=m(p01,p12),b=m(p12,p23),x=m(a,b);bez([c[0],p01,a,x],d+1);bez([x,b,p23,c[3]],d+1)};
+ for(const c of p){if(c[0]=='M'){cur=start=[c[1],c[2]];out.push(c)}else if(c[0]=='L'){const b=[c[1],c[2]];line(cur,b);cur=b}else if(c[0]=='C'){const b=[c[5],c[6]];bez([cur,[c[1],c[2]],[c[3],c[4]],b],0);cur=b}else{line(cur,start);out.push(['Z']);cur=start}}
+ out.col=p.col;return out}
+function decorate(W,H,s,R,col){const v=s.vars,k=Kit(W,H,R,s.w,col),m=.07*Math.min(W,H);
+ if(v.corner>0){const t=s.ct||1+Math.floor(R()*8),z=m*(.45+v.corner/160),x=m*.85,y=m*.85,n=Math.floor(R()*3),a0=R();
+  k.m4(()=>{if(t==1){k.D(x,y,z*.22);for(let i=1;i<=2+n;i++){const d=i*z*.34,r=z*(.17-i*.022);k.D(x+d,y,r);k.D(x,y+d,r)}}
+   if(t==2){k.flower(x,y,z*.65,5+n+Math.floor(a0*3));k.leaf(x+z*.6,y,0,z*.7,z*.22);k.leaf(x,y+z*.6,PI/2,z*.7,z*.22)}
+   if(t==3){const u=4+a0*1.8;k.T(curl(x,y,0,z*1.8,u),z*.16);k.T(curl(x,y,PI/2,z*1.8,-u),z*.16);k.D(x,y,z*.14)}
+   if(t==4){for(let i=-1-(n>1);i<=1+(n>1);i++)k.leaf(x-z*.2,y-z*.2,PI/4+i*(.5+a0*.2),z*(1.1-Math.abs(i)*.2),z*.22)}
+   if(t==5){k.spark(x,y,z*.65,4+n*2,.3+a0*.25);k.D(x+z*.85,y,z*.1);k.D(x,y+z*.85,z*.1)}
+   if(t==6){diamond(k,x,y,z*.55,z*.09);diamond(k,x,y,z*.25,z*.07);k.F(ngon(x+z*.8,y,z*.14,z*.14,4,0));k.F(ngon(x,y+z*.8,z*.14,z*.14,4,0))}
+   if(t==7){for(let i=0;i<2+(n>1);i++){const d=i*z*.24;k.S([[x-z*.4+d,y+z*(1.1-i*.25)],[x-z*.4+d,y-z*.4+d],[x+z*(1.1-i*.25),y-z*.4+d]],z*.08,false)}}
+   if(t==8){for(let i=0;i<4+n;i++){const a=i*PI/2/(3+n);k.T(seg([x-z*.3,y-z*.3],[x-z*.3+Math.cos(a)*z*1.2,y-z*.3+Math.sin(a)*z*1.2]),z*.14)}k.D(x-z*.3,y-z*.3,z*.22)}})}
+ if(v.side>0){const t=Math.floor(R()*5),z=m*(.25+v.side/220),y=m*.7;
+  [[W/2,y,0],[W/2,H-y,PI],[y,H/2,-PI/2],[W-y,H/2,PI/2]].forEach(([px,py,a])=>{const P=(u,q)=>[px+u*Math.cos(a)-q*Math.sin(a),py+u*Math.sin(a)+q*Math.cos(a)];
+   if(t==0){k.spark(px,py,z,4,.3);k.D(...P(z*1.4,0),z*.15);k.D(...P(-z*1.4,0),z*.15)}
+   if(t==1){diamond(k,px,py,z*.7,z*.14);diamond(k,...P(z*1.2,0),z*.35,z*.1);diamond(k,...P(-z*1.2,0),z*.35,z*.1)}
+   if(t==2){k.leaf(...P(0,0),a,z*1.8,z*.45);k.leaf(...P(0,0),a+PI,z*1.8,z*.45);k.D(px,py,z*.25)}
+   if(t==3){k.flower(px,py,z*.85,6+Math.floor(z)%3)}
+   if(t==4){k.T(curl(px,py,a,z*3,4.8),z*.25);k.T(curl(px,py,a+PI,z*3,-4.8),z*.25);k.D(px,py,z*.3)}})}
+ k.o.beadStart=k.o.length;
+ if(v.bead>0){const t=Math.floor(R()*5),d=m*.3,z=m*(.04+v.bead/900),gap=m*1.7,C=rect(d,d,W-2*d,H-2*d);
+  if(t==4)C.forEach((a,i)=>{const b=C[(i+1)%4],u=norm(sub(b,a));k.S(seg(add(a,mul(u,m*2.4)),sub(b,mul(u,m*2.4))),z*.8,false)})
+  else C.forEach((a,i)=>{const b=C[(i+1)%4],u=norm(sub(b,a)),L=len(sub(b,a))-2*gap,n=Math.max(1,Math.round(L/(z*(5+(t%2)*2))));for(let j=0;j<=n;j++){const q=add(a,mul(u,gap+L*j/n));if(t==0)k.D(...q,z);if(t==1)k.F(ngon(...q,z*1.5,z*1.5,4,0));if(t==2)k.S(seg(sub(q,mul(u,z*1.6)),add(q,mul(u,z*1.6))),z*.8,false);if(t==3)k.spark(...q,z*1.9,4,.35)}})}
+ return k.o}
+function vary(d,s,E){const v=s.vars;let{W,H,paths,col}=d;const R=rng(hash(s.uid,s.seed,key(E),E.c,91)),seamless=E.cat.startsWith('সিমলেস'),cx=W/2,cy=H/2,m=.07*Math.min(W,H);
+ const warp=v=>{
+  if(v.wave||v.shake||v.twist){const ox=W/2,oy=H/2,f1=(2+R()*5)*PI/H,f2=(2+R()*5)*PI/W,p1=R()*TAU,p2=R()*TAU,A=v.wave*.2,B=v.shake*.05,q1=R()*9,q2=R()*9;
+   paths=paths.map(p=>subdivide(p));
+   map((x,y)=>{const dx=x-ox,dy=y-oy,ax=Math.abs(dx),ay=Math.abs(dy);let X=x+Math.sign(dx)*Math.min(1,ax/60)*A*Math.sin(f1*ay+p1)+B*Math.sin(y*.11+q1)*Math.cos(x*.047),Y=y+Math.sign(dy)*Math.min(1,ay/60)*A*Math.sin(f2*ax+p2)+B*Math.sin(x*.11+q2)*Math.cos(y*.047);
+    const a=v.twist*.0012*Math.hypot(dx,dy)/Math.hypot(ox,oy),c=Math.cos(a),n=Math.sin(a);return[ox+(X-ox)*c-(Y-oy)*n,oy+(X-ox)*n+(Y-oy)*c]})}
+ };
+ const map=fn=>paths=paths.map(p=>mapCmd(p,fn));
+ const doodle=E.cat=='ডুডল ফ্রেম';if(doodle){s={...s,vars:{...v,corner:0,side:0,bead:0,echo:0,twist:0,wide:0,wave:Math.min(v.wave,12),shake:Math.min(v.shake,15)}};return finish(s.vars)}
+ if(!seamless){
+  if(v.echo>0){const q=.9-v.echo/500;paths=paths.concat(paths.map(p=>mapCmd(p,(x,y)=>[cx+(x-cx)*q,cy+(y-cy)*q])))}
+  if(v.wide){const a=1+v.wide/200,b=1-v.wide/200;map((x,y)=>[cx+(x-cx)*a,cy+(y-cy)*b]);W*=a;H*=b;map((x,y)=>[x-cx+W/2,y-cy+H/2])}
+  warp(v);
+  const deco=v.corner>0||v.side>0||v.bead>0;
+  /* keep the art inside the page, leaving a margin for ornaments */
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of paths)for(const c of p)for(let i=1;i<c.length;i+=2){x0=Math.min(x0,c[i]);x1=Math.max(x1,c[i]);y0=Math.min(y0,c[i+1]);y1=Math.max(y1,c[i+1])}
+  const ox=W/2,oy=H/2,ex=Math.max(ox-x0,x1-ox),ey=Math.max(oy-y0,y1-oy);let orn=[],pad=4;
+  if(deco){orn=decorate(W,H,s,R,col);const box=p=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of p)for(let i=1;i<q.length;i+=2){a=Math.min(a,q[i]);c=Math.max(c,q[i]);b=Math.min(b,q[i+1]);d=Math.max(d,q[i+1])}return[a,b,c,d]};
+   const hit=(a,b)=>a[0]<b[2]+3&&b[0]<a[2]+3&&a[1]<b[3]+3&&b[1]<a[3]+3,big=orn.slice(0,orn.beadStart).map(box);
+   orn=orn.filter((p,i)=>i<orn.beadStart||!big.some(b=>hit(b,box(p))));
+   for(const p of orn){const[a,b,c,d]=box(p);pad=Math.max(pad,Math.min(c,d,W-a,H-b)+m*.25)}}
+  const z=Math.min(1,(ox-pad)/ex,(oy-pad)/ey);
+  if(z<1&&z>0)map((x,y)=>[ox+(x-ox)*z,oy+(y-oy)*z]);
+  paths=paths.concat(orn)}
+ return finish(v,true);
+ function finish(v,done){if(!done)warp(v);
+ if(s.pal){const seen=[];paths=paths.map(p=>{if(p.col=='#ffffff')return p;let n=seen.indexOf(p.col);if(n<0)n=seen.push(p.col)-1;const q=p.slice();q.col=s.pal[n%s.pal.length];return q})}
+ paths=paths.map(p=>{const c=p.col=='#ffffff'?p.col:hueShift(s.mono?s.col:p.col,v.hue),q=p.slice();q.col=c;return q});
+ return{W:Math.round(W),H:Math.round(H),col,paths}}}
+/* ---- JSON designs ---- */
+const num=(v,d)=>{const x=Number(v);return v!==''&&v!=null&&Number.isFinite(x)?Math.max(-1e5,Math.min(1e5,x)):d};
+const hex=c=>{if(typeof c!='string')return;let m=c.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);if(!m)return;const h=m[1].length==3?[...m[1]].map(x=>x+x).join(''):m[1];return'#'+h.toLowerCase()};
+/* SVG path data -> absolute M L C Z */
+function parsePath(d){const t=String(d).slice(0,60000).match(/[a-z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/gi)||[];let i=0,cmd='',cur=[0,0],start=[0,0],lc=null,lq=null;const out=[];
+ const n=()=>{const x=Number(t[i++]);if(!Number.isFinite(x))throw new Error('path-এর d অংশে ভুল আছে');return x};
+ while(i<t.length){if(/[a-z]/i.test(t[i]))cmd=t[i++];const C=cmd.toUpperCase(),rel=cmd!=C,P=()=>{const x=n(),y=n();return rel?[cur[0]+x,cur[1]+y]:[x,y]};let nc=null,nq=null;
+  const Q=(q,e)=>{out.push(['C',...add(cur,mul(sub(q,cur),2/3)),...add(e,mul(sub(q,e),2/3)),...e]);cur=e;nq=q};
+  if(C=='M'){cur=start=P();out.push(['M',...cur]);cmd=rel?'l':'L'}
+  else if(!out.length)throw new Error('path অবশ্যই M দিয়ে শুরু হবে');
+  else if(C=='Z'){out.push(['Z']);cur=start;cmd=''}
+  else if(C=='L'){cur=P();out.push(['L',...cur])}
+  else if(C=='H'){const x=n();cur=[rel?cur[0]+x:x,cur[1]];out.push(['L',...cur])}
+  else if(C=='V'){const y=n();cur=[cur[0],rel?cur[1]+y:y];out.push(['L',...cur])}
+  else if(C=='C'){const a=P(),b=P(),e=P();out.push(['C',...a,...b,...e]);cur=e;nc=b}
+  else if(C=='S'){const a=lc?sub(mul(cur,2),lc):cur,b=P(),e=P();out.push(['C',...a,...b,...e]);cur=e;nc=b}
+  else if(C=='Q'){const q=P(),e=P();Q(q,e)}
+  else if(C=='T'){const q=lq?sub(mul(cur,2),lq):cur;Q(q,P())}
+  else if(C=='A'){let rx=Math.abs(n()),ry=Math.abs(n());const ph=n()*PI/180,fa=n(),fs=n(),e=P(),c=Math.cos(ph),s=Math.sin(ph);
+   if(!rx||!ry){out.push(['L',...e]);cur=e;continue}
+   const dx=(cur[0]-e[0])/2,dy=(cur[1]-e[1])/2,x=c*dx+s*dy,y=-s*dx+c*dy,l=x*x/(rx*rx)+y*y/(ry*ry);if(l>1){rx*=Math.sqrt(l);ry*=Math.sqrt(l)}
+   const den=rx*rx*y*y+ry*ry*x*x,k=(fa!=fs?1:-1)*Math.sqrt(Math.max(0,(rx*rx*ry*ry-den)/(den||1))),px=k*rx*y/ry,py=-k*ry*x/rx,mx=c*px-s*py+(cur[0]+e[0])/2,my=s*px+c*py+(cur[1]+e[1])/2,a0=Math.atan2((y-py)/ry,(x-px)/rx);let da=Math.atan2((-y-py)/ry,(-x-px)/rx)-a0;if(fs&&da<0)da+=TAU;if(!fs&&da>0)da-=TAU;
+   const m=Math.max(1,Math.ceil(Math.abs(da)/(PI/2))),st=da/m,h=4/3*Math.tan(st/4),pt=a=>[mx+rx*Math.cos(a)*c-ry*Math.sin(a)*s,my+rx*Math.cos(a)*s+ry*Math.sin(a)*c],dv=a=>[-rx*Math.sin(a)*c-ry*Math.cos(a)*s,-rx*Math.sin(a)*s+ry*Math.cos(a)*c];
+   for(let j=0;j<m;j++){const u=a0+j*st,w=u+st;out.push(['C',...add(pt(u),mul(dv(u),h)),...sub(pt(w),mul(dv(w),h)),...pt(w)])}cur=e}
+  else throw new Error('অচেনা path কমান্ড: '+cmd);
+  lc=nc;lq=nq}
+ return out}
+function flatten(cmds){const subs=[];let p=null,cur;const to=b=>{const n=Math.min(400,Math.max(1,Math.ceil(len(sub(b,cur))/6)));for(let i=1;i<=n;i++)p.pts.push(add(cur,mul(sub(b,cur),i/n)));cur=b};
+ for(const c of cmds){if(c[0]=='M'){cur=[c[1],c[2]];p={pts:[cur],closed:false};subs.push(p);continue}if(c[0]=='Z'){to(p.pts[0]);p.closed=true;p={pts:[cur=p.pts[0]],closed:false};subs.push(p);continue}
+  if(c[0]=='L')to([c[1],c[2]]);else{const q=[cur,[c[1],c[2]],[c[3],c[4]],[c[5],c[6]]],n=Math.min(200,Math.max(6,Math.ceil((len(sub(q[1],q[0]))+len(sub(q[2],q[1]))+len(sub(q[3],q[2])))/6)));for(let i=1;i<=n;i++)p.pts.push(bz(q,i/n));cur=q[3]}}
+ return subs.filter(q=>q.pts.some(a=>len(sub(a,q.pts[0]))>.5))}
+const TYPES=['rect','circle','ellipse','line','polyline','polygon','path','star','flower','leaf','curl'];
+function compile(j){const list=j&&(j.elements||j.shapes);if(!Array.isArray(list)||!list.length)throw new Error('JSON-এ "elements" তালিকা নেই। নমুনা JSON দেখুন।');if(list.length>1500)throw new Error('১৫০০টির বেশি element রাখা যাবে না');
+ const W=num(j.width,900),H=num(j.height,900);if(W<=0||H<=0)throw new Error('width আর height শূন্যের বেশি হতে হবে');
+ const z=1000/Math.max(W,H),def=hex(j.color)||'#111111';
+ list.forEach((e,i)=>{if(!e||!TYPES.includes(e.type))throw new Error((i+1)+' নম্বর element-এর type অচেনা')});
+ const draw=k=>{const{R}=k;for(const e of list){const S=v=>num(v,0)*z,X=S,c=hex(e.color),t=num(e.stroke,0)*z,fill=e.fill===true||!!hex(e.fill)||(!e.stroke&&['leaf','flower','star'].includes(e.type)),fc=hex(e.fill)||c,th=t||4*z;
+   const one=()=>{const shape=(pts,closed=true)=>{if(fill&&closed)k.F(pts,fc);if((!fill||t)&&pts.length>1)k.S(pts,th/k.w>0?th:4,closed,c)};
+    const cmds=q=>{if(fill)k.C(q.slice(),fc);if(!fill||t)flatten(q).forEach(u=>k.S(u.pts,th,u.closed,c))};
+    if(e.type=='rect'){const x=X(e.x),y=X(e.y),w=S(e.w??e.width),h=S(e.h??e.height),r=Math.min(S(e.radius),w/2,h/2);if(w<=0||h<=0)return;shape(cornered(x,y,w,h,r,r?e.corner||'round':'sq'))}
+    else if(e.type=='circle'||e.type=='ellipse'){const rx=S(e.rx??e.r),ry=S(e.ry??e.r);if(rx>0&&ry>0)shape(ell(X(e.cx),X(e.cy),rx,ry))}
+    else if(e.type=='line')shape([[X(e.x1),X(e.y1)],[X(e.x2),X(e.y2)]],false);
+    else if(e.type=='polygon'||e.type=='polyline'){const p=(Array.isArray(e.points)?e.points:[]).slice(0,2000).map(q=>[X(q[0]),X(q[1])]);if(p.length>1)shape(p,e.type=='polygon')}
+    else if(e.type=='path')cmds(parsePath(e.d).map(q=>[q[0],...q.slice(1).map(v=>v*z)]));
+    else if(e.type=='star'){const r=S(e.r);if(r>0)shape(starPts(X(e.cx),X(e.cy),r,Math.max(3,Math.min(60,num(e.points,5)|0)),num(e.inner,.45)))}
+    else if(e.type=='flower'){const r=S(e.r);if(r>0)k.flower(X(e.cx),X(e.cy),r,Math.max(3,Math.min(30,num(e.petals,6)|0)),c)}
+    else if(e.type=='leaf'){const l=S(e.length);if(l>0)k.leaf(X(e.x),X(e.y),num(e.angle,0)*PI/180,l,S(e.width)||l*.33,c)}
+    else if(e.type=='curl'){const l=S(e.length);if(l>0)k.T(curl(X(e.x),X(e.y),num(e.angle,0)*PI/180,l,num(e.turn,4.5)),th*2,c)}};
+   const mir=e.mirror??j.mirror;if(mir=='four')k.m4(one);else if(mir=='x')k.mx(one);else one()}};
+ /* k.S multiplies by the weight slider, so stroke widths follow it */
+ return{name:String(j.name||'আপলোড করা ডিজাইন').slice(0,60),col:def,draw,size:[Math.round(W*z),Math.round(H*z)],src:j}}
+let UP=-1;
+function addDesign(j){const d=compile(j);build({i:-1,E:{...d,c:0,v:0,cat:''},seed:1,uid:1,w:1,col:d.col,custom:false,asp:'',mono:false,ct:0,vars:Object.fromEntries(VARS.map(v=>[v[0],0]))});
+ if(UP<0){UP=CATS.length;CATS.push(['আপলোড করা ডিজাইন',d.col,[]]);$('cat').add(new Option(CATS[UP][0],UP))}
+ const v=CATS[UP][2].length;CATS[UP][2].push([d.name,d.draw,d.size]);ALL.push({c:UP,v,cat:CATS[UP][0],col:d.col,name:d.name,draw:d.draw,size:d.size,src:d.src});return{c:UP,v}}
+function select(c,v){$('cat').value=c;styles();$('sty').value=v}
+/* ---- style matching: any JSON that describes a design ---- */
+let MATCH=null,PAL=null;
+/* category order follows CATS */
+const WORDS=['minimal|geometric|geometry|simple|clean|line art|মিনিমাল|জ্যামিতিক','vintage|ornament|baroque|victorian|antique|scroll|royal|filigree|damask|engrav|ভিনটেজ|অলংকৃত','floral|flower|botanical|rose|leaf|leaves|eucalyptus|foliage|garden|wreath|ফুল|পাতা','wedding|invitation|bride|bridal|romantic|engagement|anniversary|বিয়ে|বিবাহ|আমন্ত্রণ','luxury|premium|gold|elegant|art deco|লাক্সারি|সোনালী|সোনালি','organic|abstract|blob|fluid|memphis|wavy|freeform','watercolou?r|pastel|brush|paint|gradient|ink wash|জলরং','photo|polaroid|collage|scrapbook|film|ছবি','certificate|diploma|award|achievement|সার্টিফিকেট','business|corporate|company|office|presentation|ব্যবসা','cute|kids?|children|baby|birthday|cartoon|playful|rainbow|শিশু','islamic|arabesque|mosque|mihrab|ramadan|eid|crescent|moroccan|ইসলামিক|ঈদ|রমজান','rustic|wood|twig|branch|forest|woodland|nature|herb|vine|প্রকৃতি','paper|torn|ripped|texture|grunge|rough|cutout','label|badge|emblem|seal|shield|packaging|sticker|logo|ribbon|monogram|লেবেল|ব্যাজ','shape|circle|oval|arch|hexagon|diamond|capsule','social|poster|story|instagram|sale|promo|quote|event|cover','cameo|portrait','corner|কোণা','seamless|repeat|divider|pattern|border set|সিমলেস','doodle|hand[- ]?drawn|christmas|holiday|ডুডল'];
+const NAMED={black:'#111111',navy:'#1d3461',blue:'#2f6bd8',teal:'#14807f',emerald:'#0f6b4f',green:'#3f7f4a',sage:'#7d9a78',olive:'#6b7232',gold:'#a8842c',golden:'#a8842c',silver:'#8d939c',red:'#c0392b',maroon:'#7a1f2b',burgundy:'#6d1a36',pink:'#d9708c',blush:'#c4607a',purple:'#7a2e8e',lavender:'#8f7cc0',orange:'#e07b24',yellow:'#d9a514',brown:'#6e4b2a',beige:'#b59b74',terracotta:'#c0603f',coral:'#e0665a',gray:'#666666',grey:'#666666'};
+function readJSON(j){const texts=[],colors=[];let count=0;
+ (function walk(v,key){if(++count>5000||/negative|avoid|exclude|forbid/i.test(key))return;
+  if(typeof v=='string'){texts.push(v);if(!/background|canvas|\bbg\b|paper/i.test(key)){for(const h of v.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi)||[])colors.push(hex(h));if(/colou?r|palette|stroke|fill|রং/i.test(key))for(const n of v.toLowerCase().match(/[a-z]+/g)||[])if(NAMED[n])colors.push(NAMED[n])}}
+  else if(v&&typeof v=='object')for(const[k,x]of Object.entries(v)){if(!Array.isArray(v)&&x!==false&&!/negative|avoid|exclude|forbid/i.test(k))texts.push(k.replace(/_/g,' '));walk(x,Array.isArray(v)?key:key+' '+k)}})(j,'');
+ const light=c=>[1,3,5].reduce((a,i,n)=>a+parseInt(c.slice(i,i+2),16)*[.299,.587,.114][n],0)>232;
+ /* "no flowers" or "without gold" must not count as a wish */
+ const text=texts.join(' . ').toLowerCase().replace(/\b(no|without)\s+[a-z-]+/g,' ');
+ return{text,colors:[...new Set(colors.filter(c=>c&&!light(c)))].slice(0,5)}}
+function matchStyles(text){const count=re=>Math.min(3,(text.match(new RegExp(re,'g'))||[]).length);
+ const bound=w=>w.split('|').map(x=>/^[a-z]/.test(x)?'\\b'+x:x).join('|');
+ const cat=CATS.map((c,i)=>i<WORDS.length?count(bound(WORDS[i])):0),skip=['style','frame','border','design','set'];
+ return ALL.map((E,i)=>{if(E.c==UP)return{i,n:0};const name=E.name.toLowerCase(),parts=name.split(/[^a-z]+/).filter(w=>w.length>2&&!skip.includes(w));
+  const n=cat[E.c]*4+parts.filter(w=>new RegExp('\\b'+w).test(text)).length*3+(text.includes(name)?20:0);return{i,n}}).filter(x=>x.n>0).sort((a,b)=>b.n-a.n)}
+function styleFromJSON(j){const{text,colors}=readJSON(j),found=matchStyles(text);
+ if(!found.length)throw new Error('JSON থেকে স্টাইল চিনতে পারিনি। ফাইলে floral, islamic, wedding, gold, minimal ধরনের শব্দ থাকা দরকার।');
+ const top=found.slice(0,12).map(x=>x.i),E=ALL[top[0]];select(E.c,E.v);MATCH=top;PAL=colors.length?colors:null;if(PAL)$('col').value=PAL[0];
+ $('asp').value=/9\s*:\s*16|portrait orientation|vertical/.test(text)?'p':/16\s*:\s*9|landscape|horizontal/.test(text)?'l':/\b1\s*:\s*1\b|square/.test(text)?'s':'';
+ $('wt').value=/thick|bold|heavy/.test(text)?1.6:/thin|fine line|delicate|hairline/.test(text)?.7:1;
+ const v=vals();if(/minimal|simple|clean/.test(text))Object.assign(v,{wave:0,shake:0,twist:0,corner:0,side:0,bead:0});
+ else{if(/hand[- ]?drawn|sketch|doodle/.test(text))v.shake=45;if(/wavy|curvy|flowing/.test(text))v.wave=45}
+ v.hue=0;setVals(v);$('mono').checked=false;
+ return'মিল পাওয়া স্টাইল: '+top.slice(0,3).map(i=>ALL[i].name).join(', ')+(colors.length?'। রং JSON থেকে নেওয়া হয়েছে।':'।')}
+function loadJSON(j){
+ MATCH=null;PAL=null;
+ if(j&&j.app=='robi-frame'){let at;
+  if(j.design)at=addDesign(j.design);else{const E=ALL.find(x=>x.name==j.style&&x.cat==j.cat);if(!E)throw new Error('এই স্টাইল টুলে পাওয়া যায়নি');at=E}
+  select(at.c,at.v);UID=Number.isFinite(+j.uid)?+j.uid>>>0:UID;$('seed').value=Math.max(1,num(j.seed,1)|0);$('wt').value=num(j.weight,1);$('col').value=hex(j.color)||$('col').value;$('asp').value=['p','s','l'].includes(j.aspect)?j.aspect:'';$('mono').checked=!!j.mono;$('ct').value=Math.max(0,Math.min(8,num(j.cornerType,0)|0));setVals(j.vars);PAL=Array.isArray(j.palette)&&j.palette.map(hex).filter(Boolean).length?j.palette.map(hex).filter(Boolean):null;return 'সেভ করা সেটিং ফিরে এসেছে'}
+ const drawable=x=>Array.isArray(x?.elements||x?.shapes)&&(x.elements||x.shapes).some(e=>TYPES.includes(e?.type));
+ if(!drawable(j)&&!(Array.isArray(j)?j:j?.designs||[]).some?.(drawable))return styleFromJSON(j);
+ const arr=Array.isArray(j)?j:Array.isArray(j?.designs)?j.designs:[j];if(arr.length>24)throw new Error('এক ফাইলে সর্বোচ্চ ২৪টি ডিজাইন');
+ const at=arr.map(addDesign);select(at[0].c,at[0].v);$('wt').value=1;$('asp').value='';$('mono').checked=false;return at.length+'টি ডিজাইন যোগ হয়েছে। এবার স্লাইডার দিয়ে বদলান।'}
+const SAMPLE={name:'আমার ফ্রেম',width:900,height:900,color:'#1d3461',elements:[{type:'rect',x:60,y:60,w:780,h:780,radius:60,corner:'scoop',stroke:8},{type:'rect',x:92,y:92,w:716,h:716,radius:44,corner:'scoop',stroke:2},{type:'flower',cx:150,cy:150,r:48,petals:6,color:'#c4607a',mirror:'four'},{type:'path',d:'M210 120 C300 100 340 170 450 120',stroke:4,color:'#5d7f5a',mirror:'four'},{type:'leaf',x:300,y:125,angle:35,length:55,color:'#5d7f5a',mirror:'four'},{type:'star',cx:450,cy:92,r:30,points:8,color:'#a8842c'}]};
+const PROMPT=`একটি ফ্রেম ডিজাইনের শুধু JSON দাও, অন্য কোনো লেখা নয়।
+গঠন: {"name":"নাম","width":900,"height":900,"color":"#111111","elements":[...]}
+element-এর ধরন: rect(x,y,w,h,radius,corner:round|scoop|cut|notch|step), circle(cx,cy,r), ellipse(cx,cy,rx,ry), line(x1,y1,x2,y2), polyline/polygon(points:[[x,y]]), path(d: SVG path), star(cx,cy,r,points,inner), flower(cx,cy,r,petals), leaf(x,y,angle,length,width), curl(x,y,angle,length,turn)
+প্রতিটিতে দেওয়া যায়: stroke (রেখার মোটা), fill (true বা রং), color (#rrggbb), mirror ("x" বা "four")। মাঝখান ফাঁকা রাখো।
+আমার ডিজাইন: [এখানে বর্ণনা লিখুন]`;
+/* ---- render / export ---- */
+const RATIO={p:[800,1000],s:[900,900],l:[1000,800]};
+let picked=[];
+const cur=()=>ALL.findIndex(x=>x.c==+$('cat').value&&x.v==+$('sty').value);
+const st=()=>({pal:PAL,uid:UID,vars:vals(),mono:$('mono').checked,ct:+$('ct').value,i:cur(),seed:Math.max(1,+$('seed').value|0),w:+$('wt').value,col:$('col').value,asp:$('asp').value,custom:$('col').value!=CATS[+$('cat').value][1]});
+function build(s){const E=s.E||ALL[s.i],[W,H]=RATIO[s.asp]||E.size||P_,native=E.size||P_,col=s.custom?s.col:E.col;
+ /* a forced shape keeps the artwork proportions and centres it */
+ const k=Kit(native[0],native[1],rng(hash(s.uid,s.seed,E.c,key(E))),s.w,col);E.draw(k);let paths=k.o;
+ if(s.asp){const z=Math.min(W/native[0],H/native[1]),dx=(W-native[0]*z)/2,dy=(H-native[1]*z)/2;paths=paths.map(p=>mapCmd(p,(x,y)=>[x*z+dx,y*z+dy]))}
+ return vary({W:s.asp?W:native[0],H:s.asp?H:native[1],col,paths},s,E)}
+function setItems(){if(picked.length)return picked;const s=st(),n=+$('num').value;
+ if($('mixc').checked){const r=rng(s.seed*13+5),cats=CATS.map((_,i)=>i).map(i=>[r(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+  return Array.from({length:n},(_,j)=>{const c=cats[j%cats.length],l=ALL.map((x,i)=>x.c==c?i:-1).filter(i=>i>=0);return{...s,custom:false,i:l[Math.floor(r()*l.length)],seed:s.seed+j}})}
+ if(MATCH)return Array.from({length:n},(_,j)=>({...s,i:MATCH[j%MATCH.length],seed:s.seed+j}));
+ const list=ALL.map((x,i)=>x.c==ALL[s.i].c?i:-1).filter(i=>i>=0),at=list.indexOf(s.i);
+ if(ALL[s.i].c==UP)return Array.from({length:n},(_,j)=>({...s,i:list[(at+j)%list.length],seed:s.seed+j}));
+ /* a category with fewer styles than asked borrows from the next one, so nothing repeats */
+ return Array.from({length:n},(_,j)=>({...s,i:j<list.length?list[(at+j)%list.length]:(list[list.length-1]+1+j-list.length)%ALL.length,seed:s.seed+j}))}
+const dstr=p=>p.map(c=>c[0]+c.slice(1).map(f).join(' ')).join('');
+function sheet(docs){const n=docs.length,cols=n<=2?n:n<=4?2:n<=6?3:4,rows=Math.ceil(n/cols),pad=50,cw=Math.max(...docs.map(d=>d.W)),ch=Math.max(...docs.map(d=>d.H));
+ return{W:cols*(cw+pad)+pad,H:rows*(ch+pad)+pad,paths:docs.flatMap((d,i)=>{const x=pad+(i%cols)*(cw+pad)+(cw-d.W)/2,y=pad+Math.floor(i/cols)*(ch+pad)+(ch-d.H)/2;return d.paths.map(p=>{const q=mapCmd(p,(a,b)=>[a+x,b+y]);q.g=i;return q})})}}
+const scaleOf=d=>Math.sqrt(24e6/(d.W*d.H));
+/* EPS/JPG artboard: never below 2000x3000 px (portrait 2000x3000, landscape 3000x2000, square 3000x3000), art centred */
+const ab=d=>d.W>d.H*1.02?[3000,2000]:d.H>d.W*1.02?[2000,3000]:[3000,3000];
+const groups=d=>{const m=new Map();for(const p of d.paths){const g=p.g||0;if(!m.has(g))m.set(g,[]);m.get(g).push(p)}return[...m.values()]};
+const inner=d=>groups(d).map((l,i)=>`<g id="design-${i+1}">${l.map(p=>`<path fill="${p.col}" d="${dstr(p)}"/>`).join('')}</g>`).join('\n');
+const svgView=d=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${d.W} ${d.H}">${inner(d)}</svg>`;
+const svgFile=d=>{const k=scaleOf(d);return`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(d.W*k)}" height="${Math.round(d.H*k)}" viewBox="0 0 ${d.W} ${d.H}">${inner(d)}</svg>`};
+/* Illustrator 10 compatible EPS (flat vector, no transparency): u...U is a group, *u...*U a compound path.
+   The prolog defines the same operators so that any PostScript reader can draw it too. */
+function epsFile(d){const[W,H]=ab(d),k=Math.min(W/d.W,H/d.H),ox=(W-d.W*k)/2,oy=(H-d.H*k)/2,out=[];let last='';
+ const xy=(x,y)=>f(ox+x*k)+' '+f(H-oy-y*k);
+ for(const list of groups(d)){out.push('u');
+  for(const p of list){const subs=[];let cur=null,start=null;
+   for(const c of p){if(c[0]=='M'){start=[c[1],c[2]];cur=[xy(...start)+' m'];subs.push(cur)}else if(c[0]=='Z'){cur=null}
+    else{if(!cur){cur=[xy(...start)+' m'];subs.push(cur)}cur.push(c[0]=='L'?xy(c[1],c[2])+' L':xy(c[1],c[2])+' '+xy(c[3],c[4])+' '+xy(c[5],c[6])+' C')}}
+   const list2=subs.filter(q=>q.length>1);if(!list2.length)continue;
+   if(p.col!=last){last=p.col;out.push([1,3,5].map(i=>f(parseInt(p.col.slice(i,i+2),16)/255)).join(' ')+' Xa')}
+   if(list2.length>1){out.push('*u');for(const q of list2)out.push(...q,'f');out.push('*U')}else out.push(...list2[0],'f')}
+  out.push('U')}
+ return['%!PS-Adobe-3.0 EPSF-3.0','%%Creator: Adobe Illustrator(R) 10.0','%%Title: (Robi Graphics Frame)',`%%BoundingBox: 0 0 ${W} ${H}`,`%%HiResBoundingBox: 0 0 ${W} ${H}`,'%%LanguageLevel: 2','%%DocumentData: Clean7Bit',
+ '%AI5_FileFormat 4.0','%AI3_ColorUsage: Color',`%AI3_TemplateBox: ${W/2} ${H/2} ${W/2} ${H/2}`,`%AI3_TileBox: 0 0 ${W} ${H}`,'%AI3_DocumentPreview: None',`%AI5_ArtSize: ${W} ${H}`,'%AI5_RulerUnits: 6','%%EndComments',
+ '%%BeginProlog','/RobiDict 20 dict def RobiDict begin','/cp false def','/m{cp not{newpath}if moveto}bind def','/L{lineto}bind def','/C{curveto}bind def','/Xa{setrgbcolor}bind def','/f{closepath cp not{fill}if}bind def','/u{}def/U{}def','/*u{newpath/cp true def}def','/*U{fill/cp false def}def','end','%%EndProlog',
+ '%%BeginSetup','RobiDict begin','%%EndSetup',...out,'%%PageTrailer','gsave showpage grestore','%%Trailer','end','%%EOF',''].join('\n')}
+function pngBlob(d){const k=Math.sqrt(16e6/(d.W*d.H)),c=document.createElement('canvas');c.width=Math.round(d.W*k);c.height=Math.round(d.H*k);const x=c.getContext('2d');x.scale(k,k);d.paths.forEach(p=>{x.fillStyle=p.col;x.fill(new Path2D(dstr(p)))});return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('PNG বানানো গেল না')),'image/png'))}
+/* JPG preview that goes with every EPS: white background, about 16 MP */
+function jpgBlob(d){const[W,H]=ab(d),k=Math.min(W/d.W,H/d.H),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.translate((W-d.W*k)/2,(H-d.H*k)/2);x.scale(k,k);d.paths.forEach(p=>{x.fillStyle=p.col;x.fill(new Path2D(dstr(p)))});return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('JPG বানানো গেল না')),'image/jpeg',.95))}
+const bytes=async b=>new Uint8Array(await b.arrayBuffer());
+const CRC=Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const hdr=(n,fill)=>{const b=new Uint8Array(n),v=new DataView(b.buffer);fill(v);return b};
+ for(const [name,data]of files){const nm=enc.encode(name);let c=~0>>>0;for(let i=0;i<data.length;i++)c=CRC[(c^data[i])&255]^(c>>>8);c=~c>>>0;
+  const com=(v,o)=>{v.setUint16(o,20,true);v.setUint16(o+2,0x0800,true);v.setUint16(o+8,0x21,true);v.setUint32(o+10,c,true);v.setUint32(o+14,data.length,true);v.setUint32(o+18,data.length,true);v.setUint16(o+22,nm.length,true)};
+  parts.push(hdr(30,v=>{v.setUint32(0,0x04034b50,true);com(v,4)}),nm,data);
+  cen.push(hdr(46,v=>{v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);com(v,6);v.setUint32(42,off,true)}),nm);off+=30+nm.length+data.length}
+ const size=cen.reduce((a,b)=>a+b.length,0);return new Blob([...parts,...cen,hdr(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,size,true);v.setUint32(16,off,true)})])}
+const slug=i=>ALL[i].name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'design';
+/* file name follows the chosen frame; the number goes up only when the design changes */
+const BN={'Circle':'গোলাকার','Oval':'ডিম্বাকৃতি','Arch':'খিলান','Hexagon':'ষড়ভুজ','Diamond':'হীরা','Capsule':'ক্যাপসুল','Scalloped Circle':'ঢেউ গোল','Rounded Rectangle':'গোল কোণা চৌকো'};
+const safe=t=>String(t).replace(/[\\/:*?"<>|\u0000-\u001f]+/g,' ').replace(/\s+/g,' ').trim().replace(/^\.+|\.+$/g,'');
+const frameName=i=>safe((BN[ALL[i].name]||ALL[i].name)+' ফ্রেম');
+let COUNT={};try{COUNT=JSON.parse(localStorage.getItem('robi-count'))||{}}catch(e){}
+function naming(scope){const s=st(),items=scope=='one'?[s]:setItems(),first=scope!='one'&&picked.length?items[0].i:s.i;
+ const typed=safe($('fname').value),name=(typed||frameName(first))+(scope=='one'?'':' সেট'),sig=hash(...[...JSON.stringify(items)].map(c=>c.charCodeAt(0)));
+ const rec=Object.hasOwn(COUNT,name)?COUNT[name]:{n:0,m:{}},no=rec.m[sig]||rec.n+1;
+ return{base:`${name} ${no}`,no,commit(){rec.m[sig]=no;rec.n=Math.max(rec.n,no);COUNT[name]=rec;try{localStorage.setItem('robi-count',JSON.stringify(COUNT))}catch(e){}}}}
+async function makeFile(scope,fmt,N){const s=st(),enc=new TextEncoder();
+ if(scope=='each'){const files=[],list=setItems();for(let j=0;j<list.length;j++){const d=build(list[j]),name=`${frameName(list[j].i)} ${N.no}-${String(j+1).padStart(2,'0')}`;files.push([name+'.'+fmt,enc.encode(fmt=='eps'?epsFile(d):svgFile(d))]);if(fmt=='eps')files.push([name+'.jpg',await bytes(await jpgBlob(d))])}return[`${N.base} (${fmt}).zip`,zip(files)]}
+ const d=scope=='one'?build(s):sheet(setItems().map(build)),base=N.base;
+ if(fmt=='svg')return[base+'.svg',svgFile(d)];if(fmt=='png')return[base+'.png',await pngBlob(d)];
+ /* EPS always comes with a JPG of the same name: two files locally, one ZIP where the host does not accept .eps */
+ const eps=enc.encode(epsFile(d)),jpg=await jpgBlob(d);
+ if(!(await dlp))return[base+'.eps',eps,[base+'.jpg',jpg]];
+ return[base+'.zip',zip([[base+'.eps',eps],[base+'.jpg',await bytes(jpg)]])]}
+const dlp=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function save(filename,data){const d=await dlp;if(d)return d.save({filename,data});
+ const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+const fail=e=>e.code=='declined'?'ডাউনলোড বাতিল হয়েছে':'ডাউনলোড হয়নি: '+(e.message||e.code);
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=async()=>{$('msg').textContent='ফাইল তৈরি হচ্ছে…';try{const N=naming(b.dataset.s),[filename,data,extra]=await makeFile(b.dataset.s,b.dataset.f,N);await save(filename,data);if(extra){await new Promise(r=>setTimeout(r,600));await save(...extra)}N.commit();$('msg').textContent=filename+(extra?' আর '+extra[0]:'')+' সেভ হয়েছে'}catch(e){$('msg').textContent=fail(e)}});
+function drawSet(){const l=setItems();$('set').innerHTML=svgView(sheet(l.map(build)));$('sh').textContent=(picked.length?'আপনার বাছাই করা সেট: ':'সেটের প্রিভিউ: ')+l.length+'টি ডিজাইন';$('clr').hidden=!picked.length;$('num').disabled=$('mixc').disabled=!!picked.length}
+function draw(){const s=st(),c=+$('cat').value;$('stage').innerHTML=svgView(build(s));drawSet();const shown=MATCH||ALL.map((x,i)=>x.c==c?i:-1).filter(i=>i>=0);$('gh').textContent=MATCH?'আপনার JSON-এর স্টাইলে তৈরি ডিজাইন':CATS[c][0]+' ('+CATS[c][2].length+'টি স্টাইল)';
+ $('gal').replaceChildren(...shown.map(i=>{const b=document.createElement('button'),e=[ALL[i].name];b.innerHTML=svgView(build({...s,i}));b.title=e[0];b.setAttribute('aria-label',e[0]);b.setAttribute('aria-pressed',i==s.i);b.onclick=()=>{const col=$('col').value;select(ALL[i].c,ALL[i].v);if(MATCH)$('col').value=col;draw()};return b}))}
+CATS.forEach((c,i)=>$('cat').add(new Option(c[0],i)));
+function doodleColor(){const n=$('sty').selectedOptions[0]?.text;if(DOODLE_COL[n])$('col').value=DOODLE_COL[n]}
+function styles(){const c=CATS[+$('cat').value];$('sty').replaceChildren(...c[2].map((e,i)=>new Option(e[0],i)));$('col').value=c[1];doodleColor()}
+VARS.forEach(([k,label,lo,hi,n])=>$('sl').insertAdjacentHTML('beforeend',`<label for="v_${k}">${label}<output id="o_${k}"></output></label><input type="range" id="v_${k}" min="${lo}" max="${hi}" value="${n}">`));
+CT.forEach((n,i)=>$('ct').add(new Option(n,i)));
+/* live preview while dragging; gallery and set refresh on release */
+let raf=0;const live=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>$('stage').innerHTML=svgView(build(st())))};
+VARS.forEach(([k])=>{$('v_'+k).oninput=()=>{$('o_'+k).textContent=$('v_'+k).value;live()};$('v_'+k).onchange=draw});
+$('wt').oninput=live;$('col').oninput=()=>{PAL=null;live()};
+$('cat').onchange=()=>{MATCH=PAL=null;styles();draw()};$('col').addEventListener('change',()=>{PAL=null;$('mono').checked=true;draw()});$('sty').addEventListener('change',()=>{MATCH=null;doodleColor();draw()});['sty','asp','wt','col','seed','num','mixc','mono','ct'].forEach(i=>$(i).onchange=draw);
+$('rnd').onclick=()=>{UID=uid32();$('seed').value=1+Math.floor(Math.random()*99999);shuffle();draw()};
+$('shuf').onclick=()=>{shuffle();draw()};
+$('rst').onclick=()=>{setVals();$('mono').checked=false;$('ct').value=0;$('wt').value=1;draw()};
+async function makePack(N){const enc=new TextEncoder(),items=setItems(),docs=items.map(build),all=sheet(docs),n=docs.length,base=N.base,files=[];
+ const add3=async(path,d)=>{files.push([path+'.svg',enc.encode(svgFile(d))],[path+'.eps',enc.encode(epsFile(d))],[path+'.jpg',await bytes(await jpgBlob(d))],[path+'.png',new Uint8Array(await(await pngBlob(d)).arrayBuffer())])};
+ await add3('set/'+base,all);
+ for(let j=0;j<n;j++){$('msg').textContent=`ফাইল তৈরি হচ্ছে… ${j+1}/${n}`;await add3(`single/${frameName(items[j].i)} ${N.no}-${String(j+1).padStart(2,'0')}`,docs[j])}
+ return[base+'.zip',zip(files)]}
+$('pack').onclick=async()=>{$('pack').disabled=true;$('msg').textContent='ফাইল তৈরি হচ্ছে…';try{const N=naming('set'),[name,data]=await makePack(N);await save(name,data);N.commit();$('msg').textContent=name+' সেভ হয়েছে। ZIP খুললে set আর single নামে দুটি ফোল্ডার পাবেন।'}catch(e){$('msg').textContent=fail(e)}$('pack').disabled=false};
+$('mode').onchange=()=>{const one=$('mode').value=='single';$('setbox').style.display=one?'none':'flex';$('set').style.display=$('sh').style.display=one?'none':''};
+$('pick').onclick=()=>{if(picked.length>=12){$('msg').textContent='সেটে সর্বোচ্চ ১২টি ডিজাইন রাখা যায়';return}picked.push(st());drawSet()};
+$('clr').onclick=()=>{picked=[];drawSet()};
+$('jf').onchange=async()=>{const file=$('jf').files[0];if(!file)return;try{if(file.size>2e6)throw new Error('ফাইল ২ MB-এর বেশি');let text=(await file.text()).replace(/^\uFEFF/,'').trim().replace(/^```(?:json)?\s*|\s*```$/g,'');let j;try{j=JSON.parse(text)}catch(e){throw new Error('ফাইলটি সঠিক JSON নয়')}$('jmsg').textContent=loadJSON(j);draw()}catch(e){$('jmsg').textContent='লোড হয়নি: '+e.message}$('jf').value=''};
+const saveJSON=async(name,obj)=>{try{await save(name,JSON.stringify(obj,null,1));$('jmsg').textContent=name+' সেভ হয়েছে'}catch(e){$('jmsg').textContent=fail(e)}};
+$('jsave').onclick=()=>{const s=st(),E=ALL[s.i];saveJSON(`robi-${slug(s.i)}-${s.seed}.json`,{app:'robi-frame',version:1,cat:E.cat,style:E.name,design:E.src,seed:s.seed,uid:s.uid,weight:s.w,color:s.col,aspect:s.asp,mono:s.mono,cornerType:s.ct,vars:s.vars,palette:s.pal})};
+$('jsample').onclick=()=>saveJSON('robi-sample-design.json',SAMPLE);
+$('prm').value=PROMPT;
+$('pcopy').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);$('jmsg').textContent='প্রম্পট কপি হয়েছে'}catch(e){$('prm').select();$('jmsg').textContent='লেখাটি বাছাই করা হয়েছে, নিজে কপি করুন'}};
+$('seed').value=1+Math.floor(Math.random()*99999);styles();shuffle();draw();
+</script>
+
+</body></html>
+</body>
+</html>
