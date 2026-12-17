@@ -6,7 +6,7 @@
 <meta name="description" content="১৯৪টি স্টাইলে ফ্রেম ডিজাইন করুন এবং SVG, EPS বা PNG হিসেবে সেভ করুন।">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>রবি গ্রাফিক্স ফ্রেম AI স্টুডিও</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Tiro+Bangla&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@700&family=Tiro+Bangla&display=swap">
 <style>
 /* layout: controls left, large sheet right, 12 variations below */
 :root{--bg:#eef0f3;--panel:#fff;--fg:#181b22;--mut:#5d6472;--line:#d4d8e0;--acc:#1f4fbf;--on:#fff}
@@ -41,11 +41,14 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
 summary{cursor:pointer;font-weight:600}
 textarea{width:100%;box-sizing:border-box;font:12px/1.5 monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px}
 .note{font-size:13px;color:var(--mut);max-width:75ch}
+.top{display:flex;gap:6px;margin:0 0 14px}.top button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>রবি গ্রাফিক্স ফ্রেম AI স্টুডিও</h1>
+<div class="top" role="group" aria-label="স্টুডিও"><button id="t1" aria-pressed="true">ফ্রেম স্টুডিও</button><button id="t2" aria-pressed="false">বর্ডার স্টুডিও (ডিভাইডার, কর্নার, ফ্রেম সেট)</button></div>
+<div id="app1">
 <div class="main">
 <div class="panel">
  <div><label for="jf">JSON আপলোড দিন, ওই স্টাইলে ডিজাইন হবে</label><input type="file" id="jf" accept=".json,application/json,text/plain" style="width:100%">
@@ -80,7 +83,9 @@ textarea{width:100%;box-sizing:border-box;font:12px/1.5 monospace;background:var
 </div>
 <h2 id="gh"></h2>
 <div class="gal" id="gal"></div>
-<p class="note">১৯৪টি স্টাইল। প্রতিবার পেজ খুললে স্লাইডার আর ডিজাইন এলোমেলোভাবে বসে, তাই দুজনের ফলাফল হুবহু মিলে যাওয়ার সম্ভাবনা খুবই কম। স্লাইডার শূন্যে রাখলে ("আসল রূপ") মিল আসতে পারে। সিমলেস বর্ডারে জোড়া ঠিক রাখতে আকৃতি বদলানোর স্লাইডার কাজ করে না, শুধু রং ও রেখা বদলায়। প্রতিটি ডিজাইন SVG আর EPS-এ আলাদা গ্রুপ করা থাকে। EPS ফাইল Illustrator-এ খুলুন, ছবি দেখার সাধারণ অ্যাপে ফাঁকা দেখাতে পারে। ওয়াটারকালার আর টেক্সচার ধরনের ফ্রেম ফ্ল্যাট রঙের ভেক্টর, আসল জলরং নয়। কিছু ডিজাইনে সাদা অংশ আছে। Adobe Stock-এর নিয়মে জেনারেটিভ AI দিয়ে পুরো বা আংশিক বানানো কাজে "Created using generative AI tools" টিক দিতে হয়। এই টুলের কোড AI-এর লেখা, তাই টিক লাগবে না এমন নিশ্চয়তা নেই। সন্দেহ থাকলে টিক দিন। আপলোডের আগে প্রতিটি ফাইল নিজে খুলে দেখুন।</p>
+<p class="note"><span id="cnt"></span>টি স্টাইল। প্রতিবার পেজ খুললে স্লাইডার আর ডিজাইন এলোমেলোভাবে বসে, তাই দুজনের ফলাফল হুবহু মিলে যাওয়ার সম্ভাবনা খুবই কম। স্লাইডার শূন্যে রাখলে ("আসল রূপ") মিল আসতে পারে। সিমলেস বর্ডারে জোড়া ঠিক রাখতে আকৃতি বদলানোর স্লাইডার কাজ করে না, শুধু রং ও রেখা বদলায়। প্রতিটি ডিজাইন SVG আর EPS-এ আলাদা গ্রুপ করা থাকে। EPS ফাইল Illustrator-এ খুলুন, ছবি দেখার সাধারণ অ্যাপে ফাঁকা দেখাতে পারে। ওয়াটারকালার আর টেক্সচার ধরনের ফ্রেম ফ্ল্যাট রঙের ভেক্টর, আসল জলরং নয়। কিছু ডিজাইনে সাদা অংশ আছে। Adobe Stock-এর নিয়মে জেনারেটিভ AI দিয়ে পুরো বা আংশিক বানানো কাজে "Created using generative AI tools" টিক দিতে হয়। এই টুলের কোড AI-এর লেখা, তাই টিক লাগবে না এমন নিশ্চয়তা নেই। সন্দেহ থাকলে টিক দিন। আপলোডের আগে প্রতিটি ফাইল নিজে খুলে দেখুন।</p>
+</div>
+<div id="app2" hidden></div>
 </div>
 <script>
 const $=id=>document.getElementById(id),PI=Math.PI,TAU=2*PI;
@@ -183,7 +188,7 @@ make(v,W,H,R,w){const o=[],x0=M+25,y0=M+25,x1=W-x0,y1=H-y0,T=(p,t,c=true)=>o.pus
  if(v==0){T(around(t=>[0,0],0+3).map((q,i)=>q),0);o.pop();T(around((t,l)=>[amp*Math.sin(t*Math.round(l/wave)*TAU),0]),5);if(R()>.5)T(rect(x0+28,y0+28,x1-x0-56,y1-y0-56),2.5)}
  if(v==1){T(around((t,l)=>[amp*1.8*Math.abs(Math.sin(t*Math.round(l/wave)*PI)),0]),4.5);T(rect(x0+18,y0+18,x1-x0-36,y1-y0-36),3)}
  if(v==2){const rr=amp+6,per=rr*3.6;T(around((t,l)=>{const a=t*Math.round(l/per)*TAU;return[rr*(1-Math.cos(a)),-rr*1.3*Math.sin(a)]},2),3.5)}
- if(v==3){T(around(()=>[0,0],14,1.6),4);const d=24;for(const [a,b,dx,dy,n]of[[[x0,y0],[x1,y0],0,-1],[[x0,y1],[x1,y1],0,1],[[x0,y0],[x0,y1],-1,0],[[x1,y0],[x1,y1],1,0]]){const m=Math.round(len(sub(b,a))/d);for(let i=0;i<=m;i++){const q=add(a,mul(sub(b,a),i/m)),l=12+R()*12;o.push(ribbon(seg(add(q,[dx*9,dy*9]),add(q,[dx*(9+l)+(R()-.5)*5,dy*(9+l)+(R()-.5)*5])),taper(7*w),false))}}}
+ if(v==3){T(around(()=>[0,0],14,0),4);const d=24;for(const [a,b,dx,dy,n]of[[[x0,y0],[x1,y0],0,-1],[[x0,y1],[x1,y1],0,1],[[x0,y0],[x0,y1],-1,0],[[x1,y0],[x1,y1],1,0]]){const m=Math.round(len(sub(b,a))/d);for(let i=0;i<=m;i++){const q=add(a,mul(sub(b,a),i/m)),l=12+R()*12;o.push(ribbon(seg(add(q,[dx*9,dy*9]),add(q,[dx*(9+l)+(R()-.5)*5,dy*(9+l)+(R()-.5)*5])),taper(7*w),false))}}}
  if(v==4){const cx=W/2,cy=H/2;T(cornered(x0+35,y0+35,x1-x0-70,y1-y0-70,20,'round'),3);for(const [px,py]of[[x0+35,y0+35],[x1-35,y0+35],[x1-35,y1-35],[x0+35,y1-35]]){const base=Math.atan2(py-cy,px-cx);for(let i=-2;i<=2;i++){const a=base+i*.33,l=28+R()*16;o.push(ribbon(seg([px+Math.cos(a)*20,py+Math.sin(a)*20],[px+Math.cos(a)*(20+l),py+Math.sin(a)*(20+l)]),taper(8*w),false))}}}
  if(v==5){const s=30+R()*18;T(around((t,l)=>{const u=(t*Math.round(l/s))%1;return[u>.3&&u<.7?-11*Math.sin((u-.3)/.4*PI):0,0]},2),4)}
  if(v==6){const cx=W/2,t=around(t=>[Math.sin(t*14*PI)*5,0]);T(t,4);if(R()>.3)T(cornered(x0+20,y0+20,x1-x0-40,y1-y0-40,18,'scoop'),2);for(const k of[-1,1]){o.push(ribbon([...cub([cx,y0],[cx+k*40,y0-55],[cx+k*85,y0-30],[cx+k*60,y0]),...cub([cx+k*60,y0],[cx+k*45,y0+20],[cx+k*15,y0+5],[cx,y0])],5*w,false),ribbon(cub([cx,y0],[cx+k*25,y0+20],[cx+k*15,y0+45],[cx+k*48,y0+65]),taper(6*w),false))}o.push(circle(cx,y0,9*w))}
@@ -340,7 +345,7 @@ const CATS=[
  ['Wavy Line',k=>{const{W,H}=k;[0,1,2].forEach(i=>{const d=55+i*24;k.S(cornered(d,d,W-2*d,H-2*d,0,'sq').flatMap((a,j,C)=>{const b=C[(j+1)%4],u=norm(sub(b,a)),l=len(sub(b,a)),n=Math.round(l/110);return Array.from({length:n*16},(_,q)=>add(add(a,mul(u,q/(n*16)*l)),mul([-u[1],u[0]],9*Math.sin(q/16*TAU))))}),2.5)})}],
  ['Abstract Fluid',k=>{const{W,H}=k,out=rect(30,30,W-60,H-60),h=k.blob(W/2,H/2,W*.36,H*.39,.13,200);k.ring(k.blob(W/2,H/2,W*.45,H*.46,.04,200),[h]);k.S(k.blob(W/2,H/2,W*.33,H*.36,.14),2.5)}],
  ['Hand-Drawn Doodle',use(doodle,3)],
- ['Irregular Outline',k=>{const{W,H,R}=k;for(let i=0;i<3;i++)k.S(rect(70,70,W-140,H-140).map(([x,y])=>[x+(R()-.5)*55,y+(R()-.5)*55]),2.2)}],
+ ['Irregular Outline',k=>{const{W,H,R}=k;for(let i=0;i<3;i++){const a=(i-1)*.035+(R()-.5)*.02;k.S(rect(70,70,W-140,H-140).map(([x,y])=>{const dx=x-W/2,dy=y-H/2;return[W/2+dx*Math.cos(a)-dy*Math.sin(a),H/2+dx*Math.sin(a)+dy*Math.cos(a)]}),2.2)}}],
  ['Asymmetric Arch',k=>{const p=[...cub([120,460],[110,60],[560,40],[690,330]),...seg([690,330],[690,920],30).slice(1),...seg([690,920],[120,920],30).slice(1),...seg([120,920],[120,460],30).slice(1,-1)];k.S(p,6);k.S(p.map(([x,y])=>[x+30,y-28]),1.8);k.D(660,120,46,mix(k.col,.5))}],
  ['Freeform Oval',k=>{for(let i=0;i<4;i++)k.S(k.blob(400,500,290,400,.035),s=>.8+3*Math.sin(s*PI*2+i)**2)}],
  ['Memphis Geometric',k=>{const{W,H,R}=k,pal=['#e0497b','#2f6bd8','#e8a317','#14957f'];k.S(rect(130,130,W-260,H-260),5,true,'#161616');tiles(k,70,118,(x,y)=>{const c=pal[Math.floor(R()*4)],q=Math.floor(R()*5),r=24+R()*14;if(q==0)k.F(ngon(x,y,r,r,3,R()*3),c);if(q==1)k.D(x,y,r*.8,c);if(q==2)k.S(Array.from({length:40},(_,i)=>[x-r*1.3+i*r*.066,y+9*Math.sin(i/6)]),6,false,c);if(q==3)for(let i=0;i<9;i++)k.D(x+(i%3-1)*14,y+(Math.floor(i/3)-1)*14,3.5,'#161616');if(q==4){k.S(seg([x-r,y],[x+r,y]),9,false,c);k.S(seg([x,y-r],[x,y+r]),9,false,c)}})}]]],
@@ -464,12 +469,19 @@ const CATS=[
  const meas=p=>{const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+len(sub(p[i],p[i-1])));const L=c[c.length-1];
   return{L,at(t){t=((t%L)+L)%L;let i=1;while(i<c.length-1&&c[i]<t)i++;const d=c[i]-c[i-1]||1,q=add(p[i-1],mul(sub(p[i],p[i-1]),(t-c[i-1])/d)),u=norm(sub(p[i],p[i-1]));return{q,n:[u[1],-u[0]],a:Math.atan2(u[1],u[0])}}}};
  /* one hand-drawn line along a base outline; from/to leave a gap for a bow */
+/* smooth stroke: offset both sides, join with Catmull-Rom curves (no fitting, no blobs) */
+ function smoothStroke(p0,w,closed){const p=clean(p0),n=p.length,h=w/2,at=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))],L=[],R=[];
+  for(let i=0;i<n;i++){const t=norm(sub(at(i+1),at(i-1))),nv=[-t[1],t[0]];L.push(add(p[i],mul(nv,h)));R.push(add(p[i],mul(nv,-h)))}
+  const run=(q,lead,rev)=>{const out=[[lead,...q[0]]],g=i=>closed?q[(i+n)%n]:q[Math.max(0,Math.min(n-1,i))],segs=closed?n:n-1;
+   for(let i=0;i<segs;i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);out.push(['C',...add(b,mul(sub(c,a),1/6)),...sub(c,mul(sub(d,b),1/6)),...c])}return out};
+  if(closed)return[...run(L,'M'),['Z'],...run(R.slice().reverse(),'M'),['Z']];
+  return[...run(L,'M'),...run(R.slice().reverse(),'L').slice(1).length?[['L',...R[n-1]]]:[],...run(R.slice().reverse(),'L').slice(1),['Z']]}
  function line(k,base,o={}){const{t=4,c,mode='',amp=8,wl=40,gap=0}=o,m=meas(base),n=Math.max(1,Math.round(m.L/wl)),p1=k.R()*TAU,pts=[];
-  const N=Math.ceil(m.L/3);for(let i=0;i<=N;i++){const sN=gap+(m.L-2*gap)*i/N,ph=TAU*n*sN/m.L;let s=sN,off=Math.sin(sN*.021+p1)*1.3;
+  const N=Math.ceil(m.L/3);for(let i=0;i<=N;i++){const sN=gap+(m.L-2*gap)*i/N,ph=TAU*n*sN/m.L;let s=sN,off=0;
    if(mode=='wave')off+=amp*Math.sin(ph);if(mode=='scallop')off+=amp*(Math.abs(Math.sin(ph/2))*2-1);if(mode=='zig')off+=amp*(2/PI)*Math.asin(Math.sin(ph));
    if(mode=='loop'){s+=amp*1.25*Math.sin(ph);off+=amp*(1-Math.cos(ph))}
    const{q,n:v}=m.at(s);pts.push(add(q,mul(v,off)))}
-  const closed=!gap&&len(sub(pts[0],pts[pts.length-1]))<2;if(closed)pts.pop();k.S(pts,t,closed,c)}
+  const closed=!gap&&len(sub(pts[0],pts[pts.length-1]))<2;if(closed)pts.pop();k.C(smoothStroke(pts,t*k.w,closed),c)}
  function sides(x,y,w,h,step,pad,fn){const C=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];C.forEach((a,i)=>{const b=C[(i+1)%4],u=norm(sub(b,a)),L=len(sub(b,a))-2*pad,n=Math.max(1,Math.round(L/step));
   for(let j=0;j<=n;j++)fn(add(a,mul(u,pad+L*j/n)),Math.atan2(u[1],u[0]),j,n,[u[1],-u[0]])})}
  function bow(k,x,y,c,sz=1,t=4){const P=(a,b)=>[x+a*sz,y+b*sz];for(const d of[-1,1]){k.S([P(d*8,-3),P(d*24,-24),P(d*48,-32),P(d*64,-18),P(d*62,4),P(d*46,14),P(d*26,11),P(d*8,4)],t,false,c);
@@ -549,12 +561,81 @@ const CATS=[
  CATS.push(['ডুডল ফ্রেম',BL,D.map(([name,col,draw])=>[name,draw,[700,900]])]);
  /* each doodle keeps its own default colour */
  D.forEach(([n,c])=>DOODLE_COL[n]=c);}
+
+/* ---- new collection: clean straight-line premium frames ---- */
+{const dot4=(k,x,y,r)=>k.F(ngon(x,y,r,r,4,0));
+ const mids=(k,d,fn)=>{const{W,H,cx,cy}=k;[[cx,d,0],[cx,H-d,PI],[d,cy,-PI/2],[W-d,cy,PI/2]].forEach(([x,y,a])=>fn(x,y,a))};
+ CATS.push(['প্রিমিয়াম লাইন ফ্রেম','#1d3461',[
+  ['Triple Rule',k=>{k.box(50,'sq',0,5);k.box(68,'sq',0,2);k.box(80,'sq',0,1)}],
+  ['Notched Double',k=>{k.box(50,'notch',60,4);k.box(72,'notch',44,1.6)}],
+  ['Cut Corner Panel',k=>{k.box(55,'cut',70,4);k.box(78,'cut',52,1.6);k.m4(()=>dot4(k,55+35-5,55+35-5,0.01))}],
+  ['Step Frame',k=>{k.box(50,'step',70,4);k.box(72,'step',52,1.5)}],
+  ['Scoop Rule Gold',k=>{k.box(48,'scoop',64,4,GOLD);k.box(70,'scoop',46,1.6,GOLD);mids(k,48,(x,y)=>k.spark(x,y,13,4,.3,GOLD))}],
+  ['Rounded Inset',k=>{k.box(50,'round',50,4);k.box(72,'round',32,1.5);k.box(84,'round',24,1)}]]]);
+ CATS.push(['আর্ট ডেকো প্রিমিয়াম',GOLD,[
+  ['Deco Fan Corners',k=>{k.box(50,'sq',0,4);k.box(68,'sq',0,1.4);k.m4(()=>{for(let i=0;i<=6;i++){const a=PI/2*i/6;k.S(seg([68+Math.cos(a)*18,68+Math.sin(a)*18],[68+Math.cos(a)*74,68+Math.sin(a)*74]),1.8,false)}k.S(arc(68,68,74,74,0,PI/2,30),2.4,false);k.S(arc(68,68,18,18,0,PI/2,20),2.4,false)})}],
+  ['Deco Stepped Corners',k=>{k.box(50,'sq',0,4);k.m4(()=>{for(let j=0;j<3;j++)k.S([[66+j*16,170],[66+j*16,66+j*16],[170,66+j*16]],2.4,false)})}],
+  ['Deco Diamond Chain',k=>{k.box(50,'sq',0,4);k.box(118,'sq',0,1.4);tiles(k,84,48,(x,y)=>diamond(k,x,y,12,1.8))}],
+  ['Deco Double Chamfer',k=>{k.box(46,'cut',90,5);k.box(66,'cut',72,1.6);k.box(80,'cut',60,1.6)}],
+  ['Deco Quarter Arcs',k=>{k.box(50,'sq',0,4);k.m4(()=>{for(const r of[40,58,76])k.S(arc(50,50,r,r,0,PI/2,30),2,false)})}],
+  ['Deco Sunburst Crown',k=>{const{W,H,cx}=k;k.box(50,'sq',0,4);for(const[y,d]of[[50,1],[H-50,-1]])for(let i=0;i<=10;i++){const a=PI*i/10;k.S(seg([cx+Math.cos(a)*24,y+d*Math.sin(a)*24],[cx+Math.cos(a)*(i%2?90:112),y+d*Math.sin(a)*(i%2?90:112)]),i%2?1.6:2.4,false)}}]]]);
+ CATS.push(['ক্লাসিক ও অলংকৃত নতুন','#6d1a36',[
+  ['Pearl Border',k=>{k.box(50,'sq',0,3);k.box(90,'sq',0,1.4);tiles(k,70,24,(x,y)=>k.D(x,y,4.2))}],
+  ['Beaded Oval',k=>{const[x,y,rx,ry]=oval(k,100);k.S(ell(x,y,rx,ry),4);k.S(ell(x,y,rx-44,ry-44),1.6);ell(x,y,rx-22,ry-22,96).forEach(([a,b])=>k.D(a,b,3.6))}],
+  ['Arch Window',k=>{const{W,H}=k;k.S(archPts(70,70,W-70,H-70,(W-140)/2),4,true);k.S(archPts(92,92,W-92,H-92,(W-184)/2),1.6,true)}],
+  ['Pointed Arch Frame',k=>{const{W,H}=k;k.S(pointed(70,70,W-70,H-70,(W-140)*.72,0),4,true);k.S(pointed(92,92,W-92,H-92,(W-184)*.72,0),1.6,true)}],
+  ['Scalloped Oval',k=>{const{W,H,cx,cy}=k;k.S(scallop(cx,cy,W/2-70,H/2-70,28,.03),3.5);k.S(ell(cx,cy,W/2-120,H/2-120),1.6)}],
+  ['Diamond Mid Frame',k=>{const{W,H}=k;k.box(50,'sq',0,4);k.box(68,'sq',0,1.4);k.m4(()=>{diamond(k,50,50,18,2.5);dot4(k,50,50,6)});mids(k,50,(x,y)=>{dot4(k,x,y,10)})}]]]);
+ CATS.push(['মডার্ন ও বিজনেস নতুন','#14566b',[
+  ['Offset Dual Frame',k=>{k.box(60,'sq',0,3);k.S(rect(86,86,k.W-150,k.H-150),1.6,true)}],
+  ['Bold Corner Brackets',k=>{k.m4(()=>k.S([[50,150],[50,50],[150,50]],9,false));k.box(68,'sq',0,1)}],
+  ['Top Bar Accent',k=>{k.F(rect(50,50,k.W-100,26));k.box(50,'sq',0,2);k.F(rect(50,k.H-60,k.W-100,10))}],
+  ['Corner Squares',k=>{k.box(60,'sq',0,2);k.m4(()=>k.F(rect(48,48,28,28)))}],
+  ['Rounded Heavy',k=>{k.ring(cornered(40,40,k.W-80,k.H-80,40,'round'),[cornered(64,64,k.W-128,k.H-128,24,'round')])}],
+  ['Split Corner Frame',k=>{k.m4(()=>{k.S([[50,300],[50,50],[300,50]],4,false);k.S([[72,200],[72,72],[200,72]],1.5,false)})}]]]);
+}
+
+/* ---- fret / geometric and scroll corner families (original designs, frames + corner sets) ---- */
+{const LR=(k,P,a0,b0,a1,b1)=>k.F([P(a0,b0),P(a1,b0),P(a1,b1),P(a0,b1)]);
+ const ARMS=m=>[(a,b)=>[m+a,m+b],(a,b)=>[m+b,m+a]];
+ const FRET={
+  'Key Knot':(k,m,s,t)=>{for(const P of ARMS(m)){LR(k,P,0,0,200*s,t);LR(k,P,t+22*s,t+8,160*s,2*t+8)}const z=38*s,x=m+t+14*s;k.ring(rect(x,x,z,z),[rect(x+t,x+t,z-2*t,z-2*t)])},
+  'Triple Stripe':(k,m,s,t)=>{for(const P of ARMS(m))for(let j=0;j<3;j++){const b=j*(t+8);LR(k,P,b,b,(215-j*55)*s,b+t)}},
+  'Slant Stripe':(k,m,s,t)=>{for(const P of ARMS(m))for(let j=0;j<3;j++){const b=j*(t+9),L=(220-j*45)*s;k.F([P(b,b),P(L,b),P(L-16*s,b+t),P(b,b+t)])}},
+  'Square Cluster':(k,m,s,t)=>{for(const P of ARMS(m)){LR(k,P,0,0,190*s,t);LR(k,P,2*t+60*s,t+9,150*s,2*t+9)}const z=26*s;for(let i=0;i<2;i++)for(let j=0;j<2;j++){const x=m+t+12*s+i*(z+8*s),y=m+t+12*s+j*(z+8*s);k.ring(rect(x,y,z,z),[rect(x+t*.8,y+t*.8,z-1.6*t,z-1.6*t)])}},
+  'Fret Spiral':(k,m,s,t)=>{const P=ARMS(m)[0],o=t+16*s,q=70*s;for(const A of ARMS(m))LR(k,A,0,0,160*s,t);k.S([[o,o],[o+q,o],[o+q,o+q],[o+q*.45,o+q],[o+q*.45,o+q*.5],[o+q*.8,o+q*.5]].map(([a,b])=>P(a,b)),t*.75,false)},
+  'Pinwheel Squares':(k,m,s,t)=>{for(const P of ARMS(m)){LR(k,P,0,0,185*s,t);LR(k,P,110*s,t+9,175*s,2*t+9)}for(let i=0;i<3;i++){const z=15*s,x=m+t+10*s+i*(z+9*s);k.F(rect(x,x,z,z))}},
+  'Bracket Knot':(k,m,s,t)=>{for(const P of ARMS(m)){LR(k,P,0,0,190*s,t*1.3);LR(k,P,t*1.3+10*s,t*1.3+10*s,130*s,t*1.3+10*s+t*.6)}const z=22*s,x=m+t*1.3+26*s;k.F(rect(x,x,z,z))},
+  'Cross Joint':(k,m,s,t)=>{for(const P of ARMS(m)){LR(k,P,0,0,200*s,t);LR(k,P,50*s,t+8,170*s,t+8+t*.6)}const c=m+t+42*s,r=18*s;k.F([[c-t/2,c-r],[c+t/2,c-r],[c+t/2,c+r],[c-t/2,c+r]]);k.F([[c-r,c-t/2],[c+r,c-t/2],[c+r,c+t/2],[c-r,c+t/2]])}
+ };
+ const LEN={'Key Knot':200,'Triple Stripe':160,'Slant Stripe':175,'Square Cluster':190,'Fret Spiral':160,'Pinwheel Squares':185,'Bracket Knot':190,'Cross Joint':200};
+ const fretFrame=(fn,t0,L)=>k=>{const{W,H}=k,m=50,t=t0*k.w;k.m4(()=>fn(k,m,1,t));
+  k.F(rect(m+L-1,m,W-2*m-2*L+2,t));k.F(rect(m+L-1,H-m-t,W-2*m-2*L+2,t));k.F(rect(m,m+L-1,t,H-2*m-2*L+2));k.F(rect(W-m-t,m+L-1,t,H-2*m-2*L+2))};
+ const fretSet=(fn,t0)=>k=>{k.m4(()=>fn(k,70,1.15,t0*k.w))};
+ const SCROLL={
+  'Acanthus Scroll':(k,m,s)=>{const x=m+14,y=m+14;k.T(curl(x,y,0,170*s,4.7),15*s);k.T(curl(x,y,PI/2,170*s,-4.7),15*s);k.leaf(x+8,y+8,PI/4,95*s,28*s,undefined,true);k.leaf(x+60*s,y+8,.3,60*s,18*s);k.leaf(x+8,y+60*s,PI/2-.3,60*s,18*s);k.D(x,y,10*s)},
+  'Leaf Fan':(k,m,s)=>{const x=m+14,y=m+14;for(let i=-2;i<=2;i++)k.leaf(x,y,PI/4+i*.4,(120-Math.abs(i)*16)*s,(26-Math.abs(i)*3)*s,undefined,true);k.T(curl(x,y,0,120*s,4.4),11*s);k.T(curl(x,y,PI/2,120*s,-4.4),11*s);k.D(x,y,12*s)},
+  'Double Scroll':(k,m,s)=>{const x=m+14,y=m+14;for(const [L,u,w] of[[190,4.8,15],[120,5.4,10]]){k.T(curl(x,y,0,L*s,u),w*s);k.T(curl(x,y,PI/2,L*s,-u),w*s)}k.leaf(x+10,y+10,PI/4,70*s,22*s);k.D(x,y,11*s)},
+  'Flower Scroll':(k,m,s)=>{const x=m+14,y=m+14;k.T(curl(x+30*s,y,0,160*s,4.6),12*s);k.T(curl(x,y+30*s,PI/2,160*s,-4.6),12*s);k.flower(x+38*s,y+38*s,44*s,6);k.leaf(x+84*s,y+30*s,.5,56*s,18*s);k.leaf(x+30*s,y+84*s,PI/2-.5,56*s,18*s)},
+  'Heart Tendril':(k,m,s)=>{const x=m+14,y=m+14;k.T(curl(x,y,.15,210*s,5.5),16*s);k.T(curl(x,y,PI/2-.15,210*s,-5.5),16*s);k.T(curl(x+14*s,y+14*s,0,110*s,5),9*s);k.T(curl(x+14*s,y+14*s,PI/2,110*s,-5),9*s);k.D(x+5,y+5,14*s)},
+  'Bud Scroll':(k,m,s)=>{const x=m+14,y=m+14;k.T(curl(x,y,.1,190*s,4.5),14*s);k.T(curl(x,y,PI/2-.1,190*s,-4.5),14*s);for(const d of[-.35,0,.35])k.leaf(x+16*s,y+16*s,PI/4+d,(d?70:96)*s,(d?20:26)*s,undefined,true);k.D(x+4,y+4,12*s)}
+ };
+ const scrollFrame=fn=>k=>{k.box(46,'sq',0,2.2);k.box(60,'sq',0,1.2);k.m4(()=>fn(k,52,1.5))};
+ const scrollSet=fn=>k=>{k.m4(()=>fn(k,60,1.9))};
+ const thick={'Key Knot':7,'Triple Stripe':7,'Slant Stripe':7,'Square Cluster':7,'Fret Spiral':5.5,'Pinwheel Squares':7,'Bracket Knot':6,'Cross Joint':6.5};
+ const fretNames=Object.keys(FRET),scrollNames=Object.keys(SCROLL);
+ const frames=fretNames.map(n=>[n+' Frame',fretFrame(FRET[n],thick[n],LEN[n])]);
+ frames.push(['Double Rule Squares',k=>{k.box(44,'sq',0,2.4);k.box(62,'sq',0,1.2);k.m4(()=>k.F(rect(34,34,26,26)))}]);
+ frames.push(['Lattice Meander Frame',k=>{const{W,H}=k,t=5*k.w;k.box(60,'sq',0,3);k.m4(()=>{const P=(a,b)=>[60+a,60+b],o=16,q=64;k.S([[o,o],[o+q,o],[o+q,o+q],[o+q*.45,o+q],[o+q*.45,o+q*.5],[o+q*.8,o+q*.5]].map(([a,b])=>P(a,b)),t,false);k.F(rect(54,54,12,12))})}]);
+ CATS.push(['ফ্রেট ও জ্যামিতিক কর্নার','#111111',frames]);
+ CATS.push(['অলংকৃত স্ক্রল কর্নার','#111111',scrollNames.map(n=>[n+' Frame',scrollFrame(SCROLL[n])])]);
+}
 const ALL=CATS.flatMap(([cat,col,list],c)=>list.map(([name,draw,size],v)=>({c,v,cat,col,name,draw,size})));
 /* ---- variation sliders: every value is visible and editable ---- */
 const uid32=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]}catch(e){return Math.floor(Math.random()*4294967296)}};
 let UID=uid32();
 /* key, label, min, max, neutral, random range */
-const VARS=[['wave','ঢেউ / বাঁক',0,100,0,[8,40]],['shake','হাতে আঁকা কাঁপন',0,100,0,[0,20]],['twist','মোচড়',-100,100,0,[-20,20]],['wide','চওড়া / লম্বাটে',-20,20,0,[-6,6]],['corner','কোণার অলংকার',0,100,0,[35,90]],['side','পাশের মাঝের অলংকার',0,100,0,[0,80]],['bead','বাইরের নকশা বর্ডার',0,100,0,[0,60]],['echo','ভেতরে বাড়তি ফ্রেম',0,100,0,[0,0]],['hue','রঙের আভা',-180,180,0,[-14,14]]];
+const VARS=[['wave','ঢেউ / বাঁক',0,100,0,[0,0]],['shake','হাতে আঁকা কাঁপন',0,100,0,[0,0]],['twist','মোচড়',-100,100,0,[0,0]],['wide','চওড়া / লম্বাটে',-20,20,0,[0,0]],['corner','কোণার অলংকার',0,100,0,[35,90]],['side','পাশের মাঝের অলংকার',0,100,0,[0,80]],['bead','বাইরের নকশা বর্ডার',0,100,0,[0,60]],['echo','ভেতরে বাড়তি ফ্রেম',0,100,0,[0,0]],['hue','রঙের আভা',-180,180,0,[-14,14]]];
 const CT=['অটো','বিন্দু গুচ্ছ','ফুল','কার্ল','পাতা','তারা','হীরা','L রেখা','পাখা'];
 const hash=(...a)=>a.reduce((h,v)=>Math.imul(h^(v>>>0),2654435761)^(h>>>15),0x811c9dc5)>>>0;
 const key=E=>E.src?hash(...[...E.name].map(c=>c.codePointAt(0))):E.v;
@@ -691,7 +772,7 @@ function readJSON(j){const texts=[],colors=[];let count=0;
 function matchStyles(text){const count=re=>Math.min(3,(text.match(new RegExp(re,'g'))||[]).length);
  const bound=w=>w.split('|').map(x=>/^[a-z]/.test(x)?'\\b'+x:x).join('|');
  const cat=CATS.map((c,i)=>i<WORDS.length?count(bound(WORDS[i])):0),skip=['style','frame','border','design','set'];
- return ALL.map((E,i)=>{if(E.c==UP)return{i,n:0};const name=E.name.toLowerCase(),parts=name.split(/[^a-z]+/).filter(w=>w.length>2&&!skip.includes(w));
+ return ALL.map((E,i)=>{if(E.c==UP||BORDER.includes(E.c))return{i,n:0};const name=E.name.toLowerCase(),parts=name.split(/[^a-z]+/).filter(w=>w.length>2&&!skip.includes(w));
   const n=cat[E.c]*4+parts.filter(w=>new RegExp('\\b'+w).test(text)).length*3+(text.includes(name)?20:0);return{i,n}}).filter(x=>x.n>0).sort((a,b)=>b.n-a.n)}
 function styleFromJSON(j){const{text,colors}=readJSON(j),found=matchStyles(text);
  if(!found.length)throw new Error('JSON থেকে স্টাইল চিনতে পারিনি। ফাইলে floral, islamic, wedding, gold, minimal ধরনের শব্দ থাকা দরকার।');
@@ -699,13 +780,13 @@ function styleFromJSON(j){const{text,colors}=readJSON(j),found=matchStyles(text)
  $('asp').value=/9\s*:\s*16|portrait orientation|vertical/.test(text)?'p':/16\s*:\s*9|landscape|horizontal/.test(text)?'l':/\b1\s*:\s*1\b|square/.test(text)?'s':'';
  $('wt').value=/thick|bold|heavy/.test(text)?1.6:/thin|fine line|delicate|hairline/.test(text)?.7:1;
  const v=vals();if(/minimal|simple|clean/.test(text))Object.assign(v,{wave:0,shake:0,twist:0,corner:0,side:0,bead:0});
- else{if(/hand[- ]?drawn|sketch|doodle/.test(text))v.shake=45;if(/wavy|curvy|flowing/.test(text))v.wave=45}
+ else{}
  v.hue=0;setVals(v);$('mono').checked=false;
  return'মিল পাওয়া স্টাইল: '+top.slice(0,3).map(i=>ALL[i].name).join(', ')+(colors.length?'। রং JSON থেকে নেওয়া হয়েছে।':'।')}
 function loadJSON(j){
  MATCH=null;PAL=null;
  if(j&&j.app=='robi-frame'){let at;
-  if(j.design)at=addDesign(j.design);else{const E=ALL.find(x=>x.name==j.style&&x.cat==j.cat);if(!E)throw new Error('এই স্টাইল টুলে পাওয়া যায়নি');at=E}
+  if(j.design)at=addDesign(j.design);else{const E=ALL.find(x=>x.name==j.style&&x.cat==j.cat);if(!E)throw new Error('এই স্টাইল টুলে পাওয়া যায়নি');if(BORDER.includes(E.c))throw new Error('এই স্টাইল এখন বর্ডার স্টুডিও ট্যাবে আছে');at=E}
   select(at.c,at.v);UID=Number.isFinite(+j.uid)?+j.uid>>>0:UID;$('seed').value=Math.max(1,num(j.seed,1)|0);$('wt').value=num(j.weight,1);$('col').value=hex(j.color)||$('col').value;$('asp').value=['p','s','l'].includes(j.aspect)?j.aspect:'';$('mono').checked=!!j.mono;$('ct').value=Math.max(0,Math.min(8,num(j.cornerType,0)|0));setVals(j.vars);PAL=Array.isArray(j.palette)&&j.palette.map(hex).filter(Boolean).length?j.palette.map(hex).filter(Boolean):null;return 'সেভ করা সেটিং ফিরে এসেছে'}
  const drawable=x=>Array.isArray(x?.elements||x?.shapes)&&(x.elements||x.shapes).some(e=>TYPES.includes(e?.type));
  if(!drawable(j)&&!(Array.isArray(j)?j:j?.designs||[]).some?.(drawable))return styleFromJSON(j);
@@ -728,13 +809,16 @@ function build(s){const E=s.E||ALL[s.i],[W,H]=RATIO[s.asp]||E.size||P_,native=E.
  if(s.asp){const z=Math.min(W/native[0],H/native[1]),dx=(W-native[0]*z)/2,dy=(H-native[1]*z)/2;paths=paths.map(p=>mapCmd(p,(x,y)=>[x*z+dx,y*z+dy]))}
  return vary({W:s.asp?W:native[0],H:s.asp?H:native[1],col,paths},s,E)}
 function setItems(){if(picked.length)return picked;const s=st(),n=+$('num').value;
- if($('mixc').checked){const r=rng(s.seed*13+5),cats=CATS.map((_,i)=>i).map(i=>[r(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+ if($('mixc').checked){const r=rng(s.seed*13+5),cats=CATS.map((_,i)=>i).filter(i=>!BORDER.includes(i)).map(i=>[r(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   return Array.from({length:n},(_,j)=>{const c=cats[j%cats.length],l=ALL.map((x,i)=>x.c==c?i:-1).filter(i=>i>=0);return{...s,custom:false,i:l[Math.floor(r()*l.length)],seed:s.seed+j}})}
  if(MATCH)return Array.from({length:n},(_,j)=>({...s,i:MATCH[j%MATCH.length],seed:s.seed+j}));
  const list=ALL.map((x,i)=>x.c==ALL[s.i].c?i:-1).filter(i=>i>=0),at=list.indexOf(s.i);
  if(ALL[s.i].c==UP)return Array.from({length:n},(_,j)=>({...s,i:list[(at+j)%list.length],seed:s.seed+j}));
  /* a category with fewer styles than asked borrows from the next one, so nothing repeats */
- return Array.from({length:n},(_,j)=>({...s,i:j<list.length?list[(at+j)%list.length]:(list[list.length-1]+1+j-list.length)%ALL.length,seed:s.seed+j}))}
+ return Array.from({length:n},(_,j)=>({...s,i:j<list.length?list[(at+j)%list.length]:VIS[(VIS.indexOf(list[list.length-1])+1+j-list.length)%VIS.length],seed:s.seed+j}))}
+const BORDER=[18,19];
+const VIS=ALL.map((x,i)=>BORDER.includes(x.c)?-1:i).filter(i=>i>=0);
+document.getElementById('cnt').textContent=String(VIS.length).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const dstr=p=>p.map(c=>c[0]+c.slice(1).map(f).join(' ')).join('');
 function sheet(docs){const n=docs.length,cols=n<=2?n:n<=4?2:n<=6?3:4,rows=Math.ceil(n/cols),pad=50,cw=Math.max(...docs.map(d=>d.W)),ch=Math.max(...docs.map(d=>d.H));
  return{W:cols*(cw+pad)+pad,H:rows*(ch+pad)+pad,paths:docs.flatMap((d,i)=>{const x=pad+(i%cols)*(cw+pad)+(cw-d.W)/2,y=pad+Math.floor(i/cols)*(ch+pad)+(ch-d.H)/2;return d.paths.map(p=>{const q=mapCmd(p,(a,b)=>[a+x,b+y]);q.g=i;return q})})}}
@@ -798,7 +882,7 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=async()=>{$('msg').te
 function drawSet(){const l=setItems();$('set').innerHTML=svgView(sheet(l.map(build)));$('sh').textContent=(picked.length?'আপনার বাছাই করা সেট: ':'সেটের প্রিভিউ: ')+l.length+'টি ডিজাইন';$('clr').hidden=!picked.length;$('num').disabled=$('mixc').disabled=!!picked.length}
 function draw(){const s=st(),c=+$('cat').value;$('stage').innerHTML=svgView(build(s));drawSet();const shown=MATCH||ALL.map((x,i)=>x.c==c?i:-1).filter(i=>i>=0);$('gh').textContent=MATCH?'আপনার JSON-এর স্টাইলে তৈরি ডিজাইন':CATS[c][0]+' ('+CATS[c][2].length+'টি স্টাইল)';
  $('gal').replaceChildren(...shown.map(i=>{const b=document.createElement('button'),e=[ALL[i].name];b.innerHTML=svgView(build({...s,i}));b.title=e[0];b.setAttribute('aria-label',e[0]);b.setAttribute('aria-pressed',i==s.i);b.onclick=()=>{const col=$('col').value;select(ALL[i].c,ALL[i].v);if(MATCH)$('col').value=col;draw()};return b}))}
-CATS.forEach((c,i)=>$('cat').add(new Option(c[0],i)));
+CATS.forEach((c,i)=>{if(!BORDER.includes(i))$('cat').add(new Option(c[0],i))});
 function doodleColor(){const n=$('sty').selectedOptions[0]?.text;if(DOODLE_COL[n])$('col').value=DOODLE_COL[n]}
 function styles(){const c=CATS[+$('cat').value];$('sty').replaceChildren(...c[2].map((e,i)=>new Option(e[0],i)));$('col').value=c[1];doodleColor()}
 VARS.forEach(([k,label,lo,hi,n])=>$('sl').insertAdjacentHTML('beforeend',`<label for="v_${k}">${label}<output id="o_${k}"></output></label><input type="range" id="v_${k}" min="${lo}" max="${hi}" value="${n}">`));
@@ -808,7 +892,11 @@ let raf=0;const live=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()
 VARS.forEach(([k])=>{$('v_'+k).oninput=()=>{$('o_'+k).textContent=$('v_'+k).value;live()};$('v_'+k).onchange=draw});
 $('wt').oninput=live;$('col').oninput=()=>{PAL=null;live()};
 $('cat').onchange=()=>{MATCH=PAL=null;styles();draw()};$('col').addEventListener('change',()=>{PAL=null;$('mono').checked=true;draw()});$('sty').addEventListener('change',()=>{MATCH=null;doodleColor();draw()});['sty','asp','wt','col','seed','num','mixc','mono','ct'].forEach(i=>$(i).onchange=draw);
-$('rnd').onclick=()=>{UID=uid32();$('seed').value=1+Math.floor(Math.random()*99999);shuffle();draw()};
+const HIST=[];
+$('rnd').onclick=()=>{const c=+$('cat').value,n=CATS[c][2].length,now=+$('sty').value;
+ let pool=[...Array(n).keys()].filter(i=>i!=now&&!HIST.includes(c+':'+i));if(!pool.length){HIST.length=0;pool=[...Array(n).keys()].filter(i=>i!=now)}
+ if(pool.length){const v=pool[Math.floor(Math.random()*pool.length)];HIST.push(c+':'+v);if(HIST.length>Math.max(1,n-2))HIST.shift();$('sty').value=v;MATCH=null;doodleColor()}
+ UID=uid32();$('seed').value=1+Math.floor(Math.random()*99999);shuffle();draw()};
 $('shuf').onclick=()=>{shuffle();draw()};
 $('rst').onclick=()=>{setVals();$('mono').checked=false;$('ct').value=0;$('wt').value=1;draw()};
 async function makePack(N){const enc=new TextEncoder(),items=setItems(),docs=items.map(build),all=sheet(docs),n=docs.length,base=N.base,files=[];
@@ -828,7 +916,646 @@ $('prm').value=PROMPT;
 $('pcopy').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);$('jmsg').textContent='প্রম্পট কপি হয়েছে'}catch(e){$('prm').select();$('jmsg').textContent='লেখাটি বাছাই করা হয়েছে, নিজে কপি করুন'}};
 $('seed').value=1+Math.floor(Math.random()*99999);styles();shuffle();draw();
 </script>
+<script>
 
-</body></html>
+const h=document.getElementById('app2').attachShadow({mode:'open'});
+h.innerHTML=`<style>
+/* layout: narrow control rail on the left, proof sheet on the right; stacks on phones */
+:host{--bg:#e9ecee;--panel:#f8f9fa;--fg:#17232b;--mute:#5b6a73;--line:#d3d9dd;--accent:#0f6b68;--on:#fff;--ui:'Hind Siliguri',system-ui,sans-serif;--display:'Noto Serif Bengali',Georgia,serif}
+@media (prefers-color-scheme:dark){:host{--bg:#10171b;--panel:#182227;--fg:#e6ecee;--mute:#93a3ab;--line:#2b3940;--accent:#4db6ac;--on:#07201e;color-scheme:dark}}
+:host([data-theme=dark]){--bg:#10171b;--panel:#182227;--fg:#e6ecee;--mute:#93a3ab;--line:#2b3940;--accent:#4db6ac;--on:#07201e;color-scheme:dark}
+*{box-sizing:border-box}
+.bs{background:var(--bg);color:var(--fg);font:15px/1.55 var(--ui);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font:700 22px/1.3 var(--display);margin:0}
+h2{font:600 13px var(--ui);color:var(--mute);margin:0 0 8px}
+.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:8px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs button{border:0}
+.tabs button[aria-pressed=true],button.main{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+.app{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}
+.rail{display:flex;flex-direction:column;gap:12px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+label{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:8px}
+label output{color:var(--mute);font-variant-numeric:tabular-nums}
+select,input[type=number]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+label>span{display:flex;align-items:center;gap:8px;min-width:0}label output{min-width:3.4em;text-align:right}
+input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
+input[type=color]{width:44px;height:30px;border:1px solid var(--line);background:none;border-radius:6px;padding:2px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sw button{width:30px;height:30px;padding:0;border-radius:50%}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1}
+.stage{min-width:0;display:flex;flex-direction:column;gap:12px}
+#sheet{border:1px solid var(--line);border-radius:4px;overflow:hidden;line-height:0}
+#sheet svg{width:100%;height:auto}
+.cell{fill:transparent;stroke:transparent;cursor:pointer}
+.cell:hover{stroke:#0f6b68;stroke-opacity:.45;stroke-width:6}
+.cell.sel{stroke:#0f6b68;stroke-width:10}
+#meta{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+#edit{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center}
+#thumb{border-radius:4px;line-height:0;border:1px solid var(--line);overflow:hidden}
+#thumb svg{width:100%;height:auto;max-height:200px}
+#msg{min-height:1.5em;margin:8px 0 0;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin:0;padding-left:18px}
+@media (max-width:800px){.app{grid-template-columns:minmax(0,1fr)}.stage{order:-1}#edit{grid-template-columns:minmax(0,1fr)}}
+</style><div class="bs"><header>
+  <h1>বর্ডার স্টুডিও</h1>
+  <div class="tabs" role="group" aria-label="ধরন">
+    <button data-type="divider">ডিভাইডার</button><button data-type="corner">কর্নার</button><button data-type="frame">ফ্রেম</button>
+  </div>
+</header>
+<div class="app">
+ <div class="rail">
+  <section><h2>সেট</h2>
+    <label>স্টাইল<select id="style"></select></label>
+    <label>কয়টি<span><input type="range" id="count" min="12" max="15"><output id="o-count"></output></span></label>
+    <label>সেট নম্বর<input type="number" id="seed" min="1" step="1"></label>
+    <div class="row"><button class="main" id="shuffle">নতুন সেট বানান</button></div>
+  </section>
+  <section><h2>ডিজাইন কাস্টমাইজ</h2>
+    <div class="sw" id="swatches"></div>
+    <label>প্রধান রং<input type="color" id="color"></label>
+    <label>দুই রং<input type="checkbox" id="two"></label>
+    <label>দ্বিতীয় রং<input type="color" id="accent"></label>
+    <label>লাইন মোটা<span><input type="range" id="weight" min="1" max="5" step="0.1"><output id="o-weight"></output></span></label>
+    <label>অলংকার সাইজ<span><input type="range" id="orn" min="0.7" max="1.4" step="0.05"><output id="o-orn"></output></span></label>
+    <label>লাইনের ফাঁক<span><input type="range" id="gap" min="5" max="14" step="0.5"><output id="o-gap"></output></span></label>
+    <label>ডিটেইল<span><input type="range" id="detail" min="1" max="3"><output id="o-detail"></output></span></label>
+    <label id="l-ratio">ফ্রেমের আকার<select id="ratio"><option value="portrait">লম্বা</option><option value="square">বর্গ</option><option value="landscape">চওড়া</option></select></label>
+    <label id="l-mid">মাঝের অলংকার<input type="checkbox" id="mid"></label>
+    <label>আর্টবোর্ড<select id="sheetsize"><option value="wide">4800 × 4000</option><option value="square">4800 × 4800</option><option value="small">4000 × 4000</option><option value="landscape">4800 × 3200</option></select></label>
+    <label>ব্যাকগ্রাউন্ড<input type="checkbox" id="bg"></label>
+    <label>ব্যাকগ্রাউন্ড রং<input type="color" id="bgColor"></label>
+  </section>
+ </div>
+ <div class="stage">
+  <div id="sheet" aria-label="সেটের প্রিভিউ"></div>
+  <div id="meta"></div>
+  <section><h2 id="edit-title">বাছাই করা ডিজাইন</h2>
+    <div id="edit"><div id="thumb"></div>
+      <div>
+        <label id="l-corner">কর্নার নকশা<select id="e-corner"></select></label>
+        <label id="l-center">মাঝের নকশা<select id="e-center"></select></label>
+        <label id="l-line">লাইনের ধরন<select id="e-line"></select></label>
+        <label id="l-end">শেষ প্রান্ত<select id="e-end"></select></label>
+        <div class="row"><button id="vary">অন্য ভ্যারিয়েশন</button><button id="one-svg">SVG</button><button id="one-eps">EPS</button></div>
+      </div>
+    </div>
+  </section>
+  <section><h2>পুরো সেট ডাউনলোড</h2>
+    <div class="row"><button class="main" id="set-svg">সেট শিট SVG</button><button class="main" id="set-eps">সেট শিট EPS</button><button id="set-png">PNG প্রিভিউ</button><button id="set-zip">সব ফাইল ZIP</button></div>
+    <p id="msg" role="status"></p>
+    <ul class="note">
+      <li>Adobe Stock-এ শিটের SVG অথবা EPS ফাইলটি আপলোড করুন। ZIP তারা নেয় না।</li>
+      <li>শুধু রং বা লাইন বদলে একই সেট বারবার দিলে "similar content" হিসেবে বাতিল হতে পারে।</li>
+      <li>ডিজাইনগুলো AI দিয়ে তৈরি, তাই আপলোডের সময় "Created using generative AI tools" ঘরে টিক দিন।</li>
+      <li>আপলোডের আগে Illustrator-এ খুলে একবার দেখে নিন।</li>
+    </ul>
+  </section>
+ </div>
+</div></div>`;
+const show=n=>{document.getElementById('app1').hidden=n!=1;document.getElementById('app2').hidden=n!=2;document.getElementById('t1').setAttribute('aria-pressed',n==1);document.getElementById('t2').setAttribute('aria-pressed',n==2)};
+document.getElementById('t1').onclick=()=>show(1);document.getElementById('t2').onclick=()=>show(2);
+
+(()=>{
+/* ---------- geometry: every shape is absolute M/L/C/Z so SVG and EPS stay identical ---------- */
+const PI=Math.PI, K=0.5522847498;
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function mapShapes(list,fn){return list.map(s=>({f:s.f,w:s.w,a:s.a,p:s.p.map(c=>{const r=[c[0]];for(let i=1;i<c.length;i+=2){const q=fn(c[i],c[i+1]);r.push(q[0],q[1])}return r})}))}
+const move=(l,dx,dy,k=1)=>mapShapes(l,(x,y)=>[x*k+dx,y*k+dy]);
+const flipX=l=>mapShapes(l,(x,y)=>[-x,y]);
+const swapXY=l=>mapShapes(l,(x,y)=>[y,x]);
+function bbox(list){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const s of list)for(const c of s.p)for(let i=1;i<c.length;i+=2){x0=Math.min(x0,c[i]);x1=Math.max(x1,c[i]);y0=Math.min(y0,c[i+1]);y1=Math.max(y1,c[i+1])}return{x0,y0,x1,y1,w:x1-x0,h:y1-y0}}
+
+function Pen(){
+  const out=[];
+  const P={out,
+    add(p,f=0,w=1,a=0){out.push({p,f,w,a})},
+    push(l){out.push(...l)},
+    line(x1,y1,x2,y2,w=1,a=0){P.add([['M',x1,y1],['L',x2,y2]],0,w,a)},
+    poly(pts,{f=0,w=1,a=0,close=true}={}){const p=pts.map((q,i)=>[i?'L':'M',q[0],q[1]]);if(close)p.push(['Z']);P.add(p,f,w,a)},
+    circle(x,y,r,{f=0,w=1,a=0}={}){const k=r*K;P.add([['M',x+r,y],['C',x+r,y+k,x+k,y+r,x,y+r],['C',x-k,y+r,x-r,y+k,x-r,y],['C',x-r,y-k,x-k,y-r,x,y-r],['C',x+k,y-r,x+r,y-k,x+r,y],['Z']],f,w,a)},
+    dot(x,y,r,a=1){P.circle(x,y,r,{f:1,a})},
+    diamond(x,y,rx,ry,o={}){P.poly([[x-rx,y],[x,y-ry],[x+rx,y],[x,y+ry]],o)},
+    petal(x,y,ang,len,wid,{f=0,w=1,a=0}={}){const c=Math.cos(ang),s=Math.sin(ang),q=(u,v)=>[x+c*u-s*v,y+s*u+c*v];
+      P.add([['M',x,y],['C',...q(len*.2,wid),...q(len*.65,wid*.7),...q(len,0)],['C',...q(len*.65,-wid*.7),...q(len*.2,-wid),x,y],['Z']],f,w,a)},
+    arc(x,y,r,a0,a1,w=1,a=0){const n=Math.max(1,Math.ceil(Math.abs(a1-a0)/(PI/2))),d=(a1-a0)/n,k=4/3*Math.tan(d/4)*r;
+      const p=[['M',x+r*Math.cos(a0),y+r*Math.sin(a0)]];
+      for(let i=0;i<n;i++){const t=a0+d*i,u=t+d;p.push(['C',x+r*Math.cos(t)-k*Math.sin(t),y+r*Math.sin(t)+k*Math.cos(t),x+r*Math.cos(u)+k*Math.sin(u),y+r*Math.sin(u)-k*Math.cos(u),x+r*Math.cos(u),y+r*Math.sin(u)])}
+      P.add(p,0,w,a)},
+    /* tapered calligraphic volute, filled */
+    scroll(x,y,ang,len,turn,wid,{a=0,tip=true,pow=2.1}={}){
+      const N=36,pts=[[x,y,ang]];let px=x,py=y;
+      for(let i=1;i<=N;i++){const tm=(i-.5)/N,h=ang+turn*Math.pow(tm,pow);px+=Math.cos(h)*len/N;py+=Math.sin(h)*len/N;pts.push([px,py,ang+turn*Math.pow(i/N,pow)])}
+      const L=[],R=[];pts.forEach((q,i)=>{const t=i/N,hw=(wid*Math.sin(PI*Math.min(1,.12+t*.8))*(1-.7*t)+wid*.14)/2;
+        L.push([q[0]-Math.sin(q[2])*hw,q[1]+Math.cos(q[2])*hw]);R.push([q[0]+Math.sin(q[2])*hw,q[1]-Math.cos(q[2])*hw])});
+      const path=[['M',...L[0]]];
+      const run=arr=>{for(let i=0;i<arr.length-1;i++){const p0=arr[i-1]||arr[i],p1=arr[i],p2=arr[i+1],p3=arr[i+2]||p2;
+        path.push(['C',p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]])}};
+      run(L);path.push(['L',...R[N]]);run(R.slice().reverse());path.push(['Z']);
+      P.add(path,1,1,a);
+      const e=pts[N];if(tip)P.circle(e[0],e[1],wid*.34,{f:1,a});return e},
+    lens(x0,x1,y,th,a=0){const d=x1-x0;P.add([['M',x0,y],['C',x0+d*.3,y-th*.66,x0+d*.7,y-th*.66,x1,y],['C',x0+d*.7,y+th*.66,x0+d*.3,y+th*.66,x0,y],['Z']],1,1,a)},
+    star(x,y,rx,ry,{f=1,w=1,a=0}={}){const k=.18;P.add([['M',x,y-ry],['C',x+rx*k*.5,y-ry*k*2,x+rx*k*2,y-ry*k*.5,x+rx,y],['C',x+rx*k*2,y+ry*k*.5,x+rx*k*.5,y+ry*k*2,x,y+ry],['C',x-rx*k*.5,y+ry*k*2,x-rx*k*2,y+ry*k*.5,x-rx,y],['C',x-rx*k*2,y-ry*k*.5,x-rx*k*.5,y-ry*k*2,x,y-ry],['Z']],f,w,a)}
+  };
+  return P;
+}
+
+/* ---------- centre motifs: drawn at (0,0), H = half height, v = variation, d = detail 1..3 ---------- */
+const CENTERS={
+ diamonds(P,H,v,d){ if(v%3===0){P.diamond(0,0,H*.42,H*.65,{f:1});[-1,1].forEach(s=>{P.diamond(s*H*.72,0,H*.24,H*.38,{f:1,a:1});if(d>1)P.diamond(s*H*1.18,0,H*.14,H*.22,{f:1});if(d>2)P.dot(s*H*1.48,0,H*.06)})}
+   else if(v%3===1){P.diamond(0,0,H*.6,H*.9);P.diamond(0,0,H*.4,H*.6,{w:.6});P.diamond(0,0,H*.19,H*.29,{f:1,a:1});[-1,1].forEach(s=>{P.diamond(s*H*.92,0,H*.22,H*.32);if(d>1)P.dot(s*H*.92,0,H*.07);if(d>2)P.diamond(s*H*1.34,0,H*.12,H*.18,{f:1})})}
+   else{[-2,-1,0,1,2].forEach(i=>{const k=1-Math.abs(i)*.24;P.diamond(i*H*.56,0,H*.26*k,H*.55*k,{f:1,a:Math.abs(i)%2})});if(d>1){P.dot(0,-H*.82,H*.08);P.dot(0,H*.82,H*.08)}}},
+ fan(P,H,v,d){const by=H*.4,n=v%3===2?9:7,R=H*1.3;
+   for(let i=0;i<n;i++){const t=-PI+PI*(i+.5)/n;
+     if(v%3===0){P.petal(H*.3*Math.cos(t),by+H*.3*Math.sin(t),t,R*.7,H*.17);if(d>1)P.dot(R*1.13*Math.cos(t),by+R*1.13*Math.sin(t),H*.05)}
+     else if(v%3===1)P.petal(0,by,t,R,H*.2,{f:i%2===0?1:0,a:i%2})
+     else{P.line(H*.45*Math.cos(t),by+H*.45*Math.sin(t),R*.92*Math.cos(t),by+R*.92*Math.sin(t),.7);P.dot(R*1.08*Math.cos(t),by+R*1.08*Math.sin(t),H*.07)}}
+   if(v%3===2){P.arc(0,by,R*.92,PI,2*PI);if(d>1)P.arc(0,by,R*.68,PI,2*PI,.6)}
+   P.add([['M',-H*.3,by],['C',-H*.3,by-H*.4,H*.3,by-H*.4,H*.3,by],['Z']],1,1,1);
+   P.line(-R*1.15,by,R*1.15,by);if(d>2)P.line(-R*.75,by+H*.2,R*.75,by+H*.2,.6)},
+ sunburst(P,H,v,d){const n=[16,12,24][v%3];P.circle(0,0,H*.34);P.dot(0,0,H*(d>1?.17:.22));if(d>2)P.circle(0,0,H*.45,{w:.6});
+   for(let i=0;i<n;i++){const t=2*PI*i/n,c=Math.cos(t),s=Math.sin(t),l=i%2?.76:1.05;
+     if(v%3===1&&i%2===0)P.petal(c*H*.52,s*H*.52,t,H*.56,H*.11,{f:1});else P.line(c*H*.55,s*H*.55,c*H*l,s*H*l,.8);
+     if(v%3===2&&i%2===0)P.dot(c*H*1.2,s*H*1.2,H*.05)}
+   [-1,1].forEach(q=>P.diamond(q*H*1.45,0,H*.2,H*.13,{f:1}))},
+ rosette(P,H,v,d){const n=[8,6,12][v%3];for(let i=0;i<n;i++){const t=2*PI*i/n-PI/2;
+     P.petal(Math.cos(t)*H*.22,Math.sin(t)*H*.22,t,H*.78,H*(n>9?.14:.24));
+     if(d>1)P.petal(Math.cos(t)*H*.34,Math.sin(t)*H*.34,t,H*.4,H*.09,{f:1,a:1});
+     if(d>2){const u=t+PI/n;P.dot(Math.cos(u)*H*.88,Math.sin(u)*H*.88,H*.055)}}
+   P.circle(0,0,H*.2);P.dot(0,0,H*.09);
+   [-1,1].forEach(q=>{P.petal(q*H*1.14,0,q>0?0:PI,H*.62,H*.15,{f:1});P.dot(q*H*1.93,0,H*.08)})},
+ lotus(P,H,v,d){const b=H*.45,f=v%3===1?1:0;
+   P.petal(0,b,-PI/2,H*1.4,H*.36,{f});if(!f)P.petal(0,b-H*.18,-PI/2,H*.75,H*.15,{f:1,a:1});
+   [-1,1].forEach(q=>{const t=x=>q>0?x:PI-x;P.petal(q*H*.1,b,t(-PI/2+.72),H*1.15,H*.27,{f:v%3===2?1:0});P.petal(q*H*.18,b,t(-.24),H*1.05,H*.2,{f:f?1:0,a:1});
+     if(d>1)P.scroll(q*H*.2,b+H*.14,q>0?.06:PI-.06,H*1.7,q*4.6,H*.13);
+     if(d>2)P.dot(q*H*.62,b-H*1.2,H*.07)});
+   P.dot(0,b+H*.3,H*.12)},
+ volutes(P,H,v,d){
+   [-1,1].forEach(q=>{const A=a=>q>0?a:PI-a;
+     P.scroll(q*H*.28,0,A(-.12),H*(v%3===2?3.2:2.7),-q*5.3,H*.22);
+     P.scroll(q*H*.28,0,A(.12),H*(v%3===1?2.0:2.7),q*5.3,H*.22);
+     if(d>1)P.petal(q*H*1.25,0,q>0?0:PI,H*.85,H*.14,{f:1,a:1});
+     if(d>2){P.dot(q*H*2.38,0,H*.07);P.dot(q*H*2.65,0,H*.045)}});
+   if(v%3===0)P.diamond(0,0,H*.24,H*.42,{f:1,a:1});else if(v%3===1){P.circle(0,0,H*.28);P.dot(0,0,H*.14)}else P.star(0,0,H*.34,H*.85,{a:1})},
+ laurel(P,H,v,d){const n=3+d;
+   [-1,1].forEach(q=>{const X=t=>q*(H*.34+t*H*2.6),Y=t=>-Math.sin(t*PI)*H*.14*(v%3===2?-1:1);
+     P.add([['M',X(0),Y(0)],['C',X(.33),-H*.19*(v%3===2?-1:1),X(.66),-H*.19*(v%3===2?-1:1),X(1),Y(1)]],0,.8);
+     for(let i=0;i<n;i++){const t=(i+.35)/n,k=1-t*.45;[-1,1].forEach(u=>{const ang=u*.62;P.petal(X(t),Y(t),q>0?ang:PI-ang,H*.58*k,H*.16*k,{f:v%3===1?0:1,a:u>0?1:0})})}
+     P.petal(X(1),Y(1),q>0?0:PI,H*.34,H*.09,{f:1})});
+   for(let i=0;i<5;i++){const t=2*PI*i/5-PI/2;P.circle(Math.cos(t)*H*.17,Math.sin(t)*H*.17,H*.13,{w:.8})}P.dot(0,0,H*.09)},
+ rings(P,H,v,d){ if(v%3===0){[-1,1].forEach(q=>{P.circle(q*H*.6,0,H*.5);if(d>1)P.dot(q*H*.6,0,H*.12)});P.circle(0,0,H*.72);P.circle(0,0,H*.5,{w:.6});P.diamond(0,0,H*.24,H*.34,{f:1,a:1});[-1,1].forEach(q=>P.dot(q*H*1.34,0,H*.1))}
+   else if(v%3===1){P.circle(0,0,H*.7);P.circle(0,0,H*.48,{w:.6});P.dot(0,0,H*.24);for(let i=0;i<16;i++){const t=PI*i/8;P.dot(Math.cos(t)*H*.93,Math.sin(t)*H*.93,H*(i%2?.04:.07))}[-1,1].forEach(q=>{P.circle(q*H*1.3,0,H*.2);if(d>1)P.dot(q*H*1.68,0,H*.09)})}
+   else{[-2,-1,0,1,2].forEach(i=>{const r=H*(.5-Math.abs(i)*.11);P.circle(i*H*.52,0,r);if(d>1&&i%2===0)P.dot(i*H*.52,0,r*.35)})}},
+ quatrefoil(P,H,v,d){for(let i=0;i<4;i++){const t=PI/2*i,c=Math.cos(t),s=Math.sin(t),L=i%2?H*.95:H*1.4;
+     P.petal(c*H*.1,s*H*.1,t,L,H*(i%2?.38:.3),{f:v%3===2&&i%2===0?1:0});if(d>1)P.petal(c*H*.2,s*H*.2,t,L*.5,H*.12,{f:v%3===2&&i%2===0?0:1,a:1});
+     const u=t+PI/4;if(v%3===1)P.circle(Math.cos(u)*H*.52,Math.sin(u)*H*.52,H*.14);else P.petal(Math.cos(u)*H*.2,Math.sin(u)*H*.2,u,H*.55,H*.11,{f:1})}
+   P.dot(0,0,H*.14);[-1,1].forEach(q=>{P.dot(q*H*1.75,0,H*.1);if(d>2)P.dot(q*H*2.05,0,H*.06)})},
+ sparkle(P,H,v,d){ if(v%3===2){P.star(0,0,H,H,{f:0});P.star(0,0,H*.55,H*.55,{a:1});if(d>1)for(let i=0;i<4;i++){const t=PI/4+PI/2*i;P.line(Math.cos(t)*H*.3,Math.sin(t)*H*.3,Math.cos(t)*H*.62,Math.sin(t)*H*.62,.6)}}
+   else P.star(0,0,H*.7,H*1.1,{f:v%3===0?1:0});
+   if(v%3===1)P.dot(0,0,H*.14);
+   [-1,1].forEach(q=>{P.star(q*H*1.15,0,H*.32,H*.55,{a:1});if(d>1)P.star(q*H*1.7,0,H*.18,H*.3);if(d>2){P.dot(q*H*.7,-H*.62,H*.06);P.dot(q*H*.7,H*.62,H*.06)}})},
+ fleur(P,H,v,d){const f=v%3===1?0:1;
+   P.petal(0,H*.2,-PI/2,H*1.35,H*.36,{f});if(!f)P.petal(0,H*.05,-PI/2,H*.7,H*.13,{f:1,a:1});
+   [-1,1].forEach(q=>{P.scroll(q*H*.12,H*.2,q>0?-1.35:PI+1.35,H*1.95,q*4.5,H*.3);
+     if(d>1)P.scroll(q*H*.14,H*.5,q>0?.12:PI-.12,H*1.7,q*4.8,H*.14,{a:1});
+     if(d>2)P.dot(q*H*.5,-H*.85,H*.07)});
+   P.lens(-H*.4,H*.4,H*.33,H*.22,1);P.petal(0,H*.45,PI/2,H*.55,H*.17,{f:1})},
+ heart(P,H,v,d){[-1,1].forEach(q=>{P.scroll(0,H*.75,q>0?-.55:PI+.55,H*3.0,-q*4.9,H*.24);
+     if(v%3!==2)P.scroll(0,H*.75,q>0?.05:PI-.05,H*2.1,q*4.6,H*.16);
+     if(d>1)P.petal(q*H*.14,H*.45,-PI/2+q*.45,H*.72,H*.13,{f:1,a:1})});
+   if(v%3===0)P.petal(0,H*.5,-PI/2,H*1.05,H*.2,{f:1});else if(v%3===1){P.dot(0,-H*.05,H*.18);P.dot(0,-H*.5,H*.1)}else P.star(0,-H*.1,H*.3,H*.55,{a:1});
+   if(d>2)P.dot(0,H*1.02,H*.09)},
+ arches(P,H,v,d){const by=H*.42,R=H*1.2;
+   P.arc(0,by,R,PI,2*PI);P.arc(0,by,R*.76,PI,2*PI,.7);if(d>1)P.arc(0,by,R*.52,PI,2*PI,.7);P.add([['M',-R*.28,by],['C',-R*.28,by-R*.37,R*.28,by-R*.37,R*.28,by],['Z']],1,1,1);
+   [-1,1].forEach(q=>{P.arc(q*R*1.5,by,R*.5,PI,2*PI);P.arc(q*R*1.5,by,R*.28,PI,2*PI,.6);if(v%3>0)P.dot(q*R*1.5,by-R*.68,H*.09)});
+   if(v%3===2)for(let i=1;i<6;i++){const t=PI+PI*i/6;P.line(Math.cos(t)*R*.52,by+Math.sin(t)*R*.52,Math.cos(t)*R,by+Math.sin(t)*R,.6)}
+   P.diamond(0,by-R-H*.22,H*.1,H*.17,{f:1});P.line(-R*2.1,by,R*2.1,by)},
+ chevrons(P,H,v,d){if(v%3===0)P.diamond(0,0,H*.5,H*.72,{f:1,a:1});else if(v%3===1){P.diamond(0,0,H*.62,H*.85);P.dot(0,0,H*.2)}else{P.circle(0,0,H*.55);P.diamond(0,0,H*.55,H*.55,{w:.6});P.dot(0,0,H*.14)}
+   [-1,1].forEach(q=>{for(let i=0;i<1+d;i++){const x=q*H*(.85+i*.34),k=1-i*.18;P.poly([[x,-H*.62*k],[x+q*H*.36*k,0],[x,H*.62*k]],{close:false,w:i%2?.6:1.3})}})}
+};
+
+const sq=(x,y,r)=>[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]];
+
+/* ---- new centre motifs: geometric fret + ornamental scroll dividers ---- */
+Object.assign(CENTERS,{
+ greekkey(P,H,v,d){const n=2+d,u=H*1.05;for(let i=0;i<n;i++){const x=(i-(n-1)/2)*u*1.6,m=i%2?-1:1;
+    P.poly([[x-m*u*.4,H*.62],[x-m*u*.4,-H*.62],[x+m*u*.4,-H*.62],[x+m*u*.4,H*.2],[x-m*u*.05,H*.2],[x-m*u*.05,-H*.2],[x+m*u*.18,-H*.2]],{close:false,w:1.2});
+    if(v%3===2&&i<n-1)P.poly(sq(x+m*u*.8,0,H*.13),{f:1,a:1});if(v%3===1&&i<n-1)P.diamond(x+m*u*.8,0,H*.16,H*.26,{f:1,a:1})}},
+ squareknot(P,H,v,d){P.poly(sq(0,0,H*.5),{w:1.4});P.poly(sq(0,0,H*.24),{f:1});if(v%3===1)P.poly(sq(0,0,H*.72),{w:.7});
+   [-1,1].forEach(q=>{P.line(q*H*(v%3===1?.84:.62),-H*.18,q*H*1.7,-H*.18,2);P.line(q*H*(v%3===1?.84:.62),H*.18,q*H*1.7,H*.18,2);P.poly(sq(q*H*2.05,0,H*.2),{f:1,a:1});if(d>1)P.poly(sq(q*H*2.05,0,H*.38),{w:.9});if(d>2)P.poly(sq(q*H*2.7,0,H*.12),{f:1})})},
+ stepdiamond(P,H,v,d){for(let l=0;l<=Math.min(2,d-1+(v%3?1:0));l++){const r=H*(1-.32*l),q=[[0,-r],[r*.5,-r],[r*.5,-r*.5],[r,-r*.5],[r,0]],right=[...q,...q.slice().reverse().map(([x,y])=>[x,-y]).slice(1)],full=[...right,...right.slice().reverse().map(([x,y])=>[-x,y]).slice(1,-1)];P.poly(full,{w:l?.7:1.3})}
+   P.poly(sq(0,0,H*.14),{f:1});[-1,1].forEach(q=>{P.poly(sq(q*H*1.35,0,H*.14),{f:1,a:1});if(d>1)P.line(q*H*1.1,0,q*H*1.9,0,1.2)})},
+ triplebar(P,H,v,d){[-1,0,1].forEach(i=>{const h=H*(i?.62:.95);P.line(i*H*.44,-h,i*H*.44,h,i?1.6:2.6)});[-1,1].forEach(q=>{P.poly(sq(q*H*1.1,0,H*.18),{f:1,a:1});if(d>1)P.line(q*H*1.45,-H*.3,q*H*1.45,H*.3,1.2);if(d>2)P.poly(sq(q*H*1.9,0,H*.12),{f:1})})},
+ scrollpair(P,H,v,d){[-1,1].forEach(q=>{const a=q>0?0:PI;P.scroll(q*H*.2,0,a,H*(v%3===1?2.1:2.7),q*5.2,H*.52);if(d>1)P.scroll(q*H*.2,0,a,H*1.5,-q*4.8,H*.32,{a:1});if(d>2)P.dot(q*H*2.9,0,H*.07)});P.diamond(0,0,H*.22,H*.36,{f:1})},
+ acanthusfan(P,H,v,d){for(let i=-2;i<=2;i++)P.petal(0,H*.45,-PI/2+i*.42,H*(1.15-.14*Math.abs(i)),H*(.32-.04*Math.abs(i)),{f:v%3===1?0:1,a:Math.abs(i)%2});
+   [-1,1].forEach(q=>{P.scroll(q*H*.3,H*.3,q>0?.12:PI-.12,H*2,q*4.8,H*.36);if(d>1)P.petal(q*H*.5,H*.35,q>0?.5:PI-.5,H*.7,H*.14,{f:1,a:1})});P.dot(0,H*.5,H*.15)},
+ budtrio(P,H,v,d){[-1,0,1].forEach(i=>{const x=i*H*.85;P.petal(x,H*.1,-PI/2+i*.38,H*(i?.9:1.25),H*.3,{f:i?0:1,a:i?0:1});P.petal(x,-H*.1,PI/2-i*.38,H*(i?.9:1.25),H*.3,{f:i?0:1,a:i?0:1});P.dot(x,0,H*.1)});
+   [-1,1].forEach(q=>{P.line(q*H*1.5,0,q*H*2.2,0,1.3);if(d>1)P.dot(q*H*2.45,0,H*.09)})}
+});
+/* ---------- line bodies and end caps (right hand side, mirrored for the left) ---------- */
+const LINES={
+ single(P,a,b,g){P.line(a,0,b,0,1.2)},
+ double(P,a,b,g){P.line(a,-g/2,b,-g/2,1);P.line(a,g/2,b,g/2,1)},
+ thickthin(P,a,b,g){P.line(a,-g*.4,b,-g*.4,2.2);P.line(a+g,g*.7,b-g,g*.7,.6)},
+ triple(P,a,b,g){P.line(a,0,b,0,1.6);P.line(a+g*2,-g,b-g*2,-g,.6,1);P.line(a+g*2,g,b-g*2,g,.6,1)},
+ taper(P,a,b,g){P.lens(a,b,0,g*.75)},
+ beaded(P,a,b,g){P.line(a,-g*.5,b,-g*.5,.8);const n=Math.max(2,Math.floor((b-a)/(g*2)));for(let i=0;i<=n;i++)P.dot(a+(b-a)*i/n,g*.55,g*.2)},
+ inset(P,a,b,g){P.line(a,0,b,0,1.1);P.line(a+(b-a)*.12,g,a+(b-a)*.72,g,.6,1);P.diamond(a+(b-a)*.76,g,g*.45,g*.45,{f:1,a:1})}
+};
+const ENDS={ /* draw in x<=0, return length used */
+ none(P){return 0},
+ arrow(P,H){P.add([['M',0,0],['L',-H*.75,-H*.26],['L',-H*.54,0],['L',-H*.75,H*.26],['Z']],1);return H*.56},
+ diamond(P,H){P.diamond(-H*.3,0,H*.3,H*.22,{f:1});P.dot(-H*.76,0,H*.08);return H*.9},
+ dots(P,H){P.dot(-H*.12,0,H*.12);P.dot(-H*.42,0,H*.08);P.dot(-H*.64,0,H*.05);return H*.75},
+ ring(P,H){P.circle(-H*.22,0,H*.22);P.dot(-H*.22,0,H*.08);return H*.44},
+ fan(P,H){for(let i=-2;i<=2;i++)P.petal(-H*.75,0,i*.46,H*.75,H*.12,{f:i%2?0:1});P.dot(-H*.84,0,H*.11);return H*.94},
+ curl(P,H){P.scroll(-H*1.1,0,0,H*2.1,-5.1,H*.17,{a:1});P.scroll(-H*1.1,0,0,H*1.5,5,H*.13);return H*1.1},
+ leaf(P,H){P.petal(-H,0,0,H,H*.24,{f:1});P.petal(-H*.95,0,-.8,H*.45,H*.11,{f:1,a:1});P.petal(-H*.95,0,.8,H*.45,H*.11,{f:1,a:1});return H},
+ bud(P,H){P.petal(-H*.9,0,0,H*.9,H*.34);P.petal(-H*.9,0,0,H*.5,H*.14,{f:1,a:1});P.dot(-H*1.06,0,H*.1);return H*1.14},
+ bars(P,H){[0,1,2].forEach(i=>P.line(-H*.2*i,-H*(.34-.09*i),-H*.2*i,H*(.34-.09*i),1.2));return H*.4},
+ lozenge(P,H){P.diamond(-H*.42,0,H*.42,H*.3);P.diamond(-H*.42,0,H*.2,H*.14,{f:1,a:1});return H*.84}
+};
+
+const STYLES={
+ mixed:{label:'সব স্টাইল মিশ্র',c:Object.keys(CENTERS),e:Object.keys(ENDS).filter(e=>e!=='none'),l:Object.keys(LINES),k:null},
+ deco:{label:'আর্ট ডেকো',c:['fan','sunburst','arches','chevrons','diamonds','sparkle'],e:['diamond','fan','bars','arrow','lozenge'],l:['double','triple','thickthin','inset'],k:['square','fan','stepped','arcs','sunray','bracket','chain','notch']},
+ classic:{label:'ক্লাসিক স্ক্রল',c:['volutes','heart','fleur','rosette','laurel'],e:['curl','dots','diamond','ring','leaf'],l:['taper','single','double','thickthin'],k:['scroll','flourish','heart','lily','rosette','notch','square']},
+ botanical:{label:'বোটানিক্যাল',c:['laurel','lotus','rosette','quatrefoil','fleur'],e:['leaf','bud','curl','dots','fan'],l:['single','taper','beaded','inset'],k:['vine','lily','rosette','flourish','scroll','heart','arcs']},
+ geometric:{label:'জিওমেট্রিক',c:['diamonds','rings','chevrons','sparkle','quatrefoil','sunburst'],e:['diamond','ring','bars','dots','lozenge','arrow'],l:['single','double','beaded','triple','inset'],k:['square','stepped','chain','notch','arcs','bracket','sunray']}
+};
+
+
+Object.assign(STYLES,{
+ fret:{label:'জ্যামিতিক ফ্রেট',c:['greekkey','squareknot','stepdiamond','triplebar','diamonds'],e:['bars','diamond','lozenge','arrow'],l:['single','double','triple','thickthin'],k:['fretkey','fretstripe','fretcluster','fretspiral','fretpin','fretbracket','fretcross','fretstep']},
+ scrollwork:{label:'অলংকৃত স্ক্রল ও পাতা',c:['scrollpair','acanthusfan','budtrio','volutes','fleur'],e:['curl','leaf','bud','dots'],l:['taper','single','double','inset'],k:['acanthus','leaffan','doublescroll','budscroll','tendril','flowerscroll']}
+});
+function withIt(it,o){return{...o,detail:it.detail||o.detail,orn:o.orn*(it.ko||1),gap:o.gap*(it.kg||1)}}
+function buildDivider(it,o){o=withIt(it,o);
+  const H=36*o.orn, g=o.gap, C=Pen();
+  CENTERS[it.center](C,H,it.v,o.detail);
+  const bb=bbox(C.out), hw=Math.max(bb.x1,-bb.x0), R=Pen();
+  const used=ENDS[it.end](R,H*.8);
+  const E=Pen();E.push(move(R.out,500,0));
+  const a=hw+H*.3, b=500-used-(used?3:0);
+  if(b-a>20)LINES[it.line](E,a,b,g);
+  return [...C.out,...E.out,...flipX(E.out)];
+}
+
+/* ---------- corners: origin at the outer corner, arms run +x and +y. rails = [offset, start, weight] ---------- */
+function sym(P,fn){const q=Pen();fn(q);P.push(q.out);P.push(swapXY(q.out))}
+const CORNERS={
+ square(P,g,v,d){const r=g*4;P.poly([[0,0],[r,0],[r,r],[0,r]]);P.diamond(r/2,r/2,r*.36,r*.36,{f:v%2?0:1,a:1});if(v%2)P.dot(r/2,r/2,r*.13);
+   sym(P,q=>{if(d>1){q.dot(r+g*1.6,g*3,g*.45);q.diamond(r+g*4,g*3,g*.9,g*.45,{f:1})}});return[[g*.0,r,1.3],[g*1.5,r,.6]]},
+ fan(P,g,v,d){const c=g*2,R=g*(d>1?11:9),n=v%2?5:7;
+   for(let i=0;i<n;i++){const t=PI/2*(i+.5)/n;if(v%2)P.petal(c,c,t,R,g*1.5,{f:i%2?0:1,a:i%2});else P.petal(c+g*2.6*Math.cos(t),c+g*2.6*Math.sin(t),t,R*.72,g*.85)}
+   P.add([['M',c,c],['L',c+g*2.3,c],['C',c+g*2.3,c+g*1.3,c+g*1.3,c+g*2.3,c,c+g*2.3],['Z']],1,1,1);
+   if(d>2)for(let i=0;i<=n;i++){const t=PI/2*i/n;P.dot(c+R*.94*Math.cos(t),c+R*.94*Math.sin(t),g*.3)}
+   return[[0,0,1.3],[c,c,.8]]},
+ scroll(P,g,v,d){const s=g*2.6;
+   sym(P,q=>{q.scroll(s,s,.02,g*(v%2?17:21),5.4,g*1.25);if(d>1)q.scroll(s+g*5,s,.0,g*8,4.8,g*.8,{a:1});if(d>2)q.dot(s+g*18.5,g*2.8,g*.42)});
+   P.petal(s,s,PI/4,g*(v%2?8:10),g*1.6,{f:1,a:1});P.diamond(g*1.2,g*1.2,g*.8,g*.8,{f:1});return[[0,0,1.3]]},
+ flourish(P,g,v,d){const s=g*5;
+   sym(P,q=>{q.scroll(s,s,PI*1.25-1.15,g*(v%2?11:13),5.2,g*1.2);q.scroll(s,s,.1,g*15,4.6,g*1);if(d>1)q.petal(s+g*2,g*4.6,.25,g*6,g*.9,{f:1,a:1});if(d>2)q.dot(s+g*14,g*2.6,g*.4)});
+   P.petal(s,s,PI/4,g*7,g*1.5,{f:v%2?0:1});return[[0,0,1.2],[g*1.5,g*15,.6]]},
+ heart(P,g,v,d){const s=g*9;
+   sym(P,q=>{q.scroll(s,s,PI*1.25+.62,g*18,-4.1,g*1.3);if(d>1)q.scroll(s,s,PI*1.25+1.35,g*10,3.8,g*.85,{a:1})});
+   P.petal(s,s,PI/4,g*6,g*1.4,{f:1,a:1});P.dot(s+g*5.3,s+g*5.3,g*.55);if(d>2)P.dot(s+g*6.8,s+g*6.8,g*.35);return[[0,0,1.2],[g*1.5,g*10,.7]]},
+ lily(P,g,v,d){const c=g*5,t=PI/4;
+   P.petal(c,c,t,g*11,g*2.3,{f:v%2?0:1});if(v%2)P.petal(c,c,t,g*6,g*.9,{f:1,a:1});
+   sym(P,q=>{q.scroll(c,c,.12,g*14,4.7,g*1.3);if(d>1)q.petal(c+g*1.5,g*3.2,-.02,g*7,g*.85,{f:1,a:1});if(d>2)q.dot(c+g*10,g*2.8,g*.4)});
+   P.petal(c,c,t+PI,g*4,g*1.1,{f:1});P.circle(c,c,g*1.1,{f:1,a:1});return[[0,0,1.2]]},
+ vine(P,g,v,d){const c=g*5,n=2+d;
+   sym(P,q=>{q.add([['M',c,c],['C',c+g*4,g*1.2,c+g*9,g*6,c+g*16,g*2.8]],0,.8);
+     for(let i=0;i<n;i++){const t=(i+.6)/(n+.3),u=1-t,x=u*u*u*c+3*u*u*t*(c+g*4)+3*u*t*t*(c+g*9)+t*t*t*(c+g*16),y=u*u*u*c+3*u*u*t*g*1.2+3*u*t*t*g*6+t*t*t*g*2.8,k=1-t*.4;
+       q.petal(x,y,i%2?.85:-.55,g*4.6*k,g*1.15*k,{f:v%2?0:1,a:i%2})}
+     q.petal(c+g*16,g*2.8,-.45,g*3,g*.7,{f:1})});
+   for(let i=0;i<6;i++){const t=PI/3*i;P.circle(c+Math.cos(t)*g*1.7,c+Math.sin(t)*g*1.7,g*1.05,{w:.8})}P.dot(c,c,g*.8);
+   P.petal(c+g*1.8,c+g*1.8,PI/4,g*6,g*1.3,{f:1});return[[0,0,1.2]]},
+ rosette(P,g,v,d){const c=g*5,n=v%2?12:8;for(let i=0;i<n;i++){const t=2*PI*i/n+PI/4;P.petal(c+Math.cos(t)*g*1.3,c+Math.sin(t)*g*1.3,t,g*3.7,g*(n>9?.65:1.15),{f:v%2&&i%2?1:0})}
+   P.circle(c,c,g*1.3);P.dot(c,c,g*.6);
+   sym(P,q=>{q.petal(c+g*6,g*2.6,0,g*5,g*.9,{f:1,a:1});if(d>1)q.scroll(c+g*4,g*5,.3,g*9,4.6,g*.75);if(d>2)q.dot(c+g*13,g*2.6,g*.4)});
+   return[[0,0,1.2]]},
+ stepped(P,g,v,d){const n=g*5,rails=[];P.diamond(n/2,n/2,g*1.7,g*1.7,{f:v%2?0:1,a:1});if(v%2)P.dot(n/2,n/2,g*.6);
+   [0,g*1.6,...(d>2?[g*3.2]:[])].forEach((o,i)=>{const e=n*2.4;P.poly([[e,o],[n+o,o],[n+o,n+o],[o,n+o],[o,e]],{close:false,w:i?.6:1.3});rails.push([o,e,i?.6:1.3])});
+   if(d>1)P.diamond(n+g*5,n+g*5,g*.9,g*.9,{f:1});return rails},
+ arcs(P,g,v,d){const R=g*11;[1,.78,.56].slice(0,d+1).forEach((k,i)=>P.arc(0,0,R*k,0,PI/2,i?.7:1.3));
+   if(v%2)for(let i=1;i<8;i++){const t=PI/16*i;P.line(Math.cos(t)*R*.2,Math.sin(t)*R*.2,Math.cos(t)*R*.46,Math.sin(t)*R*.46,.7)}else P.add([['M',0,0],['L',R*.32,0],['C',R*.32,R*.18,R*.18,R*.32,0,R*.32],['Z']],1,1,1);
+   sym(P,q=>q.dot(R+g*1.8,g*.8*2,g*.45));P.dot(R*.82,R*.82,g*.7);return[[0,0,1.3],[g*3.2,R+g*3.6,.6]]},
+ sunray(P,g,v,d){const c=g*2,n=v%2?9:7;for(let i=0;i<n;i++){const t=PI/2*i/(n-1),L=g*(i%2?8:12);P.line(c+Math.cos(t)*g*3.8,c+Math.sin(t)*g*3.8,c+Math.cos(t)*L,c+Math.sin(t)*L,i%2?.7:1.2);if(d>1&&!(i%2))P.dot(c+Math.cos(t)*(L+g),c+Math.sin(t)*(L+g),g*.38)}
+   P.arc(c,c,g*2.8,0,PI/2);P.dot(c+g*.8,c+g*.8,g*.8);return[[0,0,1.3],[c,c,.8]]},
+ bracket(P,g,v,d){const L=g*16;P.poly([[L,g*1.8],[g*1.8,g*1.8],[g*1.8,L]],{close:false,w:2.4});
+   sym(P,q=>{q.diamond(L+g*1.4,g*1.8,g,g*.7,{f:1,a:1});if(d>2)q.dot(L+g*3.4,g*1.8,g*.35)});
+   if(d>1)P.poly([[L*.7,g*3.8],[g*3.8,g*3.8],[g*3.8,L*.7]],{close:false,w:.6});
+   if(v%2){P.circle(g*7,g*7,g*1.5);P.dot(g*7,g*7,g*.6)}else P.diamond(g*7,g*7,g*1.5,g*1.5,{f:1,a:1});return[[0,0,.8]]},
+ chain(P,g,v,d){P.diamond(g*2.4,g*2.4,g*2.4,g*2.4);P.diamond(g*2.4,g*2.4,g*1.2,g*1.2,{f:1,a:1});
+   sym(P,q=>{let x=g*6.4;[1.5,1.15,.85,.6].slice(0,d+1).forEach(k=>{if(v%2)q.circle(x,g*2.4,g*k,{f:k<1?1:0});else q.diamond(x,g*2.4,g*k*1.15,g*k,{f:1,a:k<1?1:0});x+=g*(k*2+.9)})});
+   return[[0,0,1.3],[g*4.8,g*17,.6]]},
+ notch(P,g,v,d){const r=g*7,rails=[];[0,g*1.7].forEach((o,i)=>{const R=r+o,s=Math.asin(o/R),e=g*16;
+     P.arc(0,0,R,s,PI/2-s,i?.7:1.3);const x=R*Math.cos(s);P.line(x,o,e,o,i?.7:1.3);P.line(o,x,o,e,i?.7:1.3);rails.push([o,e,i?.7:1.3])});
+   const c=g*2.3;if(v%2){P.star(c,c,g*2.3,g*2.3,{a:1})}else{P.petal(g*.8,g*.8,PI/4,g*5.4,g*1.3,{f:1,a:1});sym(P,q=>q.petal(g*.8,g*.8,.12,g*4,g*.65,{f:1}))}
+   if(d>1)P.dot(g*7.6,g*7.6,g*.65);if(d>2)sym(P,q=>q.dot(g*10,g*3.6,g*.4));return rails}
+};
+const CORNER_END={square:'diamond',fan:'fan',scroll:'curl',flourish:'dots',heart:'ring',lily:'leaf',vine:'bud',rosette:'dots',stepped:'lozenge',arcs:'ring',sunray:'arrow',bracket:'none',chain:'dots',notch:'diamond'};
+
+/* ---- new corner families: geometric fret + ornamental scroll ---- */
+Object.assign(CORNERS,{
+ fretkey(P,g,v,d){sym(P,q=>{q.line(0,0,g*13,0,2.6);q.line(g*4.4,g*1.8,g*9.4,g*1.8,1)});P.poly(sq(g*4,g*4,g*1.8),{w:1.3});P.poly(sq(g*4,g*4,g*.7),{f:1,a:1});if(d>1)P.poly(sq(g*4,g*4,g*3),{w:.6});return[[0,g*13,2.6],[g*1.8,g*9.4,1]]},
+ fretstripe(P,g,v,d){sym(P,q=>[0,1.5,3].forEach((o,i)=>q.line(o*g,o*g,g*(15-i*4),o*g,[2.4,1.3,.8][i])));return[[0,g*15,2.4],[g*1.5,g*11,1.3],[g*3,g*7,.8]]},
+ fretcluster(P,g,v,d){for(let i=0;i<2;i++)for(let j=0;j<2;j++)P.poly(sq(g*(3+i*3.1),g*(3+j*3.1),g*1.2),{w:1.1,a:(i+j)%2});sym(P,q=>{q.line(0,0,g*13,0,2.4);q.line(g*8.6,g*1.6,g*13,g*1.6,1)});return[[0,g*13,2.4],[g*1.6,g*13,.9]]},
+ fretspiral(P,g,v,d){const o=g*2.6,q=g*6;sym(P,r=>r.line(0,0,g*12,0,2));P.poly([[o,o],[o+q,o],[o+q,o+q],[o+q*.45,o+q],[o+q*.45,o+q*.5],[o+q*.8,o+q*.5]],{close:false,w:1.4});if(d>1)P.poly(sq(g*.9,g*.9,g*.4),{f:1,a:1});return[[0,g*12,2]]},
+ fretpin(P,g,v,d){for(let i=0;i<3;i++)P.poly(sq(g*(2+i*2.3),g*(2+i*2.3),g*.65),{f:1,a:i%2});sym(P,q=>{q.line(0,0,g*15,0,2.2);q.line(g*9,g*1.7,g*15,g*1.7,1)});return[[0,g*15,2.2],[g*1.7,g*15,.9]]},
+ fretbracket(P,g,v,d){sym(P,q=>q.line(0,0,g*14,0,3));P.poly([[g*12,g*2.8],[g*2.8,g*2.8],[g*2.8,g*12]],{close:false,w:1});P.poly(sq(g*6.2,g*6.2,g*.9),{f:1,a:1});if(d>1)P.poly(sq(g*6.2,g*6.2,g*1.8),{w:.7});return[[0,g*14,3]]},
+ fretcross(P,g,v,d){sym(P,q=>{q.line(0,0,g*15,0,2.2);q.line(g*5.4,g*1.8,g*12,g*1.8,1)});P.line(g*2.4,g*4,g*5.6,g*4,1.6);P.line(g*4,g*2.4,g*4,g*5.6,1.6);if(d>1)P.poly(sq(g*4,g*4,g*2.4),{w:.7});return[[0,g*15,2.2],[g*1.8,g*12,.9]]},
+ fretstep(P,g,v,d){P.poly([[0,g*12],[0,g*3.5],[g*3.5,g*3.5],[g*3.5,0],[g*12,0]],{close:false,w:2.2});P.poly(sq(g*6.4,g*6.4,g*.9),{f:1,a:1});if(d>1)P.poly([[g*9,g*2],[g*5.6,g*2],[g*5.6,g*5.6],[g*2,g*5.6],[g*2,g*9]],{close:false,w:.7});return[[0,g*12,2.2]]},
+ acanthus(P,g,v,d){const s=g*2.6;sym(P,q=>{q.scroll(g*4,g*1.4,0,g*22,5.8,g*1.6);if(d>1)q.petal(g*6,g*5,.2,g*6,g*1,{f:1,a:1})});for(let i=-1;i<=1;i++)P.petal(s,s,PI/4+i*.5,g*(i?7:10),g*(i?1.4:2),{f:1,a:i!==0});P.dot(g*1.4,g*1.4,g*.8);return[[0,0,1.3]]},
+ leaffan(P,g,v,d){const s=g*2.4;for(let i=-2;i<=2;i++)P.petal(s,s,PI/4+i*.4,g*(12-Math.abs(i)*1.6),g*(2.1-.25*Math.abs(i)),{f:v%2?0:1,a:Math.abs(i)%2});sym(P,q=>{q.scroll(s,s,.05,g*13,4.6,g*1);if(d>2)q.dot(g*12,g*2.4,g*.4)});P.dot(g*1.5,g*1.5,g*.9);return[[0,0,1.3]]},
+ doublescroll(P,g,v,d){const s=g*2.6;sym(P,q=>{q.scroll(s,s,.02,g*22,5.6,g*1.5);q.scroll(s+g*3.4,s,.02,g*12,-4.6,g*.9,{a:1})});P.petal(s,s,PI/4,g*8,g*1.6,{f:1,a:1});P.dot(g*1.4,g*1.4,g*.8);return[[0,0,1.3]]},
+ budscroll(P,g,v,d){const s=g*2.6;sym(P,q=>{q.scroll(s,s,.35,g*18,4.2,g*1.3);q.petal(s+g*7,g*2.4,.1,g*6,g*1,{f:1,a:1})});for(let i=-1;i<=1;i++)P.petal(s,s,PI/4+i*.45,g*(i?6:9),g*(i?1.1:1.7),{f:i===0});P.dot(g*1.4,g*1.4,g*.8);return[[0,0,1.2]]},
+ tendril(P,g,v,d){const s=g*3;sym(P,q=>{q.scroll(s,s,.02,g*26,6,g*.95);q.scroll(s,s,.7,g*10,4.2,g*.7,{a:1});if(d>1)q.petal(g*12,g*2.2,.15,g*5,g*.8,{f:1})});P.petal(s,s,PI/4,g*6,g*1.2,{f:1});P.dot(g*1.4,g*1.4,g*.9);return[[0,0,1.2]]},
+ flowerscroll(P,g,v,d){const c=g*5.4,n=v%2?8:6;for(let i=0;i<n;i++){const t=2*PI*i/n+PI/4;P.petal(c+Math.cos(t)*g*1.2,c+Math.sin(t)*g*1.2,t,g*4.4,g*1.5,{f:i%2?1:0})}P.circle(c,c,g*1.2);P.dot(c,c,g*.6);sym(P,q=>{q.scroll(c+g*5,g*3,.1,g*15,4.8,g*1.1);if(d>1)q.petal(c+g*4,g*1.8,0,g*5,g*.8,{f:1,a:1})});return[[0,0,1.2]]}
+});
+Object.assign(CORNER_END,{fretkey:'bars',fretstripe:'diamond',fretcluster:'lozenge',fretspiral:'bars',fretpin:'arrow',fretbracket:'diamond',fretcross:'lozenge',fretstep:'bars',acanthus:'curl',leaffan:'leaf',doublescroll:'curl',budscroll:'bud',tendril:'dots',flowerscroll:'leaf'});
+
+function cornerParts(it,o){const P=Pen(),g=o.gap*o.orn*.95,rails=CORNERS[it.corner](P,g,it.v,o.detail);return{P,g,rails}}
+function buildCorner(it,o){o=withIt(it,o);
+  const {P,g,rails}=cornerParts(it,o),S=Math.max(270,bbox(P.out).w+55);
+  rails.forEach(([off,from,w],i)=>{const q=Pen();let e=S-(i?g*5:0);
+    if(!i&&it.end!=='none'){const E=Pen(),used=ENDS[it.end](E,g*4.2);q.push(move(E.out,S,off));e=S-used-2}
+    if(e>from+4)q.line(from,off,e,off,w);P.push(q.out);P.push(swapXY(q.out))});
+  return P.out;
+}
+function buildFrame(it,o){o=withIt(it,o);
+  const ratio={portrait:[640,880],square:[780,780],landscape:[960,680]}[o.ratio],[W,H]=ratio;
+  const {P,rails}=cornerParts(it,o), bb=bbox(P.out), k=Math.min(1,(Math.min(W,H)*.43)/Math.max(bb.x1,bb.y1));
+  const corner=move(P.out,0,0,k), F=Pen();
+  [[1,1],[-1,1],[1,-1],[-1,-1]].forEach(([sx,sy])=>F.push(mapShapes(corner,(x,y)=>[sx>0?x:W-x,sy>0?y:H-y])));
+  let mid=0,M=null;
+  if(o.mid){M=Pen();CENTERS[it.center](M,28*o.orn,it.v,Math.min(2,o.detail));const m=bbox(M.out);mid=Math.max(m.x1,-m.x0)+10;
+    const free=W/2-Math.max(bb.x1*k,120)-10; if(mid>free){const s=Math.max(.45,free/mid);M.out.splice(0,M.out.length,...move(M.out,0,0,s));mid*=s}
+    const off=(rails[0]?rails[0][0]*k:0);
+    F.push(move(M.out,W/2,off));F.push(mapShapes(M.out,(x,y)=>[W/2+x,H-off-y]))}
+  rails.forEach(([off,from,w])=>{const a=from*k,y=off*k;
+    [y,H-y].forEach(yy=>{ if(mid){if(W/2-mid>a){F.line(a,yy,W/2-mid,yy,w);F.line(W/2+mid,yy,W-a,yy,w)}}else F.line(a,yy,W-a,yy,w)});
+    [y,W-y].forEach(xx=>F.line(xx,a,xx,H-a,w))});
+  return F.out;
+}
+
+/* ---------- set generation ---------- */
+function shuffled(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeSet(type,style,seed,count){
+  const r=rng(seed*31+{divider:1,corner:2,frame:3}[type]),S=STYLES[style];
+  const c=shuffled(S.c,r),e=shuffled(S.e,r),l=shuffled(S.l,r),k=shuffled(S.k||Object.keys(CORNERS),r),used=new Set(),pick=a=>a[Math.floor(r()*a.length)];
+  return Array.from({length:count},(_,i)=>{
+    const corner=k[i%k.length],center=c[i%c.length],b=type==='divider'?center:corner;
+    let v=Math.floor(r()*3);if(used.has(b+v))v=[0,1,2].find(x=>!used.has(b+x))??v;used.add(b+v);
+    return{center,v,line:pick(l),end:type==='divider'?pick(e):(i<k.length?CORNER_END[corner]:pick(e)),corner}
+  });
+}
+
+/* ---------- sheet layout ---------- */
+const SHEETS={wide:[4800,4000],square:[4800,4800],small:[4000,4000],landscape:[4800,3200]};
+function layoutSheet(type,items,o){
+  const [W,H]=SHEETS[o.sheet], n=items.length;
+  const cols= type==='divider'?2 : n<=12?4:5, rows=Math.ceil(n/cols);
+  const M=W*.055, gx=W*.05, gy=H*(type==='divider'?.018:.035);
+  const cw=(W-2*M-gx*(cols-1))/cols, ch=(H-2*M-gy*(rows-1))/rows;
+  const build={divider:buildDivider,corner:buildCorner,frame:buildFrame}[type];
+  const raw=items.map(it=>build(it,o)), boxes=raw.map(bbox);
+  const k=Math.min(...boxes.map(b=>Math.min(cw/b.w,ch/b.h)));
+  const rem=n%cols;
+  return{W,H,k,cells:raw.map((shapes,i)=>{
+    const row=Math.floor(i/cols),col=i%cols,shift=(rem&&row===rows-1)?(cols-rem)*(cw+gx)/2:0;
+    const x=M+col*(cw+gx)+shift,y=M+row*(ch+gy),b=boxes[i];
+    return{x,y,w:cw,h:ch,shapes:move(shapes,x+cw/2-(b.x0+b.w/2)*k,y+ch/2-(b.y0+b.h/2)*k,k)}
+  })};
+}
+function singleDoc(type,item,o){
+  const build={divider:buildDivider,corner:buildCorner,frame:buildFrame}[type],s=build(item,o),b=bbox(s);
+  const pad=Math.max(b.w,b.h)*.05, k=Math.sqrt(16.2e6/((b.w+2*pad)*(b.h+2*pad)));
+  const W=Math.round((b.w+2*pad)*k),H=Math.round((b.h+2*pad)*k);
+  return{W,H,k,cells:[{shapes:move(s,(pad-b.x0)*k,(pad-b.y0)*k,k)}]};
+}
+
+/* ---------- writers ---------- */
+const num=n=>+n.toFixed(2);
+const dStr=p=>p.map(c=>c[0]+c.slice(1).map(num).join(' ')).join('');
+function svgBody(doc,o,type){
+  return doc.cells.map((cell,i)=>{
+    const id=type+'-'+String(i+1).padStart(2,'0');
+    return `<g id="${id}">`+cell.shapes.map(s=>{const col=s.a&&o.two?o.accent:o.color;
+      return s.f?`<path d="${dStr(s.p)}" fill="${col}"/>`:`<path d="${dStr(s.p)}" fill="none" stroke="${col}" stroke-width="${num(s.w*o.weight*doc.k)}" stroke-linecap="round" stroke-linejoin="round"/>`}).join('')+'</g>'
+  }).join('\n');
+}
+function toSVG(doc,o,type){
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${doc.W}" height="${doc.H}" viewBox="0 0 ${doc.W} ${doc.H}">\n`+
+    (o.bg?`<rect id="background" width="${doc.W}" height="${doc.H}" fill="${o.bgColor}"/>\n`:'')+svgBody(doc,o,type)+'\n</svg>\n';
+}
+const rgb=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(4)).join(' ');
+function toEPS(doc,o){
+  const L=['%!PS-Adobe-3.0 EPSF-3.0',`%%BoundingBox: 0 0 ${doc.W} ${doc.H}`,`%%HiResBoundingBox: 0 0 ${doc.W} ${doc.H}`,'%%LanguageLevel: 2','%%Pages: 1','%%EndComments',
+    '%%BeginProlog','/m{moveto}bind def /l{lineto}bind def /c{curveto}bind def /h{closepath}bind def /f{fill}bind def /S{stroke}bind def /w{setlinewidth}bind def /rg{setrgbcolor}bind def','%%EndProlog','%%Page: 1 1','gsave',`0 ${doc.H} translate 1 -1 scale`,'1 setlinecap 1 setlinejoin'];
+  if(o.bg)L.push(`${rgb(o.bgColor)} rg newpath 0 0 m ${doc.W} 0 l ${doc.W} ${doc.H} l 0 ${doc.H} l h f`);
+  for(const cell of doc.cells){L.push('gsave');for(const s of cell.shapes){
+    const path=s.p.map(c=>c[0]==='Z'?'h':c.slice(1).map(num).join(' ')+' '+c[0].toLowerCase()).join(' ');
+    L.push(`${rgb(s.a&&o.two?o.accent:o.color)} rg newpath ${path} `+(s.f?'f':`${num(s.w*o.weight*doc.k)} w S`))}
+    L.push('grestore')}
+  L.push('grestore','showpage','%%EOF');
+  return L.join('\n')+'\n';
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function zip(files){
+  const enc=new TextEncoder(),parts=[],central=[];let off=0;
+  const hdr=(n)=>{const b=new Uint8Array(n);return[b,new DataView(b.buffer)]};
+  for(const f of files){
+    const name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data;
+    let c=0xFFFFFFFF;for(let i=0;i<data.length;i++)c=CRC[(c^data[i])&255]^(c>>>8);c=(c^0xFFFFFFFF)>>>0;
+    const [h,v]=hdr(30);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,0x21,true);v.setUint32(14,c,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,name.length,true);
+    const [e,w]=hdr(46);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(14,0x21,true);w.setUint32(16,c,true);w.setUint32(20,data.length,true);w.setUint32(24,data.length,true);w.setUint16(28,name.length,true);w.setUint32(42,off,true);
+    parts.push(h,name,data);central.push(e,name);off+=30+name.length+data.length;
+  }
+  const size=central.reduce((s,a)=>s+a.length,0),[z,v]=hdr(22);
+  v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,size,true);v.setUint32(16,off,true);
+  return new Blob([...parts,...central,z],{type:'application/zip'});
+}
+const R=document.getElementById('app2').shadowRoot,$=id=>R.getElementById(id);
+const NAMES={diamonds:'ডায়মন্ড',fan:'ডেকো পাখা',sunburst:'সূর্যরশ্মি',rosette:'রোজেট ফুল',lotus:'পদ্ম',volutes:'স্ক্রল',laurel:'লরেল পাতা',rings:'বৃত্ত',quatrefoil:'চার পাপড়ি',sparkle:'তারা',fleur:'ফ্লারিশ ফুল',heart:'হার্ট স্ক্রল',arches:'খিলান',chevrons:'শেভরন',
+ single:'এক লাইন',double:'জোড়া লাইন',thickthin:'মোটা-চিকন',triple:'তিন লাইন',taper:'সরু প্রান্ত',beaded:'পুঁতি',inset:'ছোট দাগ',
+ none:'কিছু না',arrow:'তীর',diamond:'ডায়মন্ড',dots:'বিন্দু',ring:'আংটি',curl:'কার্ল',leaf:'পাতা',bud:'কুঁড়ি',bars:'দণ্ড',lozenge:'জোড়া ডায়মন্ড',
+ square:'চৌকো গিঁট',scroll:'স্ক্রল',flourish:'ফ্লারিশ',lily:'লিলি',vine:'লতা',stepped:'ধাপ',arcs:'বৃত্তচাপ',sunray:'রশ্মি',bracket:'ব্র্যাকেট',chain:'চেইন',notch:'খাঁজ'};
+Object.assign(NAMES,{greekkey:'গ্রিক কী',squareknot:'স্কোয়ার নট',stepdiamond:'ধাপ ডায়মন্ড',triplebar:'তিন বার',scrollpair:'স্ক্রল জোড়া',acanthusfan:'অ্যাকান্থাস পাখা',budtrio:'কুঁড়ি তিনটি',fretkey:'ফ্রেট কী',fretstripe:'ফ্রেট স্ট্রাইপ',fretcluster:'ফ্রেট ক্লাস্টার',fretspiral:'ফ্রেট স্পাইরাল',fretpin:'ফ্রেট পিনহুইল',fretbracket:'ফ্রেট ব্র্যাকেট',fretcross:'ফ্রেট ক্রস',fretstep:'ফ্রেট ধাপ',acanthus:'অ্যাকান্থাস স্ক্রল',leaffan:'পাতার পাখা',doublescroll:'ডাবল স্ক্রল',budscroll:'কুঁড়ি স্ক্রল',tendril:'লতা',flowerscroll:'ফুল স্ক্রল'});
+const nm=(g,k)=>g==='end'&&k==='fan'?'পাখা':NAMES[k];
+const TYPE={divider:'ডিভাইডার',corner:'কর্নার',frame:'ফ্রেম'};
+const DEF={type:'divider',style:'mixed',count:12,seed:7,color:'#b8892b',two:false,accent:'#1f3a4d',weight:2.6,orn:1.15,gap:9,detail:2,ratio:'portrait',mid:true,sheet:'wide',bg:false,bgColor:'#ffffff'};
+let o={...DEF},items=[],sel=0,doc=null,edits={};
+try{Object.assign(o,JSON.parse(localStorage.getItem('border-studio-v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('border-studio-v1',JSON.stringify(o))}catch(e){}};
+const key=()=>[o.type,o.style,o.seed].join('|');
+function regen(){items=makeSet(o.type,o.style,o.seed,o.count);const e=edits[key()]||{};items=items.map((it,i)=>e[i]?{...it,...e[i]}:it);sel=Math.min(sel,items.length-1)}
+function preview(d,cells){
+  const bg=o.bg?o.bgColor:'#ffffff';
+  return `<svg viewBox="0 0 ${d.W} ${d.H}" xmlns="http://www.w3.org/2000/svg"><rect width="${d.W}" height="${d.H}" fill="${bg}"/>${svgBody(d,o,o.type)}`+
+   (cells?d.cells.map((c,i)=>`<rect class="cell${i===sel?' sel':''}" data-i="${i}" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="20" tabindex="0" role="button" aria-label="${TYPE[o.type]} ${i+1}"/>`).join(''):'')+'</svg>';
+}
+function render(){
+  doc=layoutSheet(o.type,items,o);
+  $('sheet').innerHTML=preview(doc,true);
+  $('meta').textContent=`${items.length}টি ${TYPE[o.type]} · ${doc.W} × ${doc.H} px (${(doc.W*doc.H/1e6).toFixed(1)} MP) · ডিজাইনে ক্লিক করে আলাদাভাবে বদলান`;
+  renderOne();
+}
+function renderOne(){
+  const it=items[sel];
+  $('thumb').innerHTML=preview(singleDoc(o.type,it,o),false);
+  $('edit-title').textContent=`বাছাই করা ডিজাইন: ${TYPE[o.type]} ${sel+1}`;
+  for(const k of ['corner','center','line','end'])$('e-'+k).value=it[k];
+  $('l-corner').hidden=o.type==='divider';
+  $('l-center').hidden=o.type==='corner'||(o.type==='frame'&&!o.mid);
+  $('l-line').hidden=o.type!=='divider';
+  $('l-end').hidden=o.type==='frame';
+  $('l-ratio').hidden=$('l-mid').hidden=o.type!=='frame';
+}
+function sync(){
+  for(const k of ['style','count','seed','color','accent','weight','orn','gap','detail','ratio','bgColor'])$(k).value=o[k];
+  $('sheetsize').value=o.sheet;for(const k of ['two','mid','bg'])$(k).checked=o[k];
+  $('o-count').textContent=o.count+'টি';$('o-weight').textContent=(+o.weight).toFixed(1);$('o-orn').textContent=Math.round(o.orn*100)+'%';$('o-gap').textContent=o.gap;$('o-detail').textContent=['কম','মাঝারি','বেশি'][o.detail-1];
+  R.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===o.type));
+}
+function update(full){if(full)regen();sync();render();save()}
+for(const[k,s]of Object.entries(STYLES))$('style').add(new Option(s.label,k));
+for(const[g,m]of [['corner',CORNERS],['center',CENTERS],['line',LINES],['end',ENDS]]){
+  for(const k of Object.keys(m))$('e-'+g).add(new Option(nm(g,k),k));
+  $('e-'+g).addEventListener('change',e=>patch({[g]:e.target.value}));
+}
+function patch(p){const e=edits[key()]||(edits[key()]={});e[sel]={...e[sel],...p};Object.assign(items[sel],p);render()}
+$('vary').onclick=()=>patch({v:(items[sel].v+1)%3});
+[['#b8892b','সোনালি'],['#111111','কালো'],['#8c6a46','ব্রোঞ্জ'],['#1f3a4d','নেভি'],['#7a1f2b','মেরুন'],['#24503c','সবুজ'],['#6b7280','সিলভার']].forEach(([c,n])=>{
+  const b=document.createElement('button');b.style.background=c;b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>{o.color=c;update()};$('swatches').append(b)});
+R.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{o.type=b.dataset.type;sel=0;update(true)});
+for(const k of ['style','count','seed']){$(k).addEventListener(k==='count'?'input':'change',e=>{o[k]=k==='style'?e.target.value:Math.max(1,Math.floor(+e.target.value)||1);update(true)})}
+for(const k of ['color','accent','weight','orn','gap','detail','bgColor'])$(k).addEventListener('input',e=>{o[k]=/color/i.test(k)||k==='accent'?e.target.value:+e.target.value;update()});
+$('ratio').onchange=e=>{o.ratio=e.target.value;update()};
+$('sheetsize').onchange=e=>{o.sheet=e.target.value;update()};
+for(const k of ['two','mid','bg'])$(k).onchange=e=>{o[k]=e.target.checked;update()};
+$('shuffle').onclick=()=>{o.seed=1+Math.floor(Math.random()*99999);sel=0;update(true)};
+const pick=el=>{if(el.dataset&&el.dataset.i!==undefined){sel=+el.dataset.i;R.querySelectorAll('.cell').forEach(c=>c.classList.toggle('sel',+c.dataset.i===sel));renderOne()}};
+$('sheet').addEventListener('click',e=>pick(e.target));
+$('sheet').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target)}});
+
+/* ---------- saving ---------- */
+const hosted=!!(window.claude&&window.claude.use);
+const dl=hosted?window.claude.use('downloads'):Promise.resolve(null);
+const say=t=>$('msg').textContent=t;
+async function give(filename,data){
+  const blob=data instanceof Blob?data:new Blob([data]);
+  if(!hosted){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say(filename+' ডাউনলোড হচ্ছে');return}
+  const api=await dl;
+  if(!api){say('এই ভিউ থেকে ডাউনলোড করা যাচ্ছে না। পেজটি claude.ai-তে লগইন করে খুলুন, অথবা HTML ফাইলটি ব্রাউজারে খুলুন।');return}
+  let name=filename,out=blob;
+  if(/\.eps$/.test(filename)){out=zip([{name:filename,data:new Uint8Array(await blob.arrayBuffer())}]);name=filename.replace(/\.eps$/,'-eps.zip')}
+  try{await api.save({filename:name,data:out});say(name+' সেভ হয়েছে'+(name!==filename?'। ZIP খুলে ভেতরের EPS ফাইল নিন।':''))}
+  catch(e){say(e.code==='declined'?'ডাউনলোড বাতিল করা হয়েছে।':'সেভ করা যায়নি ('+(e.code||'error')+')। একটু পরে আবার চেষ্টা করুন।')}
+}
+const base=()=>`${o.type}-set-${o.style}-${o.seed}`;
+const one=()=>`${o.type}-${o.style}-${o.seed}-${String(sel+1).padStart(2,'0')}`;
+$('set-svg').onclick=()=>give(base()+'.svg',toSVG(doc,o,o.type));
+$('set-eps').onclick=()=>give(base()+'.eps',toEPS(doc,o));
+$('one-svg').onclick=()=>give(one()+'.svg',toSVG(singleDoc(o.type,items[sel],o),o,o.type));
+$('one-eps').onclick=()=>give(one()+'.eps',toEPS(singleDoc(o.type,items[sel],o),o));
+$('set-zip').onclick=async()=>{const files=[{name:base()+'-sheet.svg',data:toSVG(doc,o,o.type)},{name:base()+'-sheet.eps',data:toEPS(doc,o)}];
+  items.forEach((it,i)=>{const d=singleDoc(o.type,it,o),n=`${o.type}-${String(i+1).padStart(2,'0')}`;files.push({name:'svg/'+n+'.svg',data:toSVG(d,o,o.type)},{name:'eps/'+n+'.eps',data:toEPS(d,o)})});
+  try{files.push({name:base()+'-sheet.jpg',data:new Uint8Array(await(await jpg(doc)).arrayBuffer())})}catch(e){}
+  give(base()+'.zip',zip(files))};
+const jpg=d=>new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=d.W;c.height=d.H;const x=c.getContext('2d');x.fillStyle=o.bg?o.bgColor:'#ffffff';x.fillRect(0,0,d.W,d.H);x.drawImage(img,0,0);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.95)};img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(toSVG(d,o,o.type))});
+$('set-png').onclick=()=>{const img=new Image(),d=doc,n=base()+'.png';
+  img.onload=()=>{const c=document.createElement('canvas');c.width=d.W;c.height=d.H;const x=c.getContext('2d');x.fillStyle=o.bg?o.bgColor:'#ffffff';x.fillRect(0,0,d.W,d.H);x.drawImage(img,0,0);c.toBlob(b=>b?give(n,b):say('PNG বানানো যায়নি।'),'image/png')};
+  img.onerror=()=>say('PNG বানানো যায়নি।');
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(toSVG(d,o,o.type));say('PNG তৈরি হচ্ছে…')};
+
+/* ---------- library: 500 different designs per type ---------- */
+const LIBN=500,PAGE=40,usedKeys={divider:new Set(),corner:new Set(),frame:new Set()},LIB={};
+R.append(Object.assign(document.createElement('style'),{textContent:'#lib-grid{display:grid;gap:8px;margin:10px 0}#lib-grid button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px;display:grid;place-items:center;position:relative;min-height:90px}#lib-grid button[aria-pressed=true]{outline:3px solid var(--accent)}#lib-grid svg{width:100%;height:auto;max-height:150px}#lib-grid i{position:absolute;left:6px;top:3px;font:11px/1 sans-serif;color:#667;font-style:normal}#lib-pick{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;place-items:center;margin-bottom:10px}#lib-pick svg{width:100%;height:auto;max-height:340px}.lnav{display:flex;align-items:center;gap:8px;justify-content:center}.lnav span{min-width:7ch;text-align:center}'}));
+R.querySelector('.stage').insertAdjacentHTML('beforeend','<section id="lib"><h2>লাইব্রেরি: <span id="lib-type"></span> (৫০০টি আলাদা ডিজাইন)</h2><p style="margin:0 0 10px;font-size:13px">ওপরের ডিভাইডার, কর্নার বা ফ্রেম ট্যাব বদলালে লাইব্রেরিও বদলায়। একটি ডিজাইনে ক্লিক করুন, নিচে বড় করে দেখে ডাউনলোড করুন। রং, লাইন মোটা, ডিটেইল বামের প্যানেল থেকে বদলান।</p><div class="row"><button class="main" id="lib-new">নতুন ৫০০টি বানান</button><select id="lib-page" aria-label="পৃষ্ঠা"></select></div><div id="lib-grid"></div><div class="lnav"><button id="lib-prev">‹ আগের</button><span id="lib-info"></span><button id="lib-next">পরের ›</button></div><h2 id="lib-title" style="margin-top:14px">বাছাই করা ডিজাইন</h2><div id="lib-pick"></div><div class="row"><button class="main" id="lib-svg">SVG</button><button class="main" id="lib-eps">EPS</button><button id="lib-jpg">JPG প্রিভিউ</button></div></section>');
+function libGen(type){
+  const r=rng(1+Math.floor(Math.random()*4e9)),id=1+Math.floor(r()*99999),pick=a=>a[Math.floor(r()*a.length)];
+  const motifs=Object.keys(type==='divider'?CENTERS:CORNERS),ends=Object.keys(ENDS),endsNN=ends.filter(e=>e!=='none'),lines=Object.keys(LINES),cs=Object.keys(CENTERS);
+  const triples=[];motifs.forEach(m=>[0,1,2].forEach(v=>[1,2,3].forEach(d=>triples.push([m,v,d]))));
+  const used=usedKeys[type],local=new Set(),out=[];let guard=0,added=1;
+  while(out.length<LIBN&&guard++<400){
+    if(!added)used.clear();added=0;
+    for(const[m,v,d]of shuffled(triples,r)){if(out.length>=LIBN)break;
+      for(let t=0;t<8;t++){
+        const it={v,detail:d,ko:+(.85+r()*.4).toFixed(2),kg:+(.9+r()*.3).toFixed(2)};
+        if(type==='divider'){it.center=m;it.line=pick(lines);it.end=pick(endsNN)}
+        else if(type==='corner'){it.corner=m;it.center='diamonds';it.line='single';it.end=pick(ends)}
+        else{it.corner=m;it.center=pick(cs);it.line='single';it.end='none'}
+        const key=[type,m,v,d,type==='divider'?it.line+it.end:type==='corner'?it.end:it.center,Math.round((it.ko-.85)*5),Math.round((it.kg-.9)*6)].join('|');
+        if(local.has(key)||used.has(key))continue;local.add(key);used.add(key);out.push({...it,m});added=1;break}}}
+  const groups={};out.forEach(it=>(groups[it.m]||(groups[it.m]=[])).push(it));
+  const order=shuffled(Object.keys(groups),r),res=[];
+  while(res.length<out.length)for(const k of order)if(groups[k].length)res.push(groups[k].shift());
+  return{id,items:res,page:0,sel:0}
+}
+const BUILD={divider:buildDivider,corner:buildCorner,frame:buildFrame};
+function libThumb(it,big){const sh=BUILD[o.type](it,o),b=bbox(sh),pad=Math.max(b.w,b.h)*.06,d={cells:[{shapes:sh}],k:1};
+  return `<svg viewBox="${num(b.x0-pad)} ${num(b.y0-pad)} ${num(b.w+2*pad)} ${num(b.h+2*pad)}" xmlns="http://www.w3.org/2000/svg">`+(o.bg?`<rect x="${num(b.x0-pad)}" y="${num(b.y0-pad)}" width="${num(b.w+2*pad)}" height="${num(b.h+2*pad)}" fill="${o.bgColor}"/>`:'')+svgBody(d,o,o.type)+'</svg>'}
+function renderLib(){
+  const L=LIB[o.type]||(LIB[o.type]=libGen(o.type)),pages=Math.ceil(L.items.length/PAGE);
+  $('lib-type').textContent=TYPE[o.type];
+  $('lib-grid').style.gridTemplateColumns=`repeat(auto-fill,minmax(${o.type==='divider'?260:150}px,1fr))`;
+  if(!$('lib-page').options.length||$('lib-page').options.length!==pages){$('lib-page').replaceChildren(...Array.from({length:pages},(_,i)=>new Option(`পৃষ্ঠা ${i+1} (${i*PAGE+1}–${Math.min(L.items.length,(i+1)*PAGE)})`,i)))}
+  $('lib-page').value=L.page;
+  const from=L.page*PAGE;
+  $('lib-grid').replaceChildren(...L.items.slice(from,from+PAGE).map((it,j)=>{const i=from+j,b=document.createElement('button');b.innerHTML=`<i>${i+1}</i>`+libThumb(it);b.setAttribute('aria-pressed',i===L.sel);b.setAttribute('aria-label',`${TYPE[o.type]} ${i+1}`);b.onclick=()=>{L.sel=i;renderLib()};return b}));
+  $('lib-info').textContent=`${L.page+1} / ${pages}`;
+  $('lib-title').textContent=`বাছাই করা ডিজাইন: ${TYPE[o.type]} #${L.sel+1}`;
+  $('lib-pick').innerHTML=libThumb(L.items[L.sel],true);
+}
+let libT=0;const renderLibSoon=()=>{clearTimeout(libT);libT=setTimeout(renderLib,120)};
+const libName=()=>{const L=LIB[o.type];return `${o.type}-library-${L.id}-${String(L.sel+1).padStart(3,'0')}`};
+const libDoc=()=>{const L=LIB[o.type];return singleDoc(o.type,L.items[L.sel],o)};
+$('lib-new').onclick=()=>{LIB[o.type]=libGen(o.type);renderLib()};
+$('lib-page').onchange=e=>{LIB[o.type].page=+e.target.value;renderLib()};
+$('lib-prev').onclick=()=>{const L=LIB[o.type];if(L.page>0){L.page--;renderLib()}};
+$('lib-next').onclick=()=>{const L=LIB[o.type];if((L.page+1)*PAGE<L.items.length){L.page++;renderLib()}};
+$('lib-svg').onclick=()=>give(libName()+'.svg',toSVG(libDoc(),o,o.type));
+$('lib-eps').onclick=()=>give(libName()+'.eps',toEPS(libDoc(),o));
+$('lib-jpg').onclick=async()=>{try{give(libName()+'.jpg',await jpg(libDoc()))}catch(e){say('JPG বানানো যায়নি।')}};
+window.__lib={LIB,libGen,renderLib,BUILD,getO:()=>o,dStr};
+
+const _render=render;render=function(){_render();renderLibSoon()};
+update(true);
+
+})();
+
+
+(()=>{const R=h,$=id=>R.getElementById(id),X=[18,19],hist=[];
+ const st=document.createElement('style');st.textContent='.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}.xg button{background:#fff;padding:6px;aspect-ratio:1.4}.xg button[aria-pressed=true]{outline:3px solid var(--accent)}.xg svg{width:100%;height:100%}#xstage{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px;display:grid;place-items:center;margin-top:10px}#xstage svg{width:100%;height:auto;max-height:420px}';
+ R.append(st);
+ R.querySelector('.stage').insertAdjacentHTML('beforeend','<section><h2>সিমলেস বর্ডার, ডিভাইডার ও কর্নার অর্নামেন্ট সেট</h2><label>ক্যাটাগরি<select id="xcat"></select></label><label>রং<input type="color" id="xcol"></label><div class="row"><button class="main" id="xnew">নতুন বানান</button></div><div id="xstage"></div><div class="xg" id="xgal"></div><div class="row"><button class="main" id="x-svg">SVG</button><button class="main" id="x-eps">EPS + JPG</button><button id="x-png">PNG</button></div><p id="xmsg" role="status" style="min-height:1.5em;margin:8px 0 0;font-size:13px"></p></section>');
+ let cat=X[0],idx=0,seed=1+Math.floor(Math.random()*99999),uid=uid32();
+ X.forEach(c=>$('xcat').add(new Option(CATS[c][0],c)));
+ const S=()=>({pal:null,uid,vars:Object.fromEntries(VARS.map(v=>[v[0],0])),mono:false,ct:0,i:ALL.findIndex(x=>x.c==cat&&x.v==idx),seed,w:1,col:$('xcol').value,asp:'',custom:$('xcol').value!=CATS[cat][1]});
+ const draw=()=>{const s=S();$('xstage').innerHTML=svgView(build(s));
+  $('xgal').replaceChildren(...CATS[cat][2].map((e,v)=>{const b=document.createElement('button');b.innerHTML=svgView(build({...s,i:ALL.findIndex(x=>x.c==cat&&x.v==v)}));b.title=e[0];b.setAttribute('aria-label',e[0]);b.setAttribute('aria-pressed',v==idx);b.onclick=()=>{idx=v;draw()};return b}))};
+ const setCat=c=>{cat=c;idx=0;$('xcol').value=CATS[c][1];$('xcat').value=c;hist.length=0;draw()};
+ $('xcat').onchange=e=>setCat(+e.target.value);$('xcol').oninput=draw;
+ $('xnew').onclick=()=>{const n=CATS[cat][2].length;let pool=[...Array(n).keys()].filter(i=>i!=idx&&!hist.includes(i));if(!pool.length){hist.length=0;pool=[...Array(n).keys()].filter(i=>i!=idx)}
+  idx=pool[Math.floor(Math.random()*pool.length)];hist.push(idx);if(hist.length>n-2)hist.shift();seed=1+Math.floor(Math.random()*99999);uid=uid32();draw()};
+ const name=()=>frameName(S().i).replace(/ ফ্রেম$/,' বর্ডার')+' '+seed,say=t=>$('xmsg').textContent=t;
+ const go=async f=>{try{say('ফাইল তৈরি হচ্ছে…');const d=build(S()),n=name();
+  if(f=='svg')await save(n+'.svg',svgFile(d));
+  else if(f=='png')await save(n+'.png',await pngBlob(d));
+  else{const eps=new TextEncoder().encode(epsFile(d)),jpg=await jpgBlob(d);
+   if(await dlp)await save(n+'.zip',zip([[n+'.eps',eps],[n+'.jpg',await bytes(jpg)]]));
+   else{await save(n+'.eps',eps);await new Promise(r=>setTimeout(r,600));await save(n+'.jpg',jpg)}}
+  say(n+' সেভ হয়েছে')}catch(e){say(fail(e))}};
+ $('x-svg').onclick=()=>go('svg');$('x-eps').onclick=()=>go('eps');$('x-png').onclick=()=>go('png');
+ setCat(X[0]);
+})();
+</script>
 </body>
 </html>

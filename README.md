@@ -1,12 +1,17 @@
 # রবি গ্রাফিক্স ফ্রেম AI স্টুডিও
 
-স্টক ভেক্টর ডিজাইনারদের জন্য ব্রাউজারে চলা ফ্রেম মেকার। ১৯৪টি স্টাইল থেকে ফ্রেম বানিয়ে SVG, EPS বা PNG হিসেবে সেভ করা যায়।
+স্টক ভেক্টর ডিজাইনারদের জন্য ব্রাউজারে চলা ফ্রেম মেকার। ২২২টি স্টাইল থেকে ফ্রেম বানিয়ে SVG, EPS বা PNG হিসেবে সেভ করা যায়।
 
 **লাইভ ডেমো:** https://USERNAME.github.io/robi-frame-studio/
 
 ![টুলের স্ক্রিনশট](screenshot.png)
 
 ## যা যা করা যায়
+
+**দুটি স্টুডিও, একই পেজে (উপরের ট্যাব থেকে বদলান):**
+- **ফ্রেম স্টুডিও:** ২২২টি স্টাইলের ফ্রেম
+- **বর্ডার স্টুডিও:** ডিভাইডার, কর্নার ও ফ্রেমের সেট (১২–১৫টি), Adobe Stock-এর জন্য সেট শিট SVG/EPS
+- **লাইব্রেরি:** প্রতিটি ধরনে ৫০০টি করে আলাদা ডিজাইন। একটি বেছে SVG, EPS বা JPG নেওয়া যায়। "নতুন ৫০০টি বানান" চাপলে নতুন ৫০০টি আসে
 
 - ফুল, বিয়ে, ইসলামিক জ্যামিতিক, সার্টিফিকেট, লেবেল, সিমলেস বর্ডারসহ নানা ক্যাটাগরি
 - স্লাইডার দিয়ে ডিজাইন, রং ও রেখা বদলানো
@@ -29,4 +34,4 @@
 
 ---
 
-**Robi Graphics Frame AI Studio** is a single-file, browser-based frame maker with 194 styles and SVG, EPS and PNG export. No build step or installation.
+**Robi Graphics Frame AI Studio** is a single-file, browser-based frame maker with 222 styles and SVG, EPS and PNG export. No build step or installation.
